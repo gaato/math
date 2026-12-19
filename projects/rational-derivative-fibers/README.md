@@ -42,8 +42,14 @@ Here $\pi(y)$ counts primes at most $y$. For active targets the product
 rule gives $D_{\mathbb Q}(tp)=pD_{\mathbb Q}(t)+t=t$ at each prime $p$.
 The main term counts these inputs under the sufficient height conditions
 $|a|p\le N$ and $b\le N$. Cancellation can add further inputs to the
-remainder. For example $3(4/27)=4/9$ already has height nine and
-derivative $4/27$.
+remainder. For example, $3(4/27)=4/9$ has height nine and derivative
+$4/27$. It contributes to the remainder for $9\le N<27$ and to the main
+term for $N\ge27$.
+
+For $t=1$ the main term counts exactly the primes. The remainder includes
+$-5/4$ from height five onward. It also includes the positive noninteger
+$1945086/3125$ once $N\ge1945086$, the counterexample to Conjecture 12
+formalized in [Doug Phillips's Palomar entry](https://palomar-registry.org/entry?id=PALOMAR-2026-11-28-000097&version=1).
 
 **`fixedTarget`** uses the prime number theorem to give the following limits.
 

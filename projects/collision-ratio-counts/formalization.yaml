@@ -122,11 +122,13 @@ fidelity:
     the target and is subject to m dividing c and D(cn) > Kc(n+1).
 
 review:
-  status: unchecked
+  status: agent-reviewed
   notes: >-
-    Local checks cover the Lean proofs and their comparison with the
-    challenge. Independent human review is pending. Novelty remains
-    unconfirmed.
+    An AI agent compared the statements with the proofs' declarations at
+    f8a456d, inspected the sources and CI results, and checked numerical
+    examples. The agent did not run a local Lean build or inspect axiom
+    dependencies with Lean. Independent human review is pending.
+    Novelty remains unconfirmed.
 
 alignment:
   namespace: CollisionCounts
