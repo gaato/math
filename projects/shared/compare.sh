@@ -3,13 +3,13 @@
 # environment. Only the comparison runs in Lake's sandbox.
 set -euo pipefail
 
-if [[ $(<lean-toolchain) != leanprover/lean4:v4.37.0 ]]; then
+if [[ $(<lean-toolchain) != leanprover/lean4:v4.37.1 ]]; then
   echo "Check the list of primitive targets against this Lean version." >&2
   exit 1
 fi
 
 # These configurations have no definition holes. Include the quotient
-# primitives and the list in Lake/CLI/Check.lean at v4.37.0.
+# primitives and the list in Lake/CLI/Check.lean at v4.37.1.
 names=$(jq -er '
   select(.challenge_module == "Challenge" and .solution_module == "Solution"
     and (.definition_names // []) == [] and (.theorem_names | length) > 0)

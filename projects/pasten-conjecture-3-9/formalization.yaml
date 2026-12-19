@@ -63,7 +63,7 @@ related_formalizations:
     note: >-
       Only `smallWeights` uses the radical bound from OpenAI's Lean development.
       The shared atg package contains the 562 required modules and a
-      compatibility patch for Lean 4.37.0.
+      compatibility patch for Lean 4.37.0, reused with 4.37.1.
 
 status:
   scope: >-

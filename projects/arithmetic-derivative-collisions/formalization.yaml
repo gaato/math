@@ -128,7 +128,7 @@ automation:
       models: ["gpt-6.3-astra"]
       tool_setup: >-
         Prepared the standalone statements and documentation and ran
-        local checks with Lean 4.37.0 and Mathlib.
+        local checks with Lean 4.37.1 and Mathlib.
   notes: >-
     Gakuto Furuya directed the research and selected the result for
     packaging. The AI contribution includes the mathematics and the code.

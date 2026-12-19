@@ -14,7 +14,8 @@ of the two copies of `DerivativeATG.Radical`. They come from
 The [original license](OAI-LICENSE) is Apache 2.0.
 The [revision](upstream/revision.txt) pins Lean 4.34.1 upstream.
 The [compatibility patch](upstream/openai-math.patch) marks each of the
-85 files modified for Lean and Mathlib 4.37.0. It adjusts imports, names,
+85 files modified for Lean and Mathlib 4.37.0. The same patch works with
+4.37.1. It adjusts imports, names,
 type inference and proofs. The remaining files are unchanged.
 
 The entry points are the
@@ -50,7 +51,7 @@ Keep `projects/shared/atg` next to the projects as in this checkout. Both
 applications use a Lake path dependency. Build them one at a time when
 sharing a checkout because they write to the same library build directory.
 
-In Lean 4.37.0, the standard `lake comparator` build sandbox cannot see a
+In Lean 4.37.1, the standard `lake comparator` build sandbox cannot see a
 sibling directory. For a trusted local checkout with Elan, Bash, jq and
 Bubblewrap on Linux, run the following as a regular user from the
 **application** directory.

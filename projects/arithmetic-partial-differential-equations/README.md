@@ -140,7 +140,7 @@ consequences outside the Lean comparison targets.
 ## Verification
 
 Keep [the shared operators library](../shared/operators/) in this checkout.
-Run these commands from the project directory with Lean 4.37.0.
+Run these commands from the project directory with Lean 4.37.1.
 
 ```sh
 lake exe cache get

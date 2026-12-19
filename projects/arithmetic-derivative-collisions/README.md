@@ -364,7 +364,7 @@ throughout $\overline I$, hence on $I$ itself.
 
 ## Verification
 
-This checkout contains the proofs. It needs Lean 4.37.0 and the dependencies
+This checkout contains the proofs. It needs Lean 4.37.1 and the dependencies
 pinned in [lake-manifest.json](lake-manifest.json). With Elan installed, a
 quick local build uses the Mathlib cache.
 

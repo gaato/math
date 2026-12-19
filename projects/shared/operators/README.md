@@ -17,6 +17,6 @@ lake exe cache get
 ../shared/compare.sh
 ```
 
-The default Lean 4.37.0 Comparator build sandbox cannot see the sibling
+The default Lean 4.37.1 Comparator build sandbox cannot see the sibling
 library. The [script](../compare.sh) builds and exports locally and passes
 the exports to the sandboxed Comparator. Palomar runs its own verification.
