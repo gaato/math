@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use these Lean proofs, please cite this formalization."
+type: software
+title: "Sharp multiplicity thresholds for affine arithmetic partial differential equations"
+authors:
+  - given-names: "Gakuto"
+    family-names: "Furuya"
+    orcid: "https://orcid.org/0009-0001-7732-2716"
+license: Apache-2.0
+keywords:
+  - arithmetic partial derivative
+  - rational solutions
+  - multiplicity
+  - number theory
+  - formal proof
+  - Lean 4

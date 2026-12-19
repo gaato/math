@@ -1,0 +1,114 @@
+version: "v0.4"
+
+project:
+  name: "Sharp multiplicity thresholds for affine arithmetic partial differential equations"
+  description: >-
+    For a prime p let D_p(x) = x v_p(x)/p on nonzero rationals and D_p(0) = 0.
+    The equation D_2(x) = 1 − 5x has exactly three rational solutions,
+    1/5, 2/11 and 1/4. This contradicts the two-solution assertion of
+    Choque's Theorem 4.5. More generally, fix p and define A_0 = 1 and
+    A_(k+1) = A_k + p^(p A_k). For each k ≥ 0, A_k is the least
+    nonnegative integer A for which D_p(x) = 1 − Ax has at least k+2
+    rational solutions. At A_k the count is exactly k+2 and p does not
+    divide A_k. Every individual equation in this family has finitely
+    many rational solutions.
+  # Palomar uses a structured author to link an ORCID iD. The upstream v0.4 schema only accepts names.
+  authors:
+    - name: "Gakuto Furuya"
+      github: "gaato"
+      orcid: "0009-0001-7732-2716"
+  responsible_maintainers: ["Gakuto Furuya"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25", "11N56"]
+
+sources:
+  - title: "Ecuaciones diferenciales parciales lineales aritméticas"
+    authors: ["Ramiro Choque C."]
+    type: paper
+    id: "https://cmat.umsa.bo/revmat/rbm4/rchoque_ecuaciones.pdf#page=4"
+    location: "Revista Boliviana de Matemática – UMSA 4 (2020), pp. 30–31, Theorems 4.4 and 4.5"
+    relationship: adapts
+    note: >-
+      We refute the claimed count in Theorem 4.5 with a concrete example,
+      which also exceeds the degree-one bound in Theorem 4.4. We then
+      determine sharp thresholds in the family with constant term one.
+  - title: "The Arithmetic Partial Derivative"
+    authors: ["Brad Emmons", "Xiao Xiao"]
+    type: paper
+    id: "https://cs.uwaterloo.ca/journals/JIS/VOL25/Xiao/xiao3.pdf#page=12"
+    location: "Lemma 19 and Theorem 21"
+    relationship: adapts
+    note: >-
+      Scaling reduces the affine equation to a fixed derivative value.
+      The recurrence from Lemma 19 gives the extremal indices.
+
+related_formalizations:
+  - id: "arithmetic-derivative at 536a2e5bc053194b7c6a3c49876e5ca088e96494"
+    relationship: builds-on
+    note: >-
+      Levels.lean and Records.lean come from this private revision.
+      Solution.lean adapts the single-prime index argument and incorporates
+      the affine proofs from the same revision.
+
+status:
+  scope: >-
+    Both comparison targets are proved. The two placeholders are confined
+    to Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: ArithmeticDerivative.PartialQ.threeSolutions
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: ArithmeticDerivative.PartialQ.leastCoefficient
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex developed the affine construction and Lean proofs, prepared
+        the project and checked the comparison targets.
+  notes: >-
+    Gakuto Furuya directed the research. An AI literature review flagged
+    a related bound in Choque's Theorem 4.6.
+
+fidelity:
+  divergences: >-
+    We specialize the coefficients to a = −A and b = 1. The threshold
+    compares all natural A, including zero. Finiteness is explicit because
+    Set.ncard returns zero for an infinite set.
+
+review:
+  status: unchecked
+  notes: >-
+    Local checks include Lean and Comparator. Independent human review
+    is pending. Novelty remains unconfirmed.
+
+alignment:
+  namespace: ArithmeticDerivative.PartialQ
+  statements:
+    - source: "Counterexample to Choque, Theorem 4.5"
+      lean: ArithmeticDerivative.PartialQ.threeSolutions
+      module: Solution
+      status: proved
+      note: "The exact solution set includes an input of valuation −2."
+    - source: "Sharp affine thresholds"
+      lean: ArithmeticDerivative.PartialQ.leastCoefficient
+      module: Solution
+      status: proved
+      note: "The first A reaching k+2 solutions attains equality and is a p-adic unit."
+
+acknowledgements: >-
+  The author thanks fellow members of 数学を愛する会 for sparking his interest in
+  arithmetic derivatives, and the Lean and Mathlib communities.

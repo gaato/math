@@ -7,7 +7,7 @@ $D(xy)=yD(x)+xD(y)$. For example, $D(21)=D(25)=10$. What happens
 if we ask for equal derivatives at much closer inputs, change the
 values on primes, or allow rational inputs?
 
-The eleven projects below contain 49 comparison targets. Each project
+The twelve projects below contain 51 comparison targets. Each project
 opens with an informal account and a guide to the proofs. For a
 short starting point, try the [elementary proofs of Conjectures 15
 and 16](projects/ufnarovski-ahlander-conjectures-15-16/). For a
@@ -46,6 +46,7 @@ over all primes.
 |---|---|
 | [Finite or dense solution sets](projects/arithmetic-partial-differential-equations/) | A polynomial system has dense solutions exactly when its homogeneous parts have a common nonzero solution. Otherwise it has finitely many solutions. The primes 3 and 5 suffice to encode integer polynomial solvability. For up to 15 variables, four nested derivatives suffice. |
 | [Haukkanen–Merikoski–Tossavainen conjectures 29 and 34](projects/haukkanen-merikoski-tossavainen-conjectures-29-34/) | A uniform finiteness theorem strengthens Conjecture 29. All three systems in Conjecture 34 have dense solutions only at zero and finitely many solutions elsewhere. |
+| [Affine equations at one prime](projects/affine-arithmetic-partials/) | The equation $D_2(x)=1-5x$ has exactly three rational solutions. For every prime $p$ and every count of at least two, we find the least natural $A$ attaining that count in $D_p(x)=1-Ax$. |
 | [Simultaneous partial derivatives](projects/simultaneous-arithmetic-partials/) | Along any fixed nonzero target direction at two distinct primes, opposite signs allow exactly 0, 1 or 2 inputs. Otherwise every finite count occurs. Each allowed count occurs densely. |
 | [The largest rational fibers](projects/rational-derivative-fibers/) | For the ordinary derivative, the targets $1$ and $-1$ eventually tie for the most preimages of bounded height. The second largest size is asymptotic to $N/(4\log N)$ at height $N$. |
 
@@ -58,7 +59,7 @@ over all primes.
 
 ## Which proofs use the abc estimate?
 
-Four of the 49 comparison targets use a radical bound from OpenAI's
+Four of the 51 comparison targets use a radical bound from OpenAI's
 Lean formalization accompanying [*The abc conjecture*](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-abc-conjecture-December-11-2026/paper.pdf).
 
 - [Small derivatives](projects/pasten-conjecture-3-9/) uses it for
@@ -86,7 +87,7 @@ lake exe cache get
 lake build
 ```
 
-Seven projects use Mathlib alone as their direct dependency. For a
+Eight projects use Mathlib alone as their direct dependency. For a
 sandboxed comparison on Linux, use a separate fresh checkout with
 Bubblewrap installed. As a regular user, run `lake comparator` in the
 project directory before creating a `.lake` directory.
@@ -102,7 +103,7 @@ compares the exports in the sandbox. See the [details](projects/shared/operators
 
 [Lean builds](.github/workflows/ci.yml) checks changed projects on
 pull requests and pushes to main. A change to either shared library selects
-both consumers. A manual run checks all eleven projects.
+both consumers. A manual run checks all twelve projects.
 [Palomar preflight](.github/workflows/palomar-preflight.yml) checks one
 project at a selected public revision. Enter the directory name without
 the `projects/` prefix, for example `arithmetic-derivative-collisions`.
