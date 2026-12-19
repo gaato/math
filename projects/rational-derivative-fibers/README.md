@@ -67,7 +67,10 @@ slope one. Its denominator must be a single prime self-power coprime to
 four. The [uniform bound](ArithmeticDerivative/RationalFibers/Asymptotic.lean)
 controls even competitors chosen separately for each $N$.
 [Largest.lean](ArithmeticDerivative/RationalFibers/Largest.lean) compares
-them with 1 and $4/27$. The signed symmetry gives the two maximizers.
+them with 1 and $4/27$. Negating the input preserves height and
+negates its derivative. Thus the counts at $1$ and $-1$ agree for every
+$N$, while strict dominance over all other targets holds for sufficiently
+large $N$.
 
 ## Where the uniformity comes from
 

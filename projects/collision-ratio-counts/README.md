@@ -64,6 +64,7 @@ to $m=1$. The endpoints are independent of $K$.
 
 ## Distances between successful indices
 
+Assume $a>H$ throughout this section.
 List the successes in $(X,2X]$ as $n_1<\cdots<n_s$. The distances in
 this section are $n_{j+1}-n_j$. In the original collision the input
 gap is $c$, which can be much larger.

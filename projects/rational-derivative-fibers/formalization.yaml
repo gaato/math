@@ -137,8 +137,8 @@ alignment:
       module: Solution
       status: proved
       note: >-
-        For all sufficiently large N, a target has at least as many preimages as
-        1 exactly when it is 1 or −1.
+        The counts at 1 and −1 agree for every N. For all sufficiently large N,
+        every other target has strictly fewer preimages.
     - source: "Asymptotic size and necessary form at second place"
       lean: RationalDerivativeFibers.secondLargest
       module: Solution

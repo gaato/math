@@ -8,8 +8,9 @@ project:
     Exclude permutations of (1,N,q) with q prime. For each ε > 0 and all
     sufficiently large c, the weights can all have absolute value below
     c^(1/2+ε). We prove this strengthening of Pasten's Small Derivatives
-    Conjecture by counting weights and applying a formalized radical bound. A
-    separate estimate quantifies the loss for one triple with a given radical.
+    Conjecture by counting weights and applying the radical bound from
+    OpenAI's Lean formalization of the abc conjecture. A separate counting
+    argument bounds the weights in terms of the radical of one triple.
     When 1+p²=2q with p and q prime, the exact minimum of the maximum absolute
     weight is (p+1)/2.
   # Palomar uses a structured author to link an ORCID iD. The upstream v0.4 schema only accepts names.
@@ -29,7 +30,7 @@ sources:
     authors: ["Héctor Pasten"]
     type: paper
     id: "https://arxiv.org/abs/2106.16165"
-    location: "Conjecture 3.9 and Theorem 4.5"
+    location: "Conjecture 3.9, Lemma 4.1 and Theorem 4.5"
     relationship: formalizes
     note: >-
       The second theorem proves the conjecture with a stronger exponent. The

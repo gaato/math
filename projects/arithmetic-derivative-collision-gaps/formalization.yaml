@@ -10,7 +10,8 @@ project:
     Over all collisions with b tending to infinity, the finite limits of (H log
     b − D(b)/b)/log log b fill the ray from H − 1/log 108 upwards. At that
     endpoint both the gap and the largest common power of two have size b/(log
-    b)^(1+o(1)).
+    b)^(1+o(1)). The three second-order proofs use the radical bound from
+    OpenAI's Lean formalization of the abc conjecture.
   # Palomar uses a structured author to link an ORCID iD. The upstream v0.4 schema only accepts names.
   authors:
     - name: "Gakuto Furuya"

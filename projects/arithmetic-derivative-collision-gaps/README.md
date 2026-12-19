@@ -100,7 +100,15 @@ also gives the points with $X=Y$.
 At any collision, $E(b)-E(a)=H\log(b/a)+(h/a)L(b)$. For the joint
 limits with $h=g$, this gives $0\le Y-X\le H$. The remaining
 restriction uses the [two-input bound](ArithmeticDerivative/Questions/Addition/PairBudget.lean)
-on the coprime integers $x=a/g$, $y=b/g$. For large $y$,
+on the coprime integers $x=a/g$, $y=b/g$. It requires $L(y)\le L(x)$.
+This holds because $L$ is completely additive and the common derivative
+is nonnegative. Indeed,
+
+$$
+L(x)-L(y)=L(a)-L(b)=D(a)\left(\frac1a-\frac1b\right)\ge0.
+$$
+
+For each $\varepsilon>0$ and all sufficiently large $y$, the bound gives
 
 $$
 A L(x)+B L(y)\le(1+\varepsilon)\log y+\log(y-x).

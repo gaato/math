@@ -53,8 +53,25 @@ over all primes.
 
 | Project | Result |
 |---|---|
-| [Pasten’s Conjecture 3.9 on small derivatives](projects/pasten-conjecture-3-9/) | For Pasten's admissible sums $a+b=c$ and each $\varepsilon>0$, weights smaller in magnitude than $c^{1/2+\varepsilon}$ suffice for all sufficiently large $c$. The proof uses [ATG](projects/shared/atg/). |
+| [Small derivatives and Pasten’s Conjecture 3.9](projects/pasten-conjecture-3-9/) | For Pasten's admissible sums $a+b=c$ and each $\varepsilon>0$, weights smaller in magnitude than $c^{1/2+\varepsilon}$ suffice for all sufficiently large $c$. The proof uses [ATG](projects/shared/atg/). |
 | [Recovering a shift](projects/arithmetic-derivative-correlations/) | Put $L(n)=D(n)/n$. The limiting average of $L(n)L(n+h)$ determines every nonnegative shift $h$ exactly. At any fixed positive precision there are arbitrarily large alternatives. |
+
+## Which proofs use the abc estimate?
+
+Four of the 47 comparison targets use a radical bound from OpenAI's
+Lean formalization accompanying [*The abc conjecture*](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-abc-conjecture-December-11-2026/paper.pdf).
+
+- [Small derivatives](projects/pasten-conjecture-3-9/) uses it for
+  `smallWeights`. The counting argument in `transfer` takes a radical
+  inequality for one triple as a hypothesis.
+- [Collision distances](projects/arithmetic-derivative-collision-gaps/)
+  uses it for the second-order results `edgeLimits`, `rightLimits` and
+  `nearest`.
+
+The [shared ATG library](projects/shared/atg/) contains the Lean proofs
+used to derive the bound, including a compatibility patch for the
+pinned upstream revision. These four proofs introduce no abc axiom.
+The remaining 43 proofs do not use the bound.
 
 ## Verification
 

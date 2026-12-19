@@ -40,7 +40,8 @@ includes both orders of differentiation. The result also allows $p=q$.
 At zero this recovers the three second-order cases of Theorem 33.
 The first two systems at nonzero levels already follow from finiteness
 of nonzero first-order fibers by taking inverse images twice, since
-$D_p(0)=0$. For the mixed system even one order suffices for finiteness.
+$D_p(0)=0$. For the mixed system, either order on its own already has a finite
+solution set by `uniformPowers` with $j=0$.
 The sum of the two second derivatives requires a separate argument.
 
 At nonzero levels apply the power bound with $j=0$, taking $F$ to be

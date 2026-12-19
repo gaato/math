@@ -58,7 +58,8 @@ theorem possibleLimits (r : ℝ) (hr : 0 < r) :
 
 /-- Exactly the targets 1 and -1 attain the maximum for every sufficiently large N. -/
 theorem largestFibers :
-    ∀ᶠ N : ℕ in atTop, ∀ t : ℚ, count 1 N ≤ count t N ↔ t = 1 ∨ t = -1 := by
+    (∀ N : ℕ, count (-1) N = count 1 N) ∧
+    (∀ᶠ N : ℕ in atTop, ∀ t : ℚ, count 1 N ≤ count t N ↔ t = 1 ∨ t = -1) := by
   sorry
 
 /-- The largest size after excluding both 1 and -1. -/

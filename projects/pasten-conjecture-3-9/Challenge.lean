@@ -35,7 +35,9 @@ def Witness (a b : ℕ) (s : ℝ) : Prop :=
     ∀ p, |(f p:ℝ)| < (↑(a+b : ℕ):ℝ) ^ s
 
 /-- The threshold depends only on ε. Even δ can vary from one triple to the next.
-For c ≤ rad(abc)^M with 1 < M < 2 take δ = 1 - 1/M. -/
+For c ≤ rad(abc)^M with 1 < M < 2 take δ = 1 - 1/M.
+The proof uses counting and the stated inequality for this triple.
+Only the proof of smallWeights uses the shared abc estimate. -/
 theorem transfer (ε : ℝ) (hε : 0 < ε) :
     ∃ C : ℝ, ∀ a b : ℕ, 0 < a → 0 < b → a.Coprime b → Allowed a b →
       C ≤ log ↑(a+b : ℕ) → ∀ δ : ℝ, 0 ≤ δ →

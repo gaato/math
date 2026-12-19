@@ -27,7 +27,8 @@ prime. This is the exception in [Pasten's Small Derivatives Conjecture
 
 * **`smallWeights`.** For every $\varepsilon>0$ and all sufficiently
   large $c$, one has $E(a,b)<c^{1/2+\varepsilon}$. The threshold depends
-  only on $\varepsilon$. The proof includes the radical estimate it uses.
+  only on $\varepsilon$. This proof uses the radical bound from
+  [OpenAI’s Lean formalization of the abc conjecture](../shared/atg/).
 * **`transfer`.** For a single triple with
   $\operatorname{rad}(abc)\ge c^{1-\delta}$, $\delta\ge0$, the bound
   is $E(a,b)<c^{1/2+\delta+\varepsilon}$. The same threshold works for
@@ -43,6 +44,18 @@ $1<M<2$. See also [Laniewski and Müller, Section 4](https://arxiv.org/pdf/2610.
 Under $c\le\operatorname{rad}(abc)^M$, `transfer` takes
 $\delta=1-1/M$ and gives exponents above $3/2-1/M$. For $M=3/2$ these
 two thresholds are $11/12$ and $5/6$ respectively. Both are strict.
+
+The proof of [`transfer`](ArithmeticDerivative/Pasten/Height.lean) uses
+only the radical inequality for the given triple. Although `smallWeights`
+also implies its conclusion by monotonicity in the exponent, the counting
+argument below works independently of the abc estimate.
+
+Conversely, [Pasten, Lemma 4.1](https://arxiv.org/pdf/2106.16165#page=9)
+shows that an exponent $\eta<1$ in Conjecture 3.9 gives the abc
+inequality for every $M>1/(1-\eta)$. For any $M>2$, choose
+$0<\varepsilon<1/2-1/M$ and put $\eta=1/2+\varepsilon$.
+Thus `smallWeights` implies the abc inequality for each $M>2$.
+This implication is an informal consequence outside the Lean comparison.
 
 ## Counting the weights
 
