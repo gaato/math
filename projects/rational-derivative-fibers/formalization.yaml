@@ -1,0 +1,152 @@
+version: "v0.4"
+
+project:
+  name: "The largest rational fibers of the arithmetic derivative"
+  description: >-
+    Count rational inputs of the ordinary arithmetic derivative with reduced
+    numerator and denominator bounded in absolute value by N. Eventually the
+    targets 1 and −1 tie for the largest number of preimages and no other target
+    attains it. After both are excluded the largest remaining size is asymptotic
+    to N/(4 log N), and every eventual runner-up has the form ±4/p^p with p an
+    odd prime. A remainder bound uniform in the rational target gives the
+    limiting coefficient for each fixed target and the set of all positive
+    coefficients.
+  # Palomar uses a structured author to link an ORCID iD. The upstream v0.4 schema only accepts names.
+  authors:
+    - name: "Gakuto Furuya"
+      github: "gaato"
+      orcid: "0009-0001-7732-2716"
+  responsible_maintainers: ["Gakuto Furuya"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25", "11N56"]
+
+sources:
+  - title: "The largest rational fibers of the arithmetic derivative"
+    type: original-proof
+    relationship: other
+    note: >-
+      This project presents our uniform estimate over rational targets and its
+      consequences for the largest fibers.
+  - title: "How to Differentiate a Number"
+    authors: ["Victor Ufnarovski", "Bo Åhlander"]
+    type: paper
+    id: "https://cs.uwaterloo.ca/journals/JIS/VOL6/Ufnarovski/ufnarovski.pdf#page=14"
+    location: "Extension to rational numbers and Theorems 16 and 17"
+    relationship: background
+    note: >-
+      The quotient rule defines the rational derivative and the integral slope
+      condition identifies possible numerators.
+
+related_formalizations:
+  - id: "arithmetic-derivative at faeff78985afacd102bfb564ef83381270075e45"
+    relationship: builds-on
+    note: >-
+      This private research revision supplies 37 support modules. Their source
+      files are included unchanged.
+
+status:
+  scope: >-
+    The maximum and the runner-up concern targets that can vary with N. The
+    necessary form of the runners-up leaves open which odd primes attain second
+    place at each height.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: RationalDerivativeFibers.uniformEstimate
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: RationalDerivativeFibers.fixedTarget
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: RationalDerivativeFibers.possibleLimits
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: RationalDerivativeFibers.largestFibers
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: RationalDerivativeFibers.secondLargest
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex developed the mathematical arguments and Lean proofs in the
+        research project. It prepared the comparison targets and documentation
+        and ran local Lean checks.
+  notes: >-
+    Gakuto Furuya directed the research and selected the results.
+    The AI contribution includes the mathematics and the code.
+
+fidelity:
+  divergences: >-
+    The height is max(|numerator|,denominator) in lowest terms, with positive
+    denominator. The count includes negative rationals and zero. Each height box
+    is finite. The runner-up is the supremum of the counts after removing both 1
+    and −1.
+
+review:
+  status: unchecked
+  notes: >-
+    Local checks cover the Lean proofs and their comparison with the
+    challenge. Independent human review is pending. Novelty remains
+    unconfirmed.
+
+alignment:
+  namespace: RationalDerivativeFibers
+  statements:
+    - source: "Estimate simultaneous in all rational targets"
+      lean: RationalDerivativeFibers.uniformEstimate
+      module: Solution
+      status: proved
+      note: >-
+        For each B>0 the count exceeds or equals the prime-multiple main term,
+        with excess at most N exp(−B √log N) for all sufficiently large N.
+    - source: "Leading coefficient for a fixed target"
+      lean: RationalDerivativeFibers.fixedTarget
+      module: Solution
+      status: proved
+      note: >-
+        The normalized count tends to the reciprocal of the absolute numerator
+        if the target is nonzero with derivative zero, and to zero otherwise.
+    - source: "Range of positive coefficients"
+      lean: RationalDerivativeFibers.possibleLimits
+      module: Solution
+      status: proved
+      note: >-
+        The positive values are exactly 1/a for positive integers a with a
+        dividing D(a).
+    - source: "Eventual maximizers"
+      lean: RationalDerivativeFibers.largestFibers
+      module: Solution
+      status: proved
+      note: >-
+        For all sufficiently large N, a target has at least as many preimages as
+        1 exactly when it is 1 or −1.
+    - source: "Asymptotic size and necessary form at second place"
+      lean: RationalDerivativeFibers.secondLargest
+      module: Solution
+      status: proved
+      note: >-
+        The normalized second size tends to 1/4. Each eventual runner-up has
+        absolute numerator 4 and denominator p^p for some prime p.
+
+acknowledgements: >-
+  The author thanks fellow members of 数学を愛する会 for sparking his interest in
+  arithmetic derivatives, and the Lean and Mathlib communities.

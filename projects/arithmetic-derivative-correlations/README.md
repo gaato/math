@@ -1,0 +1,121 @@
+# Recovering a shift from arithmetic derivative correlations
+
+[Statements](Challenge.lean) · [Proofs](Solution.lean) · [Metadata](formalization.yaml)
+
+Write $D$ for the ordinary arithmetic derivative and put
+$L(n)=D(n)/n=\sum_{p\mid n} v_p(n)/p$ for $n\ge1$.
+Can one recover an unknown nonnegative integer $h$ from
+$$
+C(h)=\lim_{N\to\infty}\frac{1}{N}\sum_{n=1}^N L(n)L(n+h)?
+$$
+
+**Yes, with exact data.** At any fixed positive precision, every shift
+has arbitrarily large alternatives that give indistinguishable values.
+For example, $C(2)-C(1)=3/8$, while $C(3)-C(1)=2/27$. The value at 2
+exceeds the value at 3.
+
+## The statements
+
+Let $S(h,N)$ denote the unnormalized sum above.
+
+* **`identifies`.** The limit exists for every $h\ge0$, and $C$ is
+  injective on the nonnegative integers.
+* **`increment`.** For a prime $p$ and a positive shift $h$,
+  $$C(ph)-C(h)=\frac{p+1}{(p-1)p^{v_p(h)+3}}.$$
+* **`approximatePeriods`.** For each $\varepsilon>0$ a single modulus
+  $m>0$ gives $|C(a)-C(b)|<\varepsilon$ whenever $a\equiv b\bmod m$.
+  For each $a$ and cutoff $B$ there is a $b>B$ with
+  $0<|C(a)-C(b)|<\varepsilon$.
+* **`movingShifts`.** Whenever $N+h(N)\le N^k$ eventually for a fixed
+  natural $k$, the error $S(h(N),N)-N C(h(N))$ is $O((\log N)^2)$.
+  In particular the difference of the corresponding averages tends
+  to zero.
+* **`sharpError`.** For every fixed shift, including zero, that error
+  is $O((\log N)^2)$ and fails to be $o((\log N)^2)$.
+
+[Haukkanen, Merikoski and Tossavainen (2020)](https://www.mathos.hr/mc/index.php/mc/article/view/3206)
+study partial sums associated with the arithmetic derivative. The
+observable here is a product at two inputs separated by the same shift
+throughout each sum.
+
+## How the correlation records a shift
+
+Expand $L(n)$ as a sum of $1/p$ over prime powers $p^j\mid n$, $j\ge1$.
+For $r=p^j$, $s=q^k$ let $g=\gcd(r,s)$, $\ell=\operatorname{lcm}(r,s)$.
+The tests $r\mid n$ and $s\mid n+h$ select one residue class modulo
+$\ell$ when $g\mid h$, and none otherwise. This gives the convergent sum
+$$
+C(h)=\sum_{p,q}\sum_{j,k\ge1}\frac{\mathbf 1_{g\mid h}}{pq\ell}.
+$$
+
+Only terms with $p=q$ can change when $h$ changes. Replacing a positive
+shift by $ph$ adds precisely the terms with gcd $p^{v_p(h)+1}$.
+Summing two geometric series and counting their diagonal once gives the
+[increment](NumberTheory/Correlations/Increments.lean).
+
+In particular two positive shifts can be compared by rational arithmetic.
+For $T_p(e)=(p+1)/((p-1)^2p^{e+2})$,
+$$
+C(h)-C(1)=\sum_{p\mid h}\big(T_p(0)-T_p(v_p(h))\big).
+$$
+Cancel equal exponents for two shifts. At the largest prime $q$ left,
+one summand has strictly more factors of $q$ in its reduced denominator
+than all others. Smaller primes contribute denominators free of $q$.
+Clearing denominators and reducing modulo $q$ proves
+[injectivity](NumberTheory/Correlations/Identification.lean).
+Shift zero is the strict maximum because every positive integer divides
+zero and the coefficient increases strictly under proper divisibility.
+
+## Controlling the errors
+
+Truncate both prime powers at $M$. The resulting coefficient is periodic
+modulo $M!$. The [uniform tail bound](NumberTheory/Correlations/Pairs.lean)
+is $O((1+\log M)^2/M)$, giving [common approximate periods](NumberTheory/Correlations/Periods.lean).
+For $M=N+h$ every term of the finite sum is present. Counting a residue
+class incurs an error at most one, and the sum of the weights $1/p$ over
+$p^j\le M$ is at most $(\log M)\sum_p 1/(p\log p)$. This proves the
+[upper bound](ArithmeticDerivative/Summatory/Correlation.lean).
+
+For sharpness choose $2^k\le n\le6^k$ with $2^k\mid n$ and $3^k\mid n+h$.
+The summand at $n$ is at least $k^2/6$. The change in the main term
+from $n-1$ to $n$ is just $C(h)$. Comparing the errors at these two
+cutoffs rules out a smaller order. See [Peaks.lean](ArithmeticDerivative/Summatory/Peaks.lean).
+
+## Verification
+
+With Elan installed, run these commands from this directory.
+
+```sh
+lake exe cache get
+lake build
+```
+
+For a sandboxed comparison, use a separate fresh checkout on Linux
+with Bubblewrap installed. As a regular user, run `lake comparator`
+in this directory before creating a `.lake` directory. Building the
+dependencies from source can take considerably longer than a cached build.
+
+[Challenge.lean](Challenge.lean) has 5 intentional `sorry` placeholders.
+[Solution.lean](Solution.lean) proves the [selected statements](comparator.json).
+To print the axioms of each proof, run the following after building.
+
+```sh
+lake env lean --stdin <<'EOF'
+import Solution
+#print axioms ShiftCorrelations.identifies
+#print axioms ShiftCorrelations.increment
+#print axioms ShiftCorrelations.approximatePeriods
+#print axioms ShiftCorrelations.movingShifts
+#print axioms ShiftCorrelations.sharpError
+EOF
+```
+
+## Provenance and review
+
+The 19 support modules come from the private `arithmetic-derivative`
+research repository at `faeff78985afacd102bfb564ef83381270075e45`.
+
+Gakuto Furuya directed the research. OpenAI Codex developed the
+arguments and Lean proofs for this project and prepared the documentation.
+See the [metadata](formalization.yaml) for sources, review status and theorem statements
+and the [citation file](CITATION.cff) for attribution.

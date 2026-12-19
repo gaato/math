@@ -1,0 +1,72 @@
+name: Lean builds
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  select:
+    runs-on: ubuntu-latest
+    outputs:
+      projects: ${{ steps.select.outputs.projects }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: select
+        shell: bash
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          # On PRs, HEAD is the proposed merge. New branches, missing bases
+          # and manual runs need a complete build.
+          if ! git rev-parse --verify --quiet "$BASE^{commit}" >/dev/null; then
+            BASE=$(git hash-object -t tree /dev/null)
+          fi
+          projects=()
+          for config in projects/*/comparator.json; do
+            [[ -f "$config" ]] || continue
+            project=${config%/*}
+            [[ "$project" =~ ^projects/[a-z0-9][a-z0-9_-]*$ ]] || exit 1
+            paths=("$project/" .github/workflows/ci.yml .gitattributes)
+            # The manifest lists transitive dependencies too. A shared library
+            # change should rebuild its consumers even when their pins are unchanged.
+            deps=$(jq -r '.packages[] | select(.type == "path") | .dir' "$project/lake-manifest.json")
+            while IFS= read -r dep; do
+              [[ -n "$dep" ]] || continue
+              [[ "$dep" =~ ^\.\./shared/[a-z0-9][a-z0-9_-]*$ ]] || exit 1
+              paths+=("projects/${dep#../}/")
+            done <<< "$deps"
+            if git diff --quiet "$BASE" HEAD -- "${paths[@]}"; then
+              continue
+            elif [[ $? != 1 ]]; then
+              exit 1
+            fi
+            projects+=("$project")
+          done
+          echo "projects=$(jq -cn --args '$ARGS.positional' "${projects[@]}")" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: select
+    if: needs.select.outputs.projects != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: ${{ fromJSON(needs.select.outputs.projects) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          lake-package-directory: ${{ matrix.project }}
+          use-mathlib-cache: true
+          use-github-cache: false
+          build: true

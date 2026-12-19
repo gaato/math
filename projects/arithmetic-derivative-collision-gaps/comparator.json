@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CollisionDistance.commonPower",
+    "CollisionDistance.relativeLimits",
+    "CollisionDistance.largeGaps",
+    "CollisionDistance.edgeLimits",
+    "CollisionDistance.rightLimits",
+    "CollisionDistance.nearest"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

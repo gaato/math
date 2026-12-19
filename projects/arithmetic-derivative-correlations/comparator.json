@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ShiftCorrelations.identifies",
+    "ShiftCorrelations.increment",
+    "ShiftCorrelations.approximatePeriods",
+    "ShiftCorrelations.movingShifts",
+    "ShiftCorrelations.sharpError"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

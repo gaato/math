@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CollisionCounts.threshold",
+    "CollisionCounts.boundary",
+    "CollisionCounts.periodicCount",
+    "CollisionCounts.clusterInterval",
+    "CollisionCounts.spacing",
+    "CollisionCounts.gapLimit",
+    "CollisionCounts.meanGaps"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

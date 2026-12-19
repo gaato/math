@@ -1,0 +1,117 @@
+version: "v0.4"
+
+project:
+  name: "Power equations and second derivatives in arithmetic partial differential equations"
+  description: >-
+    For rational x define D_p(x) = x v_p(x)/p for nonzero x and D_p(0) = 0.
+    For any operator F built from these derivatives and rational scalar maps
+    by addition, subtraction and composition, and fixed rational a different
+    from zero, only finitely many rational x satisfy F(x) = a x^j for some
+    integer j other than 1. This strengthens the fixed-exponent result
+    for Conjecture 29 of Haukkanen, Merikoski and Tossavainen.
+    For all three systems in their Conjecture 34 we prove density at zero
+    and finiteness at every nonzero level, refuting the conjecture.
+    The first two nonzero cases follow from first-order finiteness by
+    taking inverse images twice. The sum requires a separate argument.
+  authors:
+    - name: "Gakuto Furuya"
+      github: "gaato"
+      orcid: "0009-0001-7732-2716"
+  responsible_maintainers: ["Gakuto Furuya"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25", "11G50"]
+
+sources:
+  - title: "On Arithmetic Partial Differential Equations"
+    authors: ["Pentti Haukkanen", "Jorma K. Merikoski", "Timo Tossavainen"]
+    type: paper
+    id: "https://cs.uwaterloo.ca/journals/JIS/VOL19/Tossavainen/tossa6.pdf#page=19"
+    location: "Journal of Integer Sequences 19 (2016), Article 16.8.6, pp. 2, 18–19"
+    relationship: adapts
+    note: >-
+      We generalize Conjecture 29 and refute Conjecture 34 at every
+      nonzero level. At zero we recover the three second-order cases
+      of Theorem 33. The first two nonzero cases follow from Section 7.
+  - title: "On Some Conjectures about Arithmetic Partial Differential Equations"
+    authors: ["Ram Krishna Pandey", "Rohit Saxena"]
+    type: paper
+    id: "https://cs.uwaterloo.ca/journals/JIS/VOL20/Pandey/pandey10.pdf#page=2"
+    location: "Journal of Integer Sequences 20 (2017), Article 17.5.2, Theorem 1"
+    relationship: background
+    note: >-
+      Their theorem settles Conjecture 29 for one derivative and one fixed
+      integer exponent outside {0, 1}. Our height argument treats the
+      union over all exponents other than 1 for every operator in the class.
+
+related_formalizations:
+  - id: "arithmetic-derivative at b5b470f69df1e61572d15de5f29d79033742bb52"
+    relationship: builds-on
+    note: >-
+      The proofs extend this private revision. All local dependencies
+      are included in the package.
+
+status:
+  scope: >-
+    Two comparison targets. Only Challenge.lean has placeholders,
+    one per target. Both proofs use the shared operators library.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: ArithmeticDerivative.HigherOperators.uniformPowers
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: ArithmeticDerivative.HigherOperators.hmt34
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["gpt-6.3-astra"]
+      tool_setup: >-
+        Developed the mathematical arguments, wrote the Lean proofs
+        and prepared the project and documentation.
+  notes: "Gakuto Furuya directed the research."
+
+fidelity:
+  divergences: >-
+    HMT write the mixed derivative in the order of application. Both
+    orders are imposed simultaneously here. The results include equal
+    primes as well as the distinct primes in Conjecture 34. Density is
+    for the usual order topology on the rationals. Lean takes 0^0 = 1
+    and negative powers of zero to be zero. Removing zero for a negative
+    exponent changes neither finiteness nor density.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Claude Fable 5.2 and ChatGPT 6.3 Astra Pro reviewed these results
+    in an earlier combined draft. Independent human review is pending.
+    Novelty remains unconfirmed.
+
+alignment:
+  namespace: ArithmeticDerivative.HigherOperators
+  statements:
+    - source: "HMT, Conjecture 29 (strengthening)"
+      lean: ArithmeticDerivative.HigherOperators.uniformPowers
+      module: Solution
+      status: proved
+      note: "For fixed F satisfying Built F and nonzero a, the union of solutions of F(x) = a x^j over integer j other than 1 is finite."
+    - source: "HMT, Conjecture 34 (refutation at nonzero levels)"
+      lean: ArithmeticDerivative.HigherOperators.hmt34
+      module: Solution
+      status: proved
+      note: "All three systems have dense solutions at zero and finite solution sets at every nonzero level. Only the sum needs more than first-order finiteness."
+
+acknowledgements: >-
+  The author thanks fellow members of 数学を愛する会 for sparking his
+  interest in arithmetic derivatives, and the Lean and Mathlib communities.

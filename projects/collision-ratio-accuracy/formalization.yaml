@@ -1,0 +1,160 @@
+version: "v0.4"
+
+project:
+  name: "Accuracy and cost at a fixed collision ratio"
+  description: >-
+    For the ordinary derivative write R(n) = D(n)/(n log n) and H = 1/log 4. For
+    each target in [0,H], seek a positive integer c with D(cn) = D(c(n+1)) > 0
+    and both rates within H/n of that target. The index n > 1 must be the same
+    for all targets. Exactly 4 and the powers of two from 16 onwards work. At n
+    = 8 the endpoints alone give a false positive. We determine the minimum gap,
+    give the exact error threshold at a strict drop and show that at tolerance a
+    log n / n with a > 0 and log c ≤ B n²/log n, the density of successful
+    indices is positive exactly when a²B > H².
+  # Palomar uses a structured author to link an ORCID iD. The upstream v0.4 schema only accepts names.
+  authors:
+    - name: "Gakuto Furuya"
+      github: "gaato"
+      orcid: "0009-0001-7732-2716"
+  responsible_maintainers: ["Gakuto Furuya"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25", "11N56"]
+
+sources:
+  - title: "Accuracy and cost at a fixed collision ratio"
+    type: original-proof
+    relationship: other
+    note: >-
+      This project presents our criterion for uniform coverage at a fixed ratio
+      and the density transition for a bound on its cost.
+  - title: "How to Differentiate a Number"
+    authors: ["Victor Ufnarovski", "Bo Åhlander"]
+    type: paper
+    id: "https://cs.uwaterloo.ca/journals/JIS/VOL6/Ufnarovski/ufnarovski.pdf#page=14"
+    location: "Theorems 16 and 17"
+    relationship: background
+    note: >-
+      The condition that L(c) is integral restricts the prime exponents of a
+      possible gap.
+  - title: "Arithmetic Subderivatives and Leibniz-Additive Functions"
+    authors: ["Jorma K. Merikoski", "Pentti Haukkanen", "Timo Tossavainen"]
+    type: paper
+    id: "https://arxiv.org/abs/1901.02216"
+    location: "Theorem 5.1"
+    relationship: background
+    note: >-
+      The classical upper bound for D(n)/(n log n) sets the reference rate H =
+      1/log 4.
+
+related_formalizations:
+  - id: "arithmetic-derivative at faeff78985afacd102bfb564ef83381270075e45"
+    relationship: builds-on
+    note: >-
+      This private research revision supplies 81 support modules. Their source
+      files are included unchanged.
+
+status:
+  scope: >-
+    The single-index error criteria use unrestricted positive gaps. The density
+    result also allows a fixed positive gap divisor m and a fixed nonnegative
+    integer K with output greater than K times the larger input.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: CollisionAccuracy.minimumGap
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: CollisionAccuracy.endpoints
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: CollisionAccuracy.optimalError
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: CollisionAccuracy.inverseThreshold
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: CollisionAccuracy.budget
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex developed the mathematical arguments and Lean proofs in the
+        research project. It prepared the comparison targets and documentation
+        and ran local Lean checks.
+  notes: >-
+    Gakuto Furuya directed the research and selected the results.
+    The AI contribution includes the mathematics and the code.
+
+fidelity:
+  divergences: >-
+    Hit requires n > K+1, strict error bounds and divisibility of the common
+    output by c. The last condition follows from the collision. minimumGap
+    concerns equality alone. Density counts indices below the cutoff.
+
+review:
+  status: unchecked
+  notes: >-
+    Local checks cover the Lean proofs and their comparison with the
+    challenge. Independent human review is pending. Novelty remains
+    unconfirmed.
+
+alignment:
+  namespace: CollisionAccuracy
+  statements:
+    - source: "Least multiplier at a fixed ratio"
+      lean: CollisionAccuracy.minimumGap
+      module: Solution
+      status: proved
+      note: >-
+        A collision exists exactly when d = D(n)−D(n+1) ≥ 0, and then the least
+        positive multiplier is 4^d.
+    - source: "Endpoint test"
+      lean: CollisionAccuracy.endpoints
+      module: Solution
+      status: proved
+      note: >-
+        For m=1, the two endpoints suffice except for an additional strict
+        threshold when n=8.
+    - source: "Sharp tolerance for a strict drop"
+      lean: CollisionAccuracy.optimalError
+      module: Solution
+      status: proved
+      note: >-
+        The exact criterion includes the output constraint and the error at the
+        smallest multiplier, with the additional test at eight.
+    - source: "Coverage within H/n"
+      lean: CollisionAccuracy.inverseThreshold
+      module: Solution
+      status: proved
+      note: >-
+        Subject to n > K+1 the successful indices are 4 and all powers of two at
+        least 16.
+    - source: "Natural density under a logarithmic budget"
+      lean: CollisionAccuracy.budget
+      module: Solution
+      status: proved
+      note: >-
+        For arbitrary fixed m and K the density equals that of an explicit band
+        of normalized drops and vanishes at the critical budget.
+
+acknowledgements: >-
+  The author thanks fellow members of 数学を愛する会 for sparking his interest in
+  arithmetic derivatives, and the Lean and Mathlib communities.

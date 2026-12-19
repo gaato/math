@@ -1,0 +1,148 @@
+version: "v0.4"
+
+project:
+  name: "Finite or dense rational solution sets for equations in arithmetic partial derivatives"
+  description: >-
+    On the rationals put D_p(x) = x v_p(x)/p for nonzero x and D_p(0) = 0.
+    Build operators from these prime derivatives and rational scalar maps
+    by addition, subtraction and composition. The solutions of a finite
+    polynomial system in their outputs are finite or dense in Q. Density
+    holds exactly when all homogeneous parts have a common nonzero solution.
+    We encode integer polynomial solvability as density of a single
+    homogeneous equation, even using only the primes 3 and 5 with iteration.
+    Without an integer solution the encoded equation has only the zero solution.
+  authors:
+    - name: "Gakuto Furuya"
+      github: "gaato"
+      orcid: "0009-0001-7732-2716"
+  responsible_maintainers: ["Gakuto Furuya"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25", "11G50"]
+
+sources:
+  - title: "Finite or dense rational solution sets for equations in arithmetic partial derivatives"
+    type: original-proof
+    relationship: other
+    note: >-
+      This project presents the polynomial classification and both
+      reductions.
+  - title: "On Arithmetic Partial Differential Equations"
+    authors: ["Pentti Haukkanen", "Jorma K. Merikoski", "Timo Tossavainen"]
+    type: paper
+    id: "https://cs.uwaterloo.ca/journals/JIS/VOL19/Tossavainen/tossa6.pdf#page=19"
+    location: "Journal of Integer Sequences 19 (2016), Article 16.8.6, pp. 2, 18–19"
+    relationship: background
+    note: >-
+      Source of the prime derivatives. A companion project treats
+      Conjectures 29 and 34 separately.
+  - title: "Ecuaciones diferenciales parciales lineales aritméticas"
+    authors: ["Ramiro Choque C."]
+    type: paper
+    id: "https://cmat.umsa.bo/revmat/rbm4/rchoque_ecuaciones.pdf"
+    location: "Revista Boliviana de Matemática – UMSA 4 (2020), pp. 27–32"
+    relationship: background
+    note: "Related work on higher-order equations involving repeated derivatives at one prime."
+  - title: "The Arithmetic Partial Derivative"
+    authors: ["Brad Emmons", "Xiao Xiao"]
+    type: paper
+    id: "https://cs.uwaterloo.ca/journals/JIS/VOL25/Xiao/xiao3.pdf"
+    location: "Theorem 11, p. 8"
+    relationship: background
+    note: "Prescribed valuation increments for iterations at a single prime."
+  - title: "Further results on Hilbert's Tenth Problem"
+    authors: ["Zhi-Wei Sun"]
+    type: paper
+    id: "https://arxiv.org/abs/1704.03504"
+    relationship: background
+    note: "Used only in the informal undecidability argument in the README."
+
+related_formalizations:
+  - id: "arithmetic-derivative at b5b470f69df1e61572d15de5f29d79033742bb52"
+    relationship: builds-on
+    note: >-
+      The proofs extend this private revision. All local dependencies
+      are included in the package.
+
+status:
+  scope: >-
+    Four comparison targets. The solution has no placeholders.
+    Challenge.lean has four intentional placeholders. Lean verifies
+    the reductions. The undecidability argument in the README is informal.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: ArithmeticDerivative.HigherOperators.exceptionalFinite
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: ArithmeticDerivative.HigherOperators.classification
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: ArithmeticDerivative.HigherOperators.integerTest
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: ArithmeticDerivative.HigherOperators.twoPrimeTest
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["gpt-6.3-astra"]
+      tool_setup: >-
+        Developed the mathematical arguments, wrote the Lean proofs
+        and prepared the project and documentation.
+  notes: "Gakuto Furuya directed the research."
+
+fidelity:
+  divergences: >-
+    The expressions use integer constants, variables, addition and
+    multiplication. Density uses the usual topology on the rationals.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Claude Fable 5.2 and ChatGPT 6.3 Astra Pro reviewed an earlier
+    draft without the explicit prime and degree certificate or the
+    separate height bound. Independent human review is pending.
+    Novelty remains unconfirmed.
+
+alignment:
+  namespace: ArithmeticDerivative.HigherOperators
+  statements:
+    - source: "Exceptional solutions"
+      lean: ArithmeticDerivative.HigherOperators.exceptionalFinite
+      module: Solution
+      status: proved
+      note: "Only finitely many rational solutions involve cancellation between different degrees."
+    - source: "Polynomial systems"
+      lean: ArithmeticDerivative.HigherOperators.classification
+      module: Solution
+      status: proved
+      note: "Density is equivalent to a common nonzero solution of the separated homogeneous parts. Otherwise the set is finite."
+    - source: "First-order encoding"
+      lean: ArithmeticDerivative.HigherOperators.integerTest
+      module: Solution
+      status: proved
+      note: "One prime per variable gives a dense solution set exactly for integer polynomials having an integral zero."
+    - source: "Two-prime encoding"
+      lean: ArithmeticDerivative.HigherOperators.twoPrimeTest
+      module: Solution
+      status: proved
+      note: "HomOn certifies primes 3 and 5 and degree 3N+1 for N variable occurrences. In the absence of an integral zero the encoded equation has just the zero solution."
+
+acknowledgements: >-
+  The author thanks fellow members of 数学を愛する会 for sparking his
+  interest in arithmetic derivatives, and the Lean and Mathlib communities.

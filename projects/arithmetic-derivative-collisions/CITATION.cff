@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use these Lean proofs, please cite this formalization."
+type: software
+title: "Growth rates at collisions of generalized arithmetic derivatives"
+authors:
+  - given-names: "Gakuto"
+    family-names: "Furuya"
+    orcid: "https://orcid.org/0009-0001-7732-2716"
+license: Apache-2.0
+keywords:
+  - arithmetic derivative
+  - number theory
+  - formal proof
+  - Lean 4

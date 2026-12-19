@@ -1,0 +1,131 @@
+version: "v0.4"
+
+project:
+  name: "Elementary proofs of Conjectures 15 and 16 of Ufnarovski and Åhlander"
+  description: >-
+    Let f map the integers to the integers with f(xy) = y f(x) + x f(y).
+    Conjecture 15 excludes a bijection from positive to nonnegative
+    integers. We prove directly that an injective restriction to positive
+    inputs cannot attain all of 1, 2 and 3. Conjecture 16 asserts that
+    every such f takes equal values at distinct positive inputs.
+    We construct a collision by matching a downward difference of f
+    with the ratio f(c)/c using a residue class. Neither proof uses
+    real logarithms or limits.
+  # Palomar uses a structured author to link an ORCID iD. The upstream v0.4 schema only accepts names.
+  authors:
+    - name: "Gakuto Furuya"
+      github: "gaato"
+      orcid: "0009-0001-7732-2716"
+  responsible_maintainers: ["Gakuto Furuya"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25", "11N56"]
+
+sources:
+  - title: "How to Differentiate a Number"
+    authors: ["Victor Ufnarovski", "Bo Åhlander"]
+    type: paper
+    id: "https://cs.uwaterloo.ca/journals/JIS/VOL6/Ufnarovski/ufnarovski.pdf#page=19"
+    location: "Journal of Integer Sequences 6 (2003), Article 03.3.4, §11, p. 19, Conjectures 15 and 16"
+    relationship: formalizes
+    note: >-
+      The paper poses both conjectures. We give separate elementary
+      proofs of the two statements under the integer-valued interpretation.
+  - title: "The arithmetic derivative and Leibniz-additive functions"
+    authors: ["Pentti Haukkanen", "Jorma K. Merikoski", "Timo Tossavainen"]
+    type: paper
+    id: "https://arxiv.org/abs/1803.06849"
+    location: "Corollary 2.1"
+    relationship: background
+    note: "For positive n the function D(n)/n is completely additive. The included code proves the identities it uses."
+
+related_formalizations:
+  - id: "https://github.com/gaato/arithmetic-derivative-collisions/tree/805c209dea223a965c0e88ab356d6a5db704f6d4"
+    relationship: builds-on
+    note: >-
+      The earlier selection included the elementary proof of 16
+      and deduced 15 from 16. Here 15 has a separate proof using
+      only three outputs. The proofs share the slope and drop lemmas
+      with the rate project. No growth-rate theorem is used here.
+  - id: "arithmetic-derivative at faeff78985afacd102bfb564ef83381270075e45"
+    relationship: builds-on
+    note: >-
+      The five support modules come from this private revision. Only
+      the import prefix changed. The package builds independently.
+
+status:
+  scope: >-
+    Two comparison targets in ElementaryCollisions. The proof of 15
+    uses the first three positive outputs directly. The proof of 16
+    uses the product rule on natural inputs and handles either sign
+    of f(2). The two intentional placeholders are confined to Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: ElementaryCollisions.conjecture15
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: ElementaryCollisions.conjecture16
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["gpt-6.3-astra"]
+      tool_setup: >-
+        Codex reduced the argument for 15 to three outputs, developed
+        the proof of 16 independently and formalized both proofs.
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["gpt-6.3-astra"]
+      tool_setup: >-
+        Prepared the standalone statements and documentation and ran
+        local checks with Lean 4.37.0 and Mathlib.
+  notes: >-
+    Gakuto Furuya directed the research and selected the result for
+    packaging. A ChatGPT conversation supplied the argument using
+    a preimage of 1 to cancel any positive drop in Conjecture 15.
+
+fidelity:
+  divergences: >-
+    For Conjecture 15 we read
+    natural numbers as strictly positive, as distinguished from the target
+    of nonnegative integers. We take the ring in Theorem 21 to be the
+    integers, so derivatives map integers to integers. With real values,
+    f(n) = n log |n| for nonzero n and f(0) = 0 gives a counterexample
+    to Conjecture 16. No normalization at primes is imposed.
+
+review:
+  status: self-assessed
+  notes: >-
+    The author checked selected proof steps by hand and used ChatGPT to
+    compare the Lean statements of Conjectures 15 and 16 with the paper.
+    Independent human review is pending. Novelty remains unconfirmed.
+
+alignment:
+  namespace: ElementaryCollisions
+  statements:
+    - source: "Ufnarovski and Åhlander, §11, Conjecture 15"
+      lean: ElementaryCollisions.conjecture15
+      module: Solution
+      status: proved
+      note: "An input with output 1 forces monotonicity under injectivity, leaving two inputs for three outputs."
+    - source: "Ufnarovski and Åhlander, §11, Conjecture 16"
+      lean: ElementaryCollisions.conjecture16
+      module: Solution
+      status: proved
+      note: "A sufficiently large drop in a fixed residue class gives equal values at cn and c(n+1)."
+
+acknowledgements: >-
+  The author thanks fellow members of 数学を愛する会
+  for sparking his interest in arithmetic derivatives,
+  and the Lean and Mathlib communities.

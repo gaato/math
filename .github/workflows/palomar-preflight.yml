@@ -1,0 +1,35 @@
+name: Palomar preflight
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: Directory name within projects/ (omit the prefix)
+        type: string
+        required: true
+      relationship:
+        description: Your relationship to this formalization
+        type: choice
+        required: true
+        options:
+          - I am a responsible author or maintainer
+          - I have approval from a responsible author or maintainer
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@376657d4d8127a301358b3f10bbcf535307ef954
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 376657d4d8127a301358b3f10bbcf535307ef954
+      request_id: preflight001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path": ${{ toJSON(format('projects/{0}', inputs.project)) }},
+         "comparator_config_path": ${{ toJSON(format('projects/{0}/comparator.json', inputs.project)) }},
+         "formalization_metadata_path": ${{ toJSON(format('projects/{0}/formalization.yaml', inputs.project)) }},
+         "authorization_relationship": ${{ toJSON(inputs.relationship) }}}

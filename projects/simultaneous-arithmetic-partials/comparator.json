@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PartialMultiplicities.finiteFibers",
+    "PartialMultiplicities.lineSpectrum",
+    "PartialMultiplicities.signLaw",
+    "PartialMultiplicities.manyPrimes"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

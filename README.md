@@ -1,0 +1,101 @@
+# Mathematics in Lean
+
+[Gakuto Furuya](https://orcid.org/0009-0001-7732-2716)
+
+The arithmetic derivative is determined by $D(p)=1$ on primes and
+$D(xy)=yD(x)+xD(y)$. For example, $D(21)=D(25)=10$. What happens
+if we ask for equal derivatives at much closer inputs, change the
+values on primes, or allow rational inputs?
+
+The eleven projects below contain 47 comparison targets. Each project
+opens with an informal account and a guide to the proofs. For a
+short starting point, try the [elementary proofs of Conjectures 15
+and 16](projects/ufnarovski-ahlander-conjectures-15-16/). For a
+concrete calculation, see [why the ratio $9/8$ misses some rates](projects/collision-ratio-accuracy/#why-eight-is-missing)
+even though it approximates both ends of the interval to the required
+precision.
+
+## Collisions
+
+A collision is a pair $0<a<b$ with equal derivatives. To compare
+growth across inputs, use the rate $R(n)=D(n)/(n\log n)$ for $n>1$.
+For the ordinary derivative the maximum is $H=1/\log 4$.
+
+| Project | Result |
+|---|---|
+| [Ufnarovski–Åhlander conjectures 15 and 16](projects/ufnarovski-ahlander-conjectures-15-16/) | Every integer-valued derivative on the integers has a collision. A separate proof rules out a bijection by considering just the outputs 1, 2 and 3. |
+| [Growth rates at collisions](projects/arithmetic-derivative-collisions/) | For any nonzero integer-valued derivative on positive integers, the common finite limiting rates fill the closed interval spanned by the prime rates, even with $b/a\to1$. |
+| [Distances at collisions](projects/arithmetic-derivative-collision-gaps/) | As the ordinary rate approaches $H$, the relative gap tends to zero while $\log(b-a)/\log b\to1$. The sharp second-order bounds use [ATG](projects/shared/atg/). |
+
+For the next two projects fix the ratio $(n+1)/n$ and vary the gap
+$c$. The inputs are $cn$ and $c(n+1)$. Can a single index $n$ serve
+every target rate in $[0,H]$, with $c$ chosen separately for each one?
+
+| Project | Result |
+|---|---|
+| [Accuracy and cost of one ratio](projects/collision-ratio-accuracy/) | With unrestricted gaps and positive outputs, exactly $4,16,32,64,\ldots$ work at tolerance $H/n$. A bound on the gap leads to a sharp density threshold at a different tolerance. |
+| [Counting ratios and spacing their indices](projects/collision-ratio-counts/) | Doubling the tolerance to $2H/n$ changes the count up to $X$ from logarithmic to order $\sqrt X$. The normalized count oscillates, and even the gaps divided by their sample mean have no limiting distribution. |
+
+## Equations on the rationals
+
+The partial derivative at $p$ is $D_p(x)=xv_p(x)/p$ for $x\ne0$
+and $D_p(0)=0$. The ordinary derivative sums these contributions
+over all primes.
+
+| Project | Result |
+|---|---|
+| [Finite or dense solution sets](projects/arithmetic-partial-differential-equations/) | A polynomial system has dense solutions exactly when its homogeneous parts have a common nonzero solution. Otherwise it has finitely many solutions. Just the primes 3 and 5 suffice to encode solvability of integer polynomial equations. |
+| [Haukkanen–Merikoski–Tossavainen conjectures 29 and 34](projects/haukkanen-merikoski-tossavainen-conjectures-29-34/) | A uniform finiteness theorem strengthens Conjecture 29. All three systems in Conjecture 34 have dense solutions only at zero and finitely many solutions elsewhere. |
+| [Simultaneous partial derivatives](projects/simultaneous-arithmetic-partials/) | Along any fixed nonzero target direction at two distinct primes, opposite signs allow exactly 0, 1 or 2 inputs. Otherwise every finite count occurs. Each allowed count occurs densely. |
+| [The largest rational fibers](projects/rational-derivative-fibers/) | For the ordinary derivative, the targets $1$ and $-1$ eventually tie for the most preimages of bounded height. The second largest size is asymptotic to $N/(4\log N)$ at height $N$. |
+
+## Prime weights and averages
+
+| Project | Result |
+|---|---|
+| [Pasten’s Conjecture 3.9 on small derivatives](projects/pasten-conjecture-3-9/) | For Pasten's admissible sums $a+b=c$ and each $\varepsilon>0$, weights smaller in magnitude than $c^{1/2+\varepsilon}$ suffice for all sufficiently large $c$. The proof uses [ATG](projects/shared/atg/). |
+| [Recovering a shift](projects/arithmetic-derivative-correlations/) | Put $L(n)=D(n)/n$. The limiting average of $L(n)L(n+h)$ determines every nonnegative shift $h$ exactly. At any fixed positive precision there are arbitrarily large alternatives. |
+
+## Verification
+
+Each result has its own Lake project in [projects/](projects/). `Challenge.lean`
+states the targets with intentional `sorry` placeholders. `Solution.lean`
+and its imports prove them. With Elan installed, enter the chosen project
+and run Lake. For example,
+
+```sh
+cd projects/ufnarovski-ahlander-conjectures-15-16
+lake exe cache get
+lake build
+```
+
+Seven projects use Mathlib alone as their direct dependency. For a
+sandboxed comparison on Linux, use a separate fresh checkout with
+Bubblewrap installed. As a regular user, run `lake comparator` in the
+project directory before creating a `.lake` directory.
+
+Two pairs of projects also use local Lake dependencies. Small prime
+weights and distances at collisions share [ATG](projects/shared/atg/).
+The classification and the power equations share [operator estimates](projects/shared/operators/).
+Keep the directory structure intact and build one consumer of each
+library at a time. The default Comparator build sandbox cannot see the
+sibling directory. In a trusted checkout, run `../shared/compare.sh`
+from the application directory. It builds and exports locally, then
+compares the exports in the sandbox. See the [details](projects/shared/operators/#verification).
+
+[Lean builds](.github/workflows/ci.yml) checks changed projects on
+pull requests and pushes to main. A change to either shared library selects
+both consumers. A manual run checks all eleven projects.
+[Palomar preflight](.github/workflows/palomar-preflight.yml) checks one
+project at a selected public revision. Enter the directory name without
+the `projects/` prefix, for example `arithmetic-derivative-collisions`.
+[Registration](https://palomar-registry.org/how-to-submit) is separate.
+
+## Citation and license
+
+Use the project's `CITATION.cff`, directory and full commit SHA to
+identify the result. Each `formalization.yaml` records sources, the
+contributions of AI tools and the extent of human review.
+The collection uses the [Apache License 2.0](LICENSE). The shared
+library includes [OpenAI's license](projects/shared/atg/OAI-LICENSE)
+and a [record of modifications](projects/shared/atg/upstream/).

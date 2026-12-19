@@ -1,0 +1,145 @@
+version: "v0.4"
+
+project:
+  name: "Multiplicities of simultaneous arithmetic partial derivatives"
+  description: >-
+    Let p,q be distinct primes and put D_p(x) = x v_p(x)/p for nonzero rational
+    x, with D_p(0)=0. Fix a nonzero rational pair (a,b). How many x satisfy
+    D_p(x)=ca and D_q(x)=cb as the nonzero rational c varies? For ab<0 the
+    possible counts are exactly 0, 1 and 2. Otherwise every nonnegative integer
+    occurs. All fibers are finite and every allowed count occurs densely in c.
+    We also give a sign criterion for simultaneous integer valuation equations
+    and a many-prime construction for directions determined by positive
+    exponents with gcd one.
+  # Palomar uses a structured author to link an ORCID iD. The upstream v0.4 schema only accepts names.
+  authors:
+    - name: "Gakuto Furuya"
+      github: "gaato"
+      orcid: "0009-0001-7732-2716"
+  responsible_maintainers: ["Gakuto Furuya"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25", "11N56"]
+
+sources:
+  - title: "The Arithmetic Partial Derivative"
+    authors: ["Brad Emmons", "Xiao Xiao"]
+    type: paper
+    id: "https://cs.uwaterloo.ca/journals/JIS/VOL25/Xiao/xiao3.pdf#page=12"
+    location: "Lemma 19, Theorem 21 and Remark 22"
+    relationship: adapts
+    note: >-
+      The positive-direction argument extends their single-prime recurrence to
+      composite bases. The two-prime sign classification and the density
+      statements are presented here.
+  - title: "On Arithmetic Partial Differential Equations"
+    authors: ["Pentti Haukkanen", "Jorma K. Merikoski", "Timo Tossavainen"]
+    type: paper
+    id: "https://cs.uwaterloo.ca/journals/JIS/VOL19/Tossavainen/tossa6.pdf#page=17"
+    location: "Conjecture 27"
+    relationship: background
+    note: >-
+      The single-prime uniform bound was already refuted by Emmons and Xiao. The
+      present line problem prescribes two partial derivatives at once.
+
+related_formalizations:
+  - id: "arithmetic-derivative at faeff78985afacd102bfb564ef83381270075e45"
+    relationship: builds-on
+    note: >-
+      This private research revision supplies 20 support modules. The import of
+      ArithmeticDerivative.Partial.Rational.Homogeneous is redirected to the
+      local `Units.lean` adapter for density and equivariance.
+
+status:
+  scope: >-
+    The line theorem excludes the origin and fixes a direction throughout. The
+    many-prime theorem fixes the vector of exponents of N, each divided by its
+    prime. It includes the one-prime case.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: PartialMultiplicities.finiteFibers
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: PartialMultiplicities.lineSpectrum
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: PartialMultiplicities.signLaw
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: PartialMultiplicities.manyPrimes
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex developed the mathematical arguments and Lean proofs in the
+        research project. It prepared the comparison targets and documentation
+        and ran local Lean checks.
+  notes: >-
+    Gakuto Furuya directed the research and selected the results.
+    The AI contribution includes the mathematics and the code.
+
+fidelity:
+  divergences: >-
+    The scale set is dense in the usual topology of the rationals. Finiteness is
+    proved separately because Set.ncard takes the value zero on infinite sets.
+    The sign criterion on integers uses encard and allows noncoprime weights.
+
+review:
+  status: unchecked
+  notes: >-
+    Local checks cover the Lean proofs and their comparison with the
+    challenge. Independent human review is pending. Novelty remains
+    unconfirmed.
+
+alignment:
+  namespace: PartialMultiplicities
+  statements:
+    - source: "Upper bound for simultaneous rational fibers"
+      lean: PartialMultiplicities.finiteFibers
+      module: Solution
+      status: proved
+      note: >-
+        If at least one target is nonzero the fiber is finite. Opposite signs
+        give at most two inputs, even without requiring the primes to be
+        distinct.
+    - source: "Exact spectrum along a fixed direction"
+      lean: PartialMultiplicities.lineSpectrum
+      module: Solution
+      status: proved
+      note: >-
+        For distinct primes, occurrence and dense occurrence are each equivalent
+        to ab ≥ 0 or k ≤ 2.
+    - source: "Two integer valuation equations"
+      lean: PartialMultiplicities.signLaw
+      module: Solution
+      status: proved
+      note: >-
+        With A>0 and both right sides free, k nonzero integer solutions are
+        attainable exactly when B ≥ 0 or k ≤ 2.
+    - source: "Extension of the recurrence in Emmons and Xiao, Lemma 19"
+      lean: PartialMultiplicities.manyPrimes
+      module: Solution
+      status: proved
+      note: >-
+        For N>1 with relatively prime exponents, prescribing all partials in the
+        direction v_p(N)/p realizes every finite count densely.
+
+acknowledgements: >-
+  The author thanks fellow members of 数学を愛する会 for sparking his interest in
+  arithmetic derivatives, and the Lean and Mathlib communities.

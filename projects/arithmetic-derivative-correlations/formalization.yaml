@@ -1,0 +1,149 @@
+version: "v0.4"
+
+project:
+  name: "Recovering a shift from arithmetic derivative correlations"
+  description: >-
+    For the ordinary arithmetic derivative put L(n) = D(n)/n for n ≥ 1. The
+    limiting average C(h) of L(n)L(n+h) exists for every nonnegative integer h
+    and determines h uniquely. Nevertheless, arbitrarily large shifts have
+    distinct correlations arbitrarily close to C(h). We give a prime-by-prime
+    increment formula and common approximate periods. For a polynomially bounded
+    moving shift h(N) the sum up to N differs from N C(h(N)) by O((log N)²). For
+    each fixed shift, including zero, the error fails to be o((log N)²).
+  # Palomar uses a structured author to link an ORCID iD. The upstream v0.4 schema only accepts names.
+  authors:
+    - name: "Gakuto Furuya"
+      github: "gaato"
+      orcid: "0009-0001-7732-2716"
+  responsible_maintainers: ["Gakuto Furuya"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25", "11N37"]
+
+sources:
+  - title: "Recovering a shift from arithmetic derivative correlations"
+    type: original-proof
+    relationship: other
+    note: >-
+      This project presents our results on recovering a shift from correlations
+      and on the sharp summatory error.
+  - title: "Asymptotics of partial sums of the Dirichlet series of the arithmetic derivative"
+    authors: ["Pentti Haukkanen", "Jorma K. Merikoski", "Timo Tossavainen"]
+    type: paper
+    id: "https://www.mathos.hr/mc/index.php/mc/article/view/3206"
+    location: "Mathematical Communications (2020)"
+    relationship: background
+    note: >-
+      Background on partial sums for the arithmetic derivative and its
+      logarithmic derivative. Here each summand pairs two inputs at a prescribed
+      shift.
+
+related_formalizations:
+  - id: "arithmetic-derivative at faeff78985afacd102bfb564ef83381270075e45"
+    relationship: builds-on
+    note: >-
+      This private research revision supplies 19 support modules. Their source
+      files are included unchanged.
+
+status:
+  scope: >-
+    All shifts are nonnegative integers. The limit and injectivity use exact
+    real values. The error bounds refer to sums before division by N.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: ShiftCorrelations.identifies
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: ShiftCorrelations.increment
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: ShiftCorrelations.approximatePeriods
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: ShiftCorrelations.movingShifts
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: ShiftCorrelations.sharpError
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex developed the mathematical arguments and Lean proofs in the
+        research project. It prepared the comparison targets and documentation
+        and ran local Lean checks.
+  notes: >-
+    Gakuto Furuya directed the research and selected the results.
+    The AI contribution includes the mathematics and the code.
+
+fidelity:
+  divergences: >-
+    Lean defines C by limUnder and separately proves convergence. Sums run from
+    1 to N inclusive. The increment formula requires h>0. The moving-shift
+    hypothesis is the eventual inequality N+h(N) ≤ N^k for a fixed natural k.
+
+review:
+  status: unchecked
+  notes: >-
+    Local checks cover the Lean proofs and their comparison with the
+    challenge. Independent human review is pending. Novelty remains
+    unconfirmed.
+
+alignment:
+  namespace: ShiftCorrelations
+  statements:
+    - source: "Existence and recovery of a shift"
+      lean: ShiftCorrelations.identifies
+      module: Solution
+      status: proved
+      note: >-
+        All limiting averages exist and their values form an injective function
+        on the natural numbers, including zero.
+    - source: "Change under multiplication by a prime"
+      lean: ShiftCorrelations.increment
+      module: Solution
+      status: proved
+      note: >-
+        For h>0 the increment C(ph)−C(h) is (p+1)/((p−1)p^(v_p(h)+3)).
+    - source: "Uniform approximation by residue classes"
+      lean: ShiftCorrelations.approximatePeriods
+      module: Solution
+      status: proved
+      note: >-
+        One modulus works simultaneously for all shifts at each precision. Each
+        value has arbitrarily close distinct values at arbitrarily large shifts.
+    - source: "Polynomially bounded moving shifts"
+      lean: ShiftCorrelations.movingShifts
+      module: Solution
+      status: proved
+      note: >-
+        The squared logarithm bounds the error in the sum, and the error in the
+        average tends to zero.
+    - source: "Sharpness for every fixed shift"
+      lean: ShiftCorrelations.sharpError
+      module: Solution
+      status: proved
+      note: >-
+        For each h the error in the sum is big O of (log N)² and fails to be
+        little o of the same quantity.
+
+acknowledgements: >-
+  The author thanks fellow members of 数学を愛する会 for sparking his interest in
+  arithmetic derivatives, and the Lean and Mathlib communities.

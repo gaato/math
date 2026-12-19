@@ -1,0 +1,188 @@
+version: "v0.4"
+
+project:
+  name: "Distances at collisions of the arithmetic derivative"
+  description: >-
+    Let 0 < a < b with equal ordinary arithmetic derivatives. Put H = 1/log 4.
+    If D(b)/(b log b) ≥ (1−ε)H with ε ≥ 0, a power of two at least b^(1−2ε)
+    divides both inputs, while b−a ≤ εb. We determine the joint limits of the
+    common growth rate and the scaled relative gap when the gap equals the gcd.
+    Over all collisions with b tending to infinity, the finite limits of (H log
+    b − D(b)/b)/log log b fill the ray from H − 1/log 108 upwards. At that
+    endpoint both the gap and the largest common power of two have size b/(log
+    b)^(1+o(1)).
+  # Palomar uses a structured author to link an ORCID iD. The upstream v0.4 schema only accepts names.
+  authors:
+    - name: "Gakuto Furuya"
+      github: "gaato"
+      orcid: "0009-0001-7732-2716"
+  responsible_maintainers: ["Gakuto Furuya"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25", "11N56"]
+
+sources:
+  - title: "Distances at collisions of the arithmetic derivative"
+    type: original-proof
+    relationship: other
+    note: >-
+      This project presents our bounds for the separation of equal derivatives
+      and the joint limit regions.
+  - title: "Arithmetic Subderivatives and Leibniz-Additive Functions"
+    authors: ["Jorma K. Merikoski", "Pentti Haukkanen", "Timo Tossavainen"]
+    type: paper
+    id: "https://arxiv.org/abs/1901.02216"
+    location: "Theorem 5.1"
+    relationship: background
+    note: >-
+      The classical upper bound for D(n)/(n log n) sets the reference rate H =
+      1/log 4.
+  - title: "How to Differentiate a Number"
+    authors: ["Victor Ufnarovski", "Bo Åhlander"]
+    type: paper
+    id: "https://cs.uwaterloo.ca/journals/JIS/VOL6/Ufnarovski/ufnarovski.pdf#page=14"
+    location: "Theorems 16 and 17"
+    relationship: background
+    note: >-
+      The logarithmic derivative is completely additive. Its integer values
+      describe admissible gap multipliers.
+  - title: "The abc conjecture"
+    type: paper
+    id: "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-abc-conjecture-December-11-2026/paper.pdf"
+    relationship: background
+    note: >-
+      For the radical estimate we use the accompanying formalization listed
+      below. The solution includes the deduction from its Lean statements.
+
+related_formalizations:
+  - id: "arithmetic-derivative at faeff78985afacd102bfb564ef83381270075e45"
+    relationship: builds-on
+    note: >-
+      This private research revision supplies 48 support modules. Their source
+      files are included unchanged.
+  - id: "https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean"
+    relationship: adapts
+    note: >-
+      The proofs of `edgeLimits`, `rightLimits` and `nearest` use the radical
+      bound from OpenAI's Lean development. The shared atg package contains the
+      562 required modules and a compatibility patch for Lean 4.37.0.
+
+status:
+  scope: >-
+    Six statements for the ordinary derivative. The two joint realizations
+    include prescribed divisibility of the gaps. The last three statements use
+    the shared proof of a radical bound.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: CollisionDistance.commonPower
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: CollisionDistance.relativeLimits
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: CollisionDistance.largeGaps
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: CollisionDistance.edgeLimits
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: CollisionDistance.rightLimits
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: CollisionDistance.nearest
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex developed the mathematical arguments and Lean proofs in the
+        research project. It prepared the comparison targets and documentation
+        and ran local Lean checks. This work also included porting the required
+        OpenAI modules to Lean 4.37.0.
+  notes: >-
+    Gakuto Furuya directed the research and selected the results.
+    The AI contribution includes the mathematics and the code.
+
+fidelity:
+  divergences: >-
+    The prime and product rules specify D on natural numbers. The joint limit
+    statements require the gap to equal the gcd and divide the output, and the
+    output divided by b to diverge. The right-hand limit and rigidity results
+    impose no gap condition.
+
+review:
+  status: unchecked
+  notes: >-
+    Local checks cover the Lean proofs and their comparison with the
+    challenge. Independent human review is pending. Novelty remains
+    unconfirmed.
+
+alignment:
+  namespace: CollisionDistance
+  statements:
+    - source: "Finite estimate at one collision"
+      lean: CollisionDistance.commonPower
+      module: Solution
+      status: proved
+      note: >-
+        The power of two in the gcd gives a lower bound for the gap even at a
+        single pair.
+    - source: "Joint first-order limits"
+      lean: CollisionDistance.relativeLimits
+      module: Solution
+      status: proved
+      note: >-
+        With T = ((b−a)/a) log b / log log b, the possible limits satisfy 0 ≤ r
+        ≤ H, t ≥ 0 and rt ≤ H for every prescribed sequence of gap divisors.
+    - source: "Logarithmic sizes at maximal growth"
+      lean: CollisionDistance.largeGaps
+      module: Solution
+      status: proved
+      note: >-
+        As the larger input's rate tends to H, the gcd and the gap both have
+        logarithmic exponent one.
+    - source: "Joint second-order limits"
+      lean: CollisionDistance.edgeLimits
+      module: Solution
+      status: proved
+      note: >-
+        At rate H the deficits X,Y in units of log log satisfy 0 ≤ Y−X ≤ H and X
+        log 4 + Y log 27 ≥ H log 27, and every such pair occurs.
+    - source: "Larger-input deficit"
+      lean: CollisionDistance.rightLimits
+      module: Solution
+      status: proved
+      note: >-
+        Without any prescribed divisibility the exact range of finite limits is
+        [H−1/log 108, ∞).
+    - source: "Rigidity at the least deficit"
+      lean: CollisionDistance.nearest
+      module: Solution
+      status: proved
+      note: >-
+        At the lower endpoint T tends to zero and both complementary logarithmic
+        exponents tend to one.
+
+acknowledgements: >-
+  The author thanks fellow members of 数学を愛する会 for sparking his interest in
+  arithmetic derivatives, and the Lean and Mathlib communities. The proof uses
+  OpenAI's formalization of the radical estimate.

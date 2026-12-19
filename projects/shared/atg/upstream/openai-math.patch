@@ -1,0 +1,2129 @@
+--- a/OAI/NumberTheory/ABC/Count/Main.lean
++++ b/OAI/NumberTheory/ABC/Count/Main.lean
+@@ -1,4 +1,7 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
++
++import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+
+ public import OAI.NumberTheory.ABC.Count.Recipe
+
+--- a/OAI/NumberTheory/ABC/Count/Tilt.lean
++++ b/OAI/NumberTheory/ABC/Count/Tilt.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import Mathlib.Data.Finsupp.Interval
+ public import Mathlib.Data.Finsupp.Weight
+@@ -31,7 +32,7 @@
+     (hs : 0 < ∑ x ∈ s, v x * f x) :
+     ∃ a ∈ s, 0 < ∑ x ∈ s with v a ≤ v x, f x := by
+   induction s using Finset.strongInductionOn generalizing v with | _ s ih =>
+-  obtain ⟨b, hb, hmin⟩ := exists_min_image s v <| nonempty_iff_ne_empty.mpr <| by
++  obtain ⟨b, hb, hmin⟩ := exists_min_image s v <| ne_empty_iff_nonempty.mp <| by
+     rintro rfl; simp at hs
+   by_cases h : 0 < ∑ x ∈ s, f x
+   · exact ⟨b, hb, by rwa [filter_true_of_mem hmin]⟩
+@@ -165,7 +166,7 @@
+     positivity
+   refine le_of_eq_of_le (sum_congr rfl fun x _ => ?_) hg
+   dsimp only [g, m]
+-  rw [hadd, mass_step x hR he, Finsupp.add_apply, Finsupp.single_eq_same,
++  rw [hadd, mass_step x hR he, add_apply, Finsupp.single_eq_same,
+     Nat.cast_add, Nat.cast_one]
+   ring
+
+--- a/OAI/NumberTheory/ABC/Decoder/Block.lean
++++ b/OAI/NumberTheory/ABC/Decoder/Block.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import Mathlib.Algebra.MvPolynomial.Rename
+ public import Mathlib.Data.Finsupp.Weight
+@@ -39,7 +40,7 @@
+ theorem sum_mapDomain_mk [AddCommMonoid M] (f : ι → σ →₀ M) :
+     ∑ i, mapDomain (Prod.mk i) (f i) = joinAddEquiv f := by
+   ext ⟨i, j⟩
+-  rw [finsetSum_apply, Finset.sum_eq_single_of_mem i (Finset.mem_univ _)]
++  rw [sum_apply, Finset.sum_eq_single_of_mem i (Finset.mem_univ _)]
+   · exact mapDomain_apply_of_injective (Prod.mk_right_injective i) _ _
+   · rintro k _ h
+     apply mapDomain_of_notMem_range
+@@ -79,7 +80,7 @@
+       ∑ m ∈ (f i).support, rename (Prod.mk i) (monomial m ((f i).coeff m)) := by
+     conv_lhs => rw [(f i).as_sum, map_sum]
+   simp only [expand, Finset.prod_univ_sum, prod_rename_monomial, coeff_sum,
+-    coeff_monomial, EmbeddingLike.apply_eq_iff_eq, Finset.sum_ite_eq']
++    coeff_monomial, EmbeddingLike.apply_eq_iff_eq, Finset.sum_ite_eq]
+   split_ifs with h
+   · rfl
+   · simp only [Fintype.mem_piFinset, mem_support_iff, not_forall, not_not] at h
+--- a/OAI/NumberTheory/ABC/Decoder/PacketCartier.lean
++++ b/OAI/NumberTheory/ABC/Decoder/PacketCartier.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import Mathlib.Algebra.Polynomial.Expand
+ public import Mathlib.Algebra.Polynomial.Taylor
+@@ -82,7 +83,7 @@
+     rw [map_add, top_add hP, hf, hg, top_add hP, map_add]
+   | monomial n a =>
+     induction n using Nat.strong_induction_on with
+-    | h n ih =>
++    | ind n ih =>
+       rcases lt_or_ge n P with hn|hn
+       · exact top_taylor_small hP ((natDegree_monomial_le a).trans_lt hn) x y
+       obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le' hn
+--- a/OAI/NumberTheory/ABC/Decoder/PacketConstruct.lean
++++ b/OAI/NumberTheory/ABC/Decoder/PacketConstruct.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.ABC.Decoder.PacketFrame
+ import OAI.NumberTheory.Transcendence.Shared.Matrix.BlockUnitriangular
+@@ -81,7 +82,7 @@
+   intro C
+   have e : C = (o.pointMat q g).submatrix (Aperture.embed ha) (Aperture.embed ha) := by
+     ext
+-    simp [C, mul_apply, testProj_apply ha]
++    simp [C, Matrix.mul_apply, testProj_apply ha]
+   rw [e]
+   exact ((triangular o q g).submatrix (Aperture.embed ha).injective).mul_inv
+
+@@ -111,7 +112,7 @@
+           rw [← e] at hv
+           exact hv.not_ge i.property
+         simp only [S, transpose_apply, testProj, of_apply, ite_eq_right this]
+-      simp only [L, mul_apply, z, zero_mul, Finset.sum_const_zero]
++      simp only [L, Matrix.mul_apply, z, zero_mul, Finset.sum_const_zero]
+     · refine ⟨(o.pointMat q g)⁻¹ * P, ?_, fun he => (h he).elim⟩
+       rw [← Matrix.mul_assoc, (triangular o q g).mul_inv, Matrix.one_mul]
+
+--- a/OAI/NumberTheory/ABC/Decoder/PacketLine.lean
++++ b/OAI/NumberTheory/ABC/Decoder/PacketLine.lean
+@@ -1,4 +1,7 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
++
++import Mathlib.Algebra.Polynomial.Eval.SMul
+
+ public import OAI.NumberTheory.ABC.Decoder.PacketConstruct
+ import OAI.NumberTheory.ABC.Decoder.PacketCartier
+--- a/OAI/NumberTheory/ABC/Decoder/PacketOption.lean
++++ b/OAI/NumberTheory/ABC/Decoder/PacketOption.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import Mathlib.Algebra.MvPolynomial.Equiv
+ public import Mathlib.Algebra.Polynomial.Taylor
+@@ -36,10 +37,10 @@
+   induction f using MvPolynomial.induction_on' with
+   | monomial j a =>
+     rw [optionEquivRight_monomial, optionEquivLeft_monomial]
+-    by_cases h : j.some = m <;> by_cases h' : j none = n <;>
++    by_cases h : m = j.some <;> by_cases h' : j none = n <;>
+       simp [coeff_monomial, Polynomial.coeff_monomial, h, h']
+   | add f g hf hg =>
+-    simp only [map_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, Polynomial.coeff_add, hf, hg]
++    simp only [map_add, AddMonoidAlgebra.coeff_add, add_apply, hf, hg]
+
+ theorem optionEquivRight_eval_coeff (f : MvPolynomial (Option σ) R)
+     (m : σ →₀ ℕ) (x : R) :
+--- a/OAI/NumberTheory/ABC/Decoder/Parameter.lean
++++ b/OAI/NumberTheory/ABC/Decoder/Parameter.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.ABC.Decoder.PacketOption
+ public import OAI.NumberTheory.ABC.Witt.WeightsSubst
+@@ -72,6 +73,6 @@
+   have hf : Deg w (Finsupp.weight w n) (monomial n (1 : R)) := Deg.monomial le_rfl
+   have he := option_leading (hf.aeval hz) h 1 0
+   simpa only [map_one, map_zero, ← AlgHom.comp_apply, comp_aeval, h1, h0,
+-    aeval_X_left_apply, coeff_monomial] using he
++    aeval_X_left_apply, coeff_monomial, eq_comm (a := m)] using he
+
+ end OAI.NumberTheory.ABC.Decoder
+--- a/OAI/NumberTheory/ABC/Effective/Fold/CongruentTransport.lean
++++ b/OAI/NumberTheory/ABC/Effective/Fold/CongruentTransport.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.ABC.Transport.Defs
+ import OAI.NumberTheory.ABC.Transport.Good
+@@ -82,8 +83,9 @@
+   have t : FamilyTrip P m (fun i => f i ∘ x) (fun i => (f i ∘ y) ∘ e) 0 l := by
+     refine ⟨fun _ => 1, fun i => Good.one P ?_, fun _ => rfl⟩
+     refine le_trans (Nat.cast_le.mpr ?_) he
+-    exact Nat.card_mono (Set.toFinite _)
+-      (fun j hj h => hj (congrArg (f i) h))
++    refine Nat.card_le_card_of_injective
++      (fun j => ⟨j.val, fun h => j.property (congrArg (f i) h)⟩) ?_
++    exact fun _ _ h => Subtype.ext (congrArg (fun z : {j // x j ≠ y (e j)} => z.val) h)
+   simpa [Function.comp_assoc] using t.reindex (.refl _) e.symm
+
+ end
+--- a/OAI/NumberTheory/ABC/Effective/Fold/HermiteBridge.lean
++++ b/OAI/NumberTheory/ABC/Effective/Fold/HermiteBridge.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.ABC.Transport.HermiteMain
+ public import OAI.NumberTheory.ABC.Effective.Fold.IdentityTransport
+@@ -27,13 +28,13 @@
+   have cancel : red ℓ B * red ℓ R = 1 := by
+     ext i j
+     by_cases same : y i = y j
+-    · rw [← inv, mul_apply, mul_apply]
++    · rw [← inv, Matrix.mul_apply, Matrix.mul_apply]
+       apply Finset.sum_congr rfl
+       intro k _
+       by_cases eq : y i = y k
+       · simp [red, B, eq]
+       · rw [off k j (fun e => eq (same.trans e.symm)), mul_zero, mul_zero]
+-    · rw [one_apply_ne (ne_of_apply_ne _ same), mul_apply]
++    · rw [one_apply_ne (ne_of_apply_ne _ same), Matrix.mul_apply]
+       apply Finset.sum_eq_zero
+       intro k _
+       by_cases eq : y i = y k
+--- a/OAI/NumberTheory/ABC/Effective/Line/DerivativeBound.lean
++++ b/OAI/NumberTheory/ABC/Effective/Line/DerivativeBound.lean
+@@ -1,5 +1,7 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
++public import Mathlib.FieldTheory.Perfect
+ public import OAI.NumberTheory.ABC.Witt.Defs
+ public import OAI.RingTheory.LogValuation.Basic
+
+--- a/OAI/NumberTheory/ABC/Effective/Line/Division.lean
++++ b/OAI/NumberTheory/ABC/Effective/Line/Division.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.ABC.Witt.Weight
+ import OAI.NumberTheory.ABC.Witt.WeightsSubst
+@@ -129,7 +130,7 @@
+     (hdiv : ∀ f, P f → r f = f → ∃ g, L * g = Y * f ∧ P g)
+     {f : MvPolynomial σ K} (hf : P f) (h : r f = f) : f = 0 := by
+   induction e : f.degreeOf x using Nat.strong_induction_on generalizing f with
+-  | h n ih =>
++  | ind n ih =>
+     by_contra hf0
+     obtain ⟨g, hg, hgP⟩ := hdiv _ hf h
+     have hne : L * g ≠ 0 := hg.symm ▸ mul_ne_zero hY hf0
+@@ -149,7 +150,7 @@
+     have hne : Finsupp.single x 1 ≠ Finsupp.single y (1 : ℕ) := by
+       intro he
+       simpa [h.symm] using DFunLike.congr_fun he x
+-    simp [mem_support_iff, coeff_C_mul, coeff_X, Ne.symm hne]
++    simp [mem_support_iff, coeff_C_mul, coeff_X, hne]
+   rw [degreeOf_X_of_ne h]
+   apply Nat.succ_le_iff.mp
+   simpa using monomial_le_degreeOf x hmem
+--- a/OAI/NumberTheory/ABC/Effective/Line/GenericSpan.lean
++++ b/OAI/NumberTheory/ABC/Effective/Line/GenericSpan.lean
+@@ -1,5 +1,7 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
++public import Mathlib.FieldTheory.Perfect
+ public import OAI.NumberTheory.ABC.Witt.Defs
+
+ /-!
+--- a/OAI/NumberTheory/ABC/Effective/Line/TranslatedGaussNorm.lean
++++ b/OAI/NumberTheory/ABC/Effective/Line/TranslatedGaussNorm.lean
+@@ -1,4 +1,7 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
++
++import Mathlib.RingTheory.MvPolynomial.Tower
+
+ public import OAI.NumberTheory.ABC.Zero.Tangent
+ public import OAI.RingTheory.LogValuation.Gauss
+--- a/OAI/NumberTheory/ABC/Effective/Rational/Certificates.lean
++++ b/OAI/NumberTheory/ABC/Effective/Rational/Certificates.lean
+@@ -1,4 +1,7 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
++
++public import Mathlib.Algebra.Field.ZMod
+
+ public import OAI.NumberTheory.ABC.Effective.Line.Statement
+ public import OAI.NumberTheory.ABC.Effective.Rational.Replacement
+--- a/OAI/NumberTheory/ABC/Homogeneous.lean
++++ b/OAI/NumberTheory/ABC/Homogeneous.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
+ public import Mathlib.Algebra.MvPolynomial.Monad
+@@ -50,7 +51,7 @@
+ lemma aeval [Algebra R S] (hf : IsWeightedHomogeneous w f m)
+     {g : σ → MvPolynomial τ S}
+     (hg : ∀ i, IsWeightedHomogeneous v (g i) (w i)) :
+-    IsWeightedHomogeneous v (aeval g f) m := by
++    IsWeightedHomogeneous v (MvPolynomial.aeval g f) m := by
+   induction hf using induction_on_C_add_X with
+   | zero => rw [map_zero]; exact isWeightedHomogeneous_zero ..
+   | C => rw [aeval_C, algebraMap_apply]; exact isWeightedHomogeneous_C ..
+@@ -60,7 +61,7 @@
+ lemma bind₁ (hf : IsWeightedHomogeneous w f m)
+     {g : σ → MvPolynomial τ R}
+     (hg : ∀ i, IsWeightedHomogeneous v (g i) (w i)) :
+-    IsWeightedHomogeneous v (bind₁ g f) m :=
++    IsWeightedHomogeneous v (MvPolynomial.aeval g f) m :=
+   Homogeneous.aeval hf hg
+
+ lemma rename (hf : IsWeightedHomogeneous w f m) {g : σ → τ}
+--- a/OAI/NumberTheory/ABC/Polar/DualPrimitives.lean
++++ b/OAI/NumberTheory/ABC/Polar/DualPrimitives.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import Mathlib.Algebra.MvPolynomial.Funext
+ public import Mathlib.Algebra.CharP.Defs
+@@ -51,8 +52,8 @@
+   obtain ⟨i, hi, hm⟩ := Finset.exists_ne_zero_of_sum_ne_zero hm
+   rw [Polynomial.aeval_eq_sum_range, coeff_sum] at hm
+   obtain ⟨n, _, hm⟩ := Finset.exists_ne_zero_of_sum_ne_zero hm
+-  rw [coeff_smul, smul_eq_mul, coeff_X_pow] at hm
++  rw [MvPolynomial.coeff_smul, smul_eq_mul, coeff_X_pow] at hm
+   obtain ⟨e, rfl⟩ := add i n (left_ne_zero_of_mul hm)
+-  exact ⟨i, Set.mem_toFinset.mp hi, e, by symm; simpa using right_ne_zero_of_mul hm⟩
++  exact ⟨i, Set.mem_toFinset.mp hi, e, by simpa using right_ne_zero_of_mul hm⟩
+
+ end OAI.NumberTheory.ABC.Polar
+--- a/OAI/NumberTheory/ABC/Polar/DualPull.lean
++++ b/OAI/NumberTheory/ABC/Polar/DualPull.lean
+@@ -1,4 +1,7 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
++
++import Mathlib.RingTheory.MvPolynomial.Tower
+
+ public import OAI.NumberTheory.ABC.Witt.Translate
+ public import OAI.NumberTheory.ABC.Witt.Bounds
+--- a/OAI/NumberTheory/ABC/Polar/DualPush.lean
++++ b/OAI/NumberTheory/ABC/Polar/DualPush.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.ABC.Polar.DualPull
+ public import OAI.NumberTheory.ABC.Polar.DualWittAction
+@@ -43,7 +44,7 @@
+     (additive (K := K) p i).coeff (tests p j) = if i = j then 1 else 0 := by
+   classical
+   rw [additive, MvPolynomial.coeff, coeff_X_pow]
+-  exact if_congr ((tests_injective p).eq_iff) rfl rfl
++  exact if_congr ((tests_injective p).eq_iff.trans eq_comm) rfl rfl
+
+ lemma pair_unit (u : WP I s K) : (wlower p).pair u 1 = constantCoeff u := by
+   classical
+@@ -66,7 +67,7 @@
+       add_pow_char_pow, ← C_pow, coeff_add_apply, coeff_C_apply,
+       ite_eq_right (Ne.symm (tests_ne_zero j)), zero_add,
+       MvPolynomial.coeff, coeff_X_pow]
+-  exact if_congr ((tests_injective p).eq_iff) rfl rfl
++  exact if_congr ((tests_injective p).eq_iff.trans eq_comm) rfl rfl
+
+ lemma pair_additive (u : WP I s K) (i : I × Fin s) :
+     (wlower p).pair u (additive p i) = u.coeff (Finsupp.single i 1) := by
+@@ -75,7 +76,6 @@
+   | C r =>
+     rw [Action.pair_apply, Action.C_apply, ← C_mul']
+     simp [additive, (Fact.out (p := p.Prime)).ne_zero]
+-    simp [eq_comm]
+   | add _ _ h₁ h₂ => simp only [map_add, LinearMap.add_apply, coeff_add_apply, h₁, h₂]
+   | mul_X u j _ =>
+     rw [Action.pair_mul, wlower_X_additive, MvPolynomial.coeff, coeff_mul_X']
+--- a/OAI/NumberTheory/ABC/Polar/DualTransfer.lean
++++ b/OAI/NumberTheory/ABC/Polar/DualTransfer.lean
+@@ -1,4 +1,7 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
++
++public import Mathlib.Algebra.Field.ZMod
+
+ public import OAI.NumberTheory.ABC.Polar.DualPush
+ public import OAI.NumberTheory.ABC.Polar.RetractionAPI
+@@ -7,6 +10,8 @@
+ # Transposing the retraction
+
+ We obtain the desired extension of Witt polynomials by transposing a module
++
++public import Mathlib.Algebra.Field.ZMod
+ retraction (cf. §5.2). Here our module retraction is supplied directly on
+ the polynomial presentation in the truncated range.
+ -/
+@@ -79,7 +84,7 @@
+     rw [← constantCoeff_eq, ← (wlower p).pair_one,
+       pair_transfer r hD _ (Deg.one (Nat.cast_nonneg D)), r.one, Action.pair_one]
+     simp
+-  rw [coeff_one, ite_eq_right (Ne.symm hm)]
++  rw [coeff_one, ite_eq_right hm]
+   by_contra h
+   obtain ⟨n, hn, e⟩ := support_transfer r hD 1 (mem_support_iff.mpr h)
+   simp only [support_one, Finset.mem_singleton] at hn
+--- a/OAI/NumberTheory/ABC/Polar/DualWittAction.lean
++++ b/OAI/NumberTheory/ABC/Polar/DualWittAction.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.ABC.Polar.DualAction
+ public import OAI.NumberTheory.ABC.Witt.TranslateBounds
+@@ -175,10 +176,10 @@
+     ext m
+     by_cases hm : m = 0
+     · simp [hm, ← constantCoeff_eq]
+-    rw [coeff_C, ite_eq_right (Ne.symm hm)]
++    rw [coeff_C, ite_eq_right hm]
+     by_contra h0
+     have hm' : m ∈ (g - C (constantCoeff g)).support := by
+-      simpa [mem_support_iff, coeff_C, Ne.symm hm] using h0
++      simpa [mem_support_iff, coeff_C, hm] using h0
+     obtain ⟨i, n, rfl⟩ := additive_monomials (p := p) _ (additive_of_invDeriv_constant g hi) hm'
+     have hn : n < s := (pow_lt_pow_iff_right₀ (show 1 < (p : ℝ) from by
+       exact_mod_cast (Fact.out (p := p.Prime)).one_lt)).mp (by
+--- a/OAI/NumberTheory/ABC/Polar/RetractionSlot.lean
++++ b/OAI/NumberTheory/ABC/Polar/RetractionSlot.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.ABC.Polar.RetractionExtend
+ public import OAI.NumberTheory.ABC.Polar.RetractionDilate
+@@ -99,7 +100,7 @@
+     apply supported_of_high_vars hw (he j)
+     · rintro _ ⟨i, rfl⟩; exact (hwι i).ge
+     · rintro _ ⟨i, rfl⟩ _
+-      exact (coeff_sub _ _ _ _).trans (sub_eq_zero.mpr ((hA i j).trans
++      exact (MvPolynomial.coeff_sub _ _ _ _).trans (sub_eq_zero.mpr ((hA i j).trans
+         (coeff_insert hι A i j).symm))
+   let y (j) := M j - e j
+   have hy (j) : IsWeightedHomogeneous w (y j) s := Homogeneous.sub (hM j) (he j)
+--- a/OAI/NumberTheory/ABC/Rational/Split.lean
++++ b/OAI/NumberTheory/ABC/Rational/Split.lean
+@@ -1,4 +1,7 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
++
++import Mathlib.FieldTheory.Finite.Basic
+
+ public import OAI.NumberTheory.ABC.Rational.Splitting
+ import OAI.NumberTheory.ABC.Split.Encode
+--- a/OAI/NumberTheory/ABC/Rational/Splitting.lean
++++ b/OAI/NumberTheory/ABC/Rational/Splitting.lean
+@@ -1,4 +1,7 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
++
++public import Mathlib.Algebra.Field.ZMod
+
+ public import OAI.NumberTheory.ABC.Rational.ResidualCondition
+ public import OAI.NumberTheory.ABC.Certificate
+--- a/OAI/NumberTheory/ABC/Split/Displacement.lean
++++ b/OAI/NumberTheory/ABC/Split/Displacement.lean
+@@ -1,4 +1,7 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
++
++import Mathlib.Algebra.CharP.Lemmas
+
+ public import OAI.NumberTheory.ABC.Split.Rect
+ public import OAI.NumberTheory.ABC.Split.Taylor
+--- a/OAI/NumberTheory/ABC/Transport/BoxArithmetic.lean
++++ b/OAI/NumberTheory/ABC/Transport/BoxArithmetic.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+ import Mathlib.Tactic.GCongr
+@@ -37,7 +38,7 @@
+       · exact add_one_le_exp s
+       · simpa only [show (7 : ℝ) + 1 = 8 from by norm_num] using add_one_le_exp 7
+     _ ≤ _ := by
+-      rw [← exp_nat_mul, ← exp_nat_mul, ← exp_add]
++      rw [← exp_natCast_mul, ← exp_natCast_mul, ← exp_add]
+       gcongr
+       push_cast
+       nlinarith
+@@ -105,7 +106,7 @@
+       · exact add_one_le_exp s
+       · linarith only [add_one_le_exp 1]
+     _ ≤ _ := by
+-      rw [← exp_nat_mul, ← exp_add, ← exp_add, ← exp_add]
++      rw [← exp_natCast_mul, ← exp_add, ← exp_add, ← exp_add]
+       gcongr
+       push_cast
+       linarith only [h.d_ge', h.s_ge]
+@@ -123,7 +124,7 @@
+       apply one_plus_exp_le
+       positivity
+     _ ≤ _ := by
+-      rw [← exp_nat_mul]
++      rw [← exp_natCast_mul]
+       gcongr
+       rw [h.L_eq]
+       push_cast
+--- a/OAI/NumberTheory/ABC/Transport/BoxBoundary.lean
++++ b/OAI/NumberTheory/ABC/Transport/BoxBoundary.lean
+@@ -1,10 +1,11 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.ABC.Transport.BoxSpec
+ public import OAI.NumberTheory.ABC.Transport.BoxDilation
+ import OAI.NumberTheory.ABC.Transport.Match
+ import OAI.NumberTheory.ABC.Decoder.Group
+-import OAI.NumberTheory.Transcendence.AGL.Tile
++import OAI.NumberTheory.Transcendence.Shared.AGL.Tile
+
+ /-!
+ # Mask boxes: cardinality and boundary estimates
+@@ -52,7 +53,7 @@
+     _ ≤ ∏ _r : Root s, exp (1 + s * L) :=
+       Finset.prod_le_prod₀ (by intros; positivity) (fun r _ => width_le hL r)
+     _ ≤ _ := by
+-      rw [Finset.prod_const, Finset.card_univ, ← exp_nat_mul, exp_le_exp]
++      rw [Finset.prod_const, Finset.card_univ, ← exp_natCast_mul, exp_le_exp]
+       exact le_trans
+         (mul_le_mul_of_nonneg_right (by exact_mod_cast root_card_aux s) (by positivity))
+         (budget_card sc.s_ge sc.L_one)
+--- a/OAI/NumberTheory/ABC/Transport/BoxDilation.lean
++++ b/OAI/NumberTheory/ABC/Transport/BoxDilation.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.ABC.Decoder.GroupDefs
+ public import OAI.NumberTheory.ABC.Transport.BoxArithmetic
+@@ -41,7 +42,7 @@
+
+ theorem dil_root (g : G s ℤ) (r : Root s) (L : ℝ) :
+     dil L g r.i r.j = exp (-(r.step * L)) * ((Decoder.entry g r : ℤ) : ℝ) := by
+-  rw [← mul_neg, exp_nat_mul]
++  rw [← mul_neg, exp_natCast_mul]
+   rfl
+
+ private theorem dil_tri (g : G s ℤ) (L : ℝ) :
+--- a/OAI/NumberTheory/ABC/Transport/HermiteLeakage.lean
++++ b/OAI/NumberTheory/ABC/Transport/HermiteLeakage.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.ABC.Transport.Core
+ public import OAI.NumberTheory.ABC.Transport.HermiteMatrix
+@@ -213,7 +214,7 @@
+     (m * ν) * Fintype.card B + (L.delta m t).rank ≤ finrank K (L.joint m t) := by
+   let e := LinearEquiv.curry K K (Slot m ν) V
+   have h : (L.delta m t).rank ≤ finrank K ↥(L.joint m t ⊓ (L.project m).ker) := by
+-    rw [Matrix.rank_eq_finrank_span_cols, ← e.finrank_map_eq]
++    rw [← Matrix.finrank_span_range_col, ← e.finrank_map_eq]
+     refine Submodule.finrank_mono
+       (Submodule.map_le_iff_le_comap.mpr (Submodule.span_le.mpr ?_))
+     rintro _ ⟨⟨j, b⟩, rfl⟩
+--- a/OAI/NumberTheory/ABC/Transport/Matrix.lean
++++ b/OAI/NumberTheory/ABC/Transport/Matrix.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.ABC.Transport.Core
+
+@@ -34,8 +35,8 @@
+       (S ⊗ₖ (1 : Matrix V V K)) * discrepancy x y R +
+       discrepancy y z S * (R ⊗ₖ (1 : Matrix B B K)) := by
+   ext ⟨i, v⟩ ⟨j, b⟩
+-  simp only [discrepancy_apply, mul_apply, Matrix.add_apply, Fintype.sum_prod_type,
+-    Finset.sum_mul, kroneckerMap_apply, one_apply, mul_ite, ite_mul, zero_mul,
++  simp only [discrepancy_apply, Matrix.mul_apply, Matrix.add_apply, Fintype.sum_prod_type,
++    Finset.sum_mul, kroneckerMap_apply, Matrix.one_apply, mul_ite, ite_mul, zero_mul,
+     mul_zero, mul_one, Finset.sum_ite_eq, Finset.sum_ite_eq', Finset.mem_univ, ite_true,
+     ← Finset.sum_add_distrib]
+   apply Finset.sum_congr rfl
+@@ -90,7 +91,7 @@
+
+ theorem one [DecidableEq κ] : RowCost (1 : Matrix κ κ ℤ) 0 := by
+   intro i
+-  simp [one_apply, apply_ite]
++  simp [Matrix.one_apply, apply_ite]
+
+ theorem submatrix {σ : Type} [Fintype σ] (hR : RowCost R h)
+     (f : τ → ι) (g : σ ≃ κ) : RowCost (R.submatrix f g) h := by
+@@ -107,7 +108,7 @@
+   intro i
+   calc
+     _ ≤ ∑ t, ∑ j, |(R i j : ℝ)| * |(S j t : ℝ)| := by
+-      simp only [mul_apply, Int.cast_sum, Int.cast_mul, ← abs_mul]
++      simp only [Matrix.mul_apply, Int.cast_sum, Int.cast_mul, ← abs_mul]
+       exact Finset.sum_le_sum fun _ _ => Finset.abs_sum_le_sum_abs _ _
+     _ ≤ ∑ j, |(R i j : ℝ)| * Real.exp k := by
+       rw [Finset.sum_comm]
+--- a/OAI/NumberTheory/ABC/Vanishing/Extract.lean
++++ b/OAI/NumberTheory/ABC/Vanishing/Extract.lean
+@@ -1,9 +1,11 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.ABC.Count.Pull
+ import OAI.NumberTheory.ABC.Witt.WeightsCoeffL
+ import OAI.NumberTheory.ABC.Witt.Basic
+ import Mathlib.RingTheory.Localization.FractionRing
++import Mathlib.Algebra.CharP.Algebra
+
+ /-!
+ # A coefficient-extraction transform
+@@ -113,6 +115,8 @@
+     let L := FractionRing (WP (Fin 2) s R)
+     let g := IsScalarTower.toAlgHom R (WP (Fin 2) s R) L
+     have inj : Function.Injective g := IsFractionRing.injective _ _
++    letI : CharP L p := charP_of_injective_algebraMap
++      (show Function.Injective (algebraMap (WP (Fin 2) s R) L) from inj) p
+     let y := W.map g (wx (p := p) 1)
+     have hy : IsUnit y := by
+       rw [W.isUnit_iff, W.base_map, base_wx]
+--- a/OAI/NumberTheory/ABC/Vanishing/Shear.lean
++++ b/OAI/NumberTheory/ABC/Vanishing/Shear.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import Mathlib.Algebra.MvPolynomial.Eval
+ public import Mathlib.Data.Finsupp.Weight
+@@ -58,8 +59,8 @@
+   induction f using MvPolynomial.induction_on' with
+   | monomial n x =>
+     simp only [send_monomial, coeff_monomial, (move_injective b r).eq_iff]
+-  | add _ _ hp hq => rw [map_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply,
+-      AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hp, hq]
++  | add _ _ hp hq => rw [map_add, AddMonoidAlgebra.coeff_add, add_apply,
++      AddMonoidAlgebra.coeff_add, add_apply, hp, hq]
+
+ end Shear
+ end
+--- a/OAI/NumberTheory/ABC/Witt/AxisPowers.lean
++++ b/OAI/NumberTheory/ABC/Witt/AxisPowers.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.ABC.Witt.Weight
+ public import Mathlib.Algebra.MvPolynomial.Division
+@@ -55,7 +56,7 @@
+     by_cases h : ∃ i, v i = j
+     · obtain ⟨i, rfl⟩ := h
+       simpa [hv.eq_iff] using hb _ hm i
+-    · simp [not_exists.mp h]
++    · simp [not_exists.mp h, fun i => Ne.symm (not_exists.mp h i)]
+   have hz : modMonomial f e = 0 := by
+     ext m
+     rw [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+--- a/OAI/NumberTheory/ABC/Witt/Basic.lean
++++ b/OAI/NumberTheory/ABC/Witt/Basic.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.ABC.Witt.Vec
+ public import Mathlib.FieldTheory.Perfect
+@@ -213,7 +214,7 @@
+     ∃ z, x = ofFull (verschiebung^[n] z) := by
+   constructor
+   · intro h
+-    refine ⟨⟨fun k => (mathEquiv x).out.coeff (k+n)⟩, ?_⟩
++    refine ⟨WittVector.mk p (fun k => (mathEquiv x).out.coeff (k+n)), ?_⟩
+     ext ⟨j, hj⟩
+     rw [slot_ofFull]
+     by_cases hj' : j < n
+--- a/OAI/NumberTheory/ABC/Witt/JetBasic.lean
++++ b/OAI/NumberTheory/ABC/Witt/JetBasic.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.ABC.Witt.Eval
+ public import OAI.NumberTheory.ABC.Witt.WeightsBasic
+@@ -32,13 +33,13 @@
+ theorem coeff (h : Jet z d f g) {m : σ × Fin s →₀ ℕ}
+     (hm : Finsupp.weight (wt p) m ≤ d) :
+     (shift z f).coeff m = (shift z g).coeff m := by
+-  simpa only [map_sub, coeff_sub, sub_eq_zero] using h.high.coeff_eq_zero hm
++  simpa only [map_sub, MvPolynomial.coeff_sub, sub_eq_zero] using h.high.coeff_eq_zero hm
+
+ theorem iff_coeff :
+     Jet z d f g ↔ ∀ m : σ × Fin s →₀ ℕ, Finsupp.weight (wt p) m ≤ d →
+       (shift z f).coeff m = (shift z g).coeff m := by
+   refine ⟨fun h _ => h.coeff, fun h m hm => lt_of_not_ge fun hw => ?_⟩
+-  exact mem_support_iff.mp hm (by rw [map_sub, coeff_sub, h m hw, sub_self])
++  exact mem_support_iff.mp hm (by rw [map_sub, MvPolynomial.coeff_sub, h m hw, sub_self])
+
+ theorem waeval (h : Jet z d f g) (hd : 0 ≤ d) :
+     waeval z f = waeval z g := by
+--- a/OAI/NumberTheory/ABC/Witt/Translate.lean
++++ b/OAI/NumberTheory/ABC/Witt/Translate.lean
+@@ -1,4 +1,7 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
++
++import Mathlib.RingTheory.MvPolynomial.Tower
+
+ public import OAI.NumberTheory.ABC.Witt.Eval
+ public import OAI.NumberTheory.Transcendence.Shared.MvPolynomial.Coefficient
+@@ -74,7 +77,7 @@
+
+ theorem invDeriv_C [DecidableEq σ] (m : σ × Fin s →₀ ℕ) (r : R) :
+     invDeriv p m (C r) = if 0 = m then C r else 0 := by
+-  simp [invDeriv_apply, coadd, coeff_C]
++  simp [invDeriv_apply, coadd, coeff_C, eq_comm (a := m)]
+
+ end
+
+--- a/OAI/NumberTheory/ABC/Witt/Vec.lean
++++ b/OAI/NumberTheory/ABC/Witt/Vec.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import Mathlib.RingTheory.WittVector.Truncated
+ public import Mathlib.RingTheory.WittVector.Teichmuller
+@@ -36,7 +37,7 @@
+   ⟨slot, mk, fun _ => rfl, fun _ => rfl⟩
+
+ /-- Forgetful equivalence with Mathlib. -/
+-def mathEquiv : W p s R ≃ TruncatedWittVector p s R :=
++def mathEquiv [Fact p.Prime] [CommRing R] : W p s R ≃ TruncatedWittVector p s R :=
+   ⟨fun x => .mk p x.slot, fun x => mk fun j => x.coeff j, fun _ => rfl, fun _ => rfl⟩
+
+ variable [Fact p.Prime] [CommRing R] [CommRing S]
+--- a/OAI/NumberTheory/ABC/Witt/WeightsCoeffL.lean
++++ b/OAI/NumberTheory/ABC/Witt/WeightsCoeffL.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.ABC.Witt.WeightsBasic
+ import OAI.NumberTheory.Transcendence.Shared.MvPolynomial.Sum
+@@ -63,7 +64,6 @@
+ theorem coeffL_rename_inr [DecidableEq σ] (p : MvPolynomial τ R) :
+     coeffL m (rename Sum.inr p) = if m = 0 then p else 0 := by
+   rw [coeffL_apply, sumAlgEquiv_rename_inr, coeff_C]
+-  simp only [@eq_comm _ 0 m]
+
+ theorem coeffL_rename_inr_mul (p : MvPolynomial τ R) :
+     coeffL m (rename Sum.inr p * f) = p * coeffL m f := by
+--- a/OAI/NumberTheory/ABC/Witt/WeightsSupport.lean
++++ b/OAI/NumberTheory/ABC/Witt/WeightsSupport.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.ABC.Witt.Weight
+ public import Mathlib.Algebra.MvPolynomial.CommRing
+@@ -118,7 +119,7 @@
+     OnSupp (fun m => ¬P m) (f - keep P f) := by
+   classical
+   intro m h hm
+-  exact mem_support_iff.mp h (by rw [coeff_sub, coeff_keep, ite_eq_left hm, sub_self])
++  exact mem_support_iff.mp h (by rw [MvPolynomial.coeff_sub, coeff_keep, ite_eq_left hm, sub_self])
+
+ theorem OnSupp.iff_mem :
+     OnSupp P f ↔ f ∈ restrictSupport R {m | P m} := Iff.rfl
+--- a/OAI/NumberTheory/ABC/Zero/Root.lean
++++ b/OAI/NumberTheory/ABC/Zero/Root.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import Mathlib.FieldTheory.Perfect
+ public import Mathlib.Algebra.MvPolynomial.PDeriv
+@@ -34,7 +35,7 @@
+     · rw [rz]; exact dvd_zero p
+     have t := congrArg (fun q => AddMonoidAlgebra.coeff q (m - Finsupp.single i 1)) (h i)
+     rw [coeff_pderiv, Finsupp.sub_add_single_one_cancel rz,
+-      AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, ← Nat.cast_add_one]
++      AddMonoidAlgebra.coeff_zero, zero_apply, ← Nat.cast_add_one]
+       at t
+     have val : (m - Finsupp.single i 1 : σ →₀ ℕ) i + 1 = m i := by
+       rw [Finsupp.tsub_apply, Finsupp.single_eq_same]
+@@ -76,17 +77,17 @@
+     induction Finset.univ (α := σ) using Finset.induction_on with
+     | empty => simp
+     | @insert j s hjs ih => rw [Finset.sum_insert hjs, Finset.sum_insert hjs,
+-        Derivation.add_apply, Derivation.smul_apply, ih, smul_eq_mul]
++        add_apply, smul_apply, ih, smul_eq_mul]
+   have he : L = M.det • pderiv i := by
+     apply derivation_ext
+     intro j
+     rw [hap]
+     change (M.adjugate * M) i j = _
+-    rw [M.adjugate_mul, Matrix.smul_apply, Matrix.one_apply, Derivation.smul_apply,
++    rw [M.adjugate_mul, Matrix.smul_apply, Matrix.one_apply, smul_apply,
+       pderiv_X, Pi.single_apply]
+     simp [eq_comm]
+   have hz : L f = 0 := by simp [hap, h]
+-  rw [he, Derivation.smul_apply, smul_eq_mul] at hz
++  rw [he, smul_apply, smul_eq_mul] at hz
+   exact (mul_eq_zero.mp hz).resolve_left hn
+
+ end OAI.NumberTheory.ABC.Zero
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Admissible.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Admissible.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Direct
+ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.FlexTopology
+@@ -43,7 +44,8 @@
+ abbrev Points (v : AbsoluteValue K ℝ) := {p : FlexPrice Plane v // Admissible H p}
+
+ instance : CompactSpace (Points H v) := by
+-  refine isCompact_iff_compactSpace.mp <| FlexPrice.isCompact_of_bddAbove ?_
++  refine isCompact_iff_compactSpace.mp <| FlexPrice.isCompact_of_bddAbove
++    (C := {p : FlexPrice Plane v | Admissible H p}) ?_
+     (fun L T => ⟨_, fun p hp => hp.1 L T⟩)
+   change IsClosed {p : FlexPrice Plane v | Admissible H p}
+   simp only [Admissible, BelowCost, FlexPrice.Fold, Set.ofPred_and, Set.ofPred_forall]
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Height/Amp.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Height/Amp.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.ProductFormula
+ import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Arch
+@@ -112,7 +113,7 @@
+       · exact hE
+       · exact hZ
+     · simpa using (exp_pos _).le
+-  · rw [add_comm, mul_add, exp_add, exp_nat_mul (log 2), exp_log (by norm_num)]
++  · rw [add_comm, mul_add, exp_add, exp_nat_mul _ (log 2), exp_log (by norm_num)]
+     simp
+
+ /-- Similarly at infinity, paying an extra bit per factor for the sum. -/
+--- a/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Soft.lean
++++ b/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Soft.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Defs
+ public import Mathlib.Topology.Order.WithTop
+@@ -287,7 +288,7 @@
+
+ @[fun_prop] lemma continuous_logBot : Continuous logBot := by
+   have habs : Continuous (fun x : ℝ => (⟨|x|, abs_nonneg _⟩ : NNReal)) :=
+-    continuous_id.abs.subtype_mk _
++    continuous_induced_rng.mpr continuous_id.abs
+   refine (expIso.symm.continuous.comp habs).congr (fun x => ?_)
+   change logBot |x| = logBot x
+   simp [logBot]
+--- a/OAI/NumberTheory/Transcendence/Arith/Gauge/Exact.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Gauge/Exact.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.Transcendence.Arith.Gauge.Det
+ public import OAI.NumberTheory.Transcendence.Arith.Gauge.Operations
+@@ -344,7 +345,7 @@
+     (N : ℕ) (hN : finrank K V ≤ N) :
+     -(finrank K V * (mean E + log N)) ≤ cost g := by
+   induction n : finrank K V using Nat.strong_induction_on generalizing V with
+-  | h n' ih =>
++  | ind n' ih =>
+     cases subsingleton_or_nontrivial V
+     · simp [cost_subsingleton, ← n, Module.finrank_zero_of_subsingleton]
+     obtain ⟨S,hS,hd⟩ := d.exists_line
+--- a/OAI/NumberTheory/Transcendence/Arith/Gauge/Minkowski.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Gauge/Minkowski.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.Transcendence.Arith.Gauge.NFLaws
+ import OAI.NumberTheory.Transcendence.Arith.Geometry.Count
+@@ -522,7 +523,7 @@
+       finrank K V * (t - baseLoss E - log N) - cost g ≤
+         logCount g (t + log (finrank K V + 1)) := by
+   induction hr : finrank K V using Nat.strong_induction_on generalizing V with
+-  | h n ih =>
++  | ind n ih =>
+     cases subsingleton_or_nontrivial V
+     · refine Eventually.of_forall fun t => ?_
+       rw [cost_subsingleton, ← hr, Module.finrank_zero_of_subsingleton,
+--- a/OAI/NumberTheory/Transcendence/Arith/Geometry/Count.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Geometry/Count.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.Transcendence.Arith.Geometry.Lattice
+ public import OAI.NumberTheory.Transcendence.Arith.Geometry.Mahler
+@@ -698,7 +699,7 @@
+   have hu := b.isUnit_det c
+   rw [Basis.det_apply, ← isUnit_iff_isUnit_det] at hu
+   refine ⟨hu.unit, fun i j => ?_⟩
+-  rw [Units.val_mul, mul_apply]
++  rw [Units.val_mul, Matrix.mul_apply]
+   simp only [GeneralLinearGroup.map_apply, IsUnit.unit_spec, Basis.toMatrix_apply]
+   exact (mul_repr b g hb (c j) i).symm
+
+--- a/OAI/NumberTheory/Transcendence/Arith/Geometry/Lattice.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Geometry/Lattice.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.Transcendence.Arith.Geometry.MinimaBasic
+ public import Mathlib.Algebra.Module.ZLattice.Covolume
+@@ -39,9 +40,11 @@
+
+ lemma discreteCost_lattice : DiscreteCost ℝ (L : Set E) (‖·‖) where
+   span := IsZLattice.span_top
+-  finite t := ((finite_inter_discrete L
+-    (Metric.isBounded_closedBall (x := (0 : E)) (r := t))).subset
+-      (fun x h => ⟨by simpa using h.2, h.1⟩)).image _
++  finite t := by
++    apply Set.Finite.image
++    apply (finite_inter_discrete L
++      (Metric.isBounded_closedBall (x := (0 : E)) (r := t))).subset
++    exact fun x h => ⟨by simpa using h.2, h.1⟩
+
+ lemma latticeMin_pos {i : ℕ} (hi : i < finrank ℝ E) : 0 < latticeMin L i := by
+   obtain ⟨x, _, hx, he⟩ := (discreteCost_lattice L).exists_eq hi
+--- a/OAI/NumberTheory/Transcendence/Arith/Geometry/MinimaBasic.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Geometry/MinimaBasic.lean
+@@ -1,4 +1,7 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
++
++import Mathlib.Data.Set.Finite.Lemmas
+
+ public import OAI.NumberTheory.Transcendence.Arith.Geometry.Minima
+ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+--- a/OAI/NumberTheory/Transcendence/Arith/Place/Approx.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Place/Approx.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.Transcendence.Arith.Place.Padic
+ public import OAI.NumberTheory.Transcendence.Arith.Place.Infinity
+@@ -641,9 +642,9 @@
+   v.algHom_ext (by simp)
+
+ def mapEquiv (e : K ≃+* L) (h : w.comap e.toRingHom = v) :
+-    v.place.Completion ≃ₐ[ℚ_[p]] w.place.Completion where
+-  __ := Place.mapEquiv e ((comap_eq_iff _).mp h)
+-  commutes' := (map e.toRingHom h).commutes
++    v.place.Completion ≃ₐ[ℚ_[p]] w.place.Completion :=
++  AlgEquiv.ofCommutes (Place.mapEquiv e ((comap_eq_iff _).mp h))
++    (map e.toRingHom h).commutes
+
+ lemma mapEquiv_apply (e : K ≃+* L) (h : w.comap e.toRingHom = v) (x) :
+     mapEquiv e h x = map e.toRingHom h x := rfl
+--- a/OAI/NumberTheory/Transcendence/Arith/Place/Defs.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Place/Defs.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import Mathlib.Topology.Algebra.Group.Units
+ public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
+@@ -83,11 +84,9 @@
+ def deg : ℕ := v.e * v.f
+
+ lemma e_pos : 0 < v.e := by
+-  let : AddMonoid.FG (𝓞 K) := AddMonoid.fg_of_addGroup_fg
+   exact Ideal.ramificationIdx_pos ..
+
+ lemma f_pos : 0 < v.f := by
+-  let : AddMonoid.FG (𝓞 K) := AddMonoid.fg_of_addGroup_fg
+   exact Ideal.inertiaDeg_pos ..
+
+ lemma deg_pos : 0 < v.deg := Nat.mul_pos v.e_pos v.f_pos
+@@ -313,16 +312,22 @@
+
+ @[simp] lemma norm_algebraMap (x : K) :
+     ‖algebraMap K v.Completion x‖ = v.abv x :=
+-  UniformSpace.Completion.norm_coe (WithAbs.toAbs v.abv x)
++  by
++    change ‖algebraMap K v.abv.Completion x‖ = _
++    rw [AbsoluteValue.Completion.algebraMap_def, AbsoluteValue.Completion.norm_coe]
++    rfl
+
+ lemma denseRange_algebraMap : DenseRange (algebraMap K v.Completion) := by
+   let e : v.abv.Completion ≃ᵢ v.Completion :=
+     ⟨v.completionEquiv.symm.toEquiv, Isometry.of_dist_eq fun _ _ => rfl⟩
+-  have h := e.surjective.denseRange.comp UniformSpace.Completion.denseRange_coe e.continuous
++  have h := e.surjective.denseRange.comp (AbsoluteValue.Completion.denseRange_coe v.abv) e.continuous
+   intro x
+   apply closure_mono _ (h x)
+   rintro _ ⟨y, rfl⟩
+-  exact ⟨y.ofAbs, rfl⟩
++  refine ⟨y.ofAbs, ?_⟩
++  change v.completionEquiv.symm (algebraMap K v.abv.Completion y.ofAbs) = _
++  rw [AbsoluteValue.Completion.algebraMap_def]
++  rfl
+
+ instance : NontriviallyNormedField v.Completion :=
+   ⟨by
+@@ -357,15 +362,22 @@
+ /-- Extend a norm-preserving embedding to completion. -/
+ def extend : v.Completion →+* F :=
+   (UniformSpace.Completion.extensionHom (f.comp (WithAbs.equiv v.abv).toRingHom)
+-    (v.isometry_comp_withAbs f hf).continuous).comp v.completionEquiv.toRingHom
++    (v.isometry_comp_withAbs f hf).continuous).comp
++      (AbsoluteValue.Completion.toCompletion.comp v.completionEquiv.toRingHom)
+
+ lemma extend_isometry : Isometry (v.extend f hf) :=
+-  (v.isometry_comp_withAbs f hf).completion_extension.comp v.completionEquiv_isometry
++  (v.isometry_comp_withAbs f hf).completion_extension.comp
++    ((AbsoluteValue.Completion.isometry_toCompletion v.abv).comp v.completionEquiv_isometry)
+
+ @[simp] lemma extend_apply (x : K) :
+     v.extend f hf (algebraMap K v.Completion x) = f x :=
+-  UniformSpace.Completion.extensionHom_coe (f.comp (WithAbs.equiv v.abv).toRingHom)
+-    (v.isometry_comp_withAbs f hf).continuous (WithAbs.toAbs v.abv x)
++  by
++    change (UniformSpace.Completion.extensionHom (f.comp (WithAbs.equiv v.abv).toRingHom)
++      (v.isometry_comp_withAbs f hf).continuous) (AbsoluteValue.Completion.toCompletion
++        (algebraMap K v.abv.Completion x)) = f x
++    rw [AbsoluteValue.Completion.algebraMap_def, AbsoluteValue.Completion.toCompletion_coe,
++      UniformSpace.Completion.extensionHom_coe]
++    rfl
+
+ @[simp] lemma norm_extend (x : v.Completion) :
+     ‖v.extend f hf x‖ = ‖x‖ := by
+--- a/OAI/NumberTheory/Transcendence/Arith/Place/Infinity.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Place/Infinity.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
+ public import Mathlib.NumberTheory.NumberField.Completion.InfinitePlace
+@@ -29,9 +30,8 @@
+ variable (v : InfinitePlace K)
+
+ def equivMathlib :
+-    (Place.inf v).Completion ≃ₐ[K] v.Completion where
+-  __ := (Place.inf v).completionEquiv.trans (InfinitePlace.Completion.equiv v).symm
+-  commutes' _ := rfl
++    (Place.inf v).Completion ≃ₐ[K] v.Completion :=
++  AlgEquiv.ofCommutes (Place.inf v).completionEquiv (fun _ => rfl)
+
+ lemma isometry_equivMathlib : Isometry (equivMathlib v) :=
+   Isometry.of_dist_eq fun _ _ => rfl
+@@ -44,7 +44,12 @@
+
+ @[simp] lemma embedding_algebraMap (x : K) :
+     embedding v (algebraMap K (Place.inf v).Completion x) = v.embedding x :=
+-  InfinitePlace.Completion.extensionEmbedding_coe v (WithAbs.toAbs v.val x)
++  by
++    change InfinitePlace.Completion.extensionEmbedding v
++      (algebraMap K v.Completion x) = v.embedding x
++    rw [AbsoluteValue.Completion.algebraMap_def, WithAbs.algebraMap_right_apply,
++      Algebra.algebraMap_self_apply]
++    exact InfinitePlace.Completion.extensionEmbedding_coe v (WithAbs.toAbs v.val x)
+
+ @[simp] lemma norm_embedding (x) : ‖embedding v x‖ = ‖x‖ :=
+   (isometry_embedding v).norm_map_of_map_zero (map_zero _) x
+@@ -93,10 +98,9 @@
+
+ variable {v}
+
+-def equivReal (hv : v.IsReal) : (Place.inf v).Completion ≃ₐ[ℝ] ℝ where
+-  __ := ringEquivReal hv
+-  commutes' x := Complex.ofReal_injective
+-    ((coe_ringEquivReal hv _).trans (embedding_algebraMap_real v x))
++def equivReal (hv : v.IsReal) : (Place.inf v).Completion ≃ₐ[ℝ] ℝ :=
++  AlgEquiv.ofCommutes (ringEquivReal hv) (fun x => Complex.ofReal_injective
++    ((coe_ringEquivReal hv _).trans (embedding_algebraMap_real v x)))
+
+ @[simp] lemma coe_equivReal (hv : v.IsReal) (x) :
+     (equivReal hv x : ℂ) = embedding v x :=
+@@ -112,9 +116,8 @@
+     equivReal hv (algebraMap K _ x) = InfinitePlace.embedding_of_isReal hv x :=
+   Complex.ofReal_injective (by simp)
+
+-def equivComplex (hv : v.IsComplex) : (Place.inf v).Completion ≃ₐ[ℝ] ℂ where
+-  __ := ringEquivComplex hv
+-  commutes' := embedding_algebraMap_real v
++def equivComplex (hv : v.IsComplex) : (Place.inf v).Completion ≃ₐ[ℝ] ℂ :=
++  AlgEquiv.ofCommutes (ringEquivComplex hv) (embedding_algebraMap_real v)
+
+ lemma equivComplex_apply (hv : v.IsComplex) (x) :
+     equivComplex hv x = embedding v x := rfl
+--- a/OAI/NumberTheory/Transcendence/Arith/Place/Value.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Place/Value.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
+ import Mathlib.RingTheory.Valuation.Integral
+@@ -59,7 +60,7 @@
+ private lemma toNNReal_exp {b : ℝ≥0} (hb : b ≠ 0) (n : ℤ) :
+     (WithZeroMulInt.toNNReal hb (exp n) : ℝ) = (b : ℝ) ^ n := by
+   rw [WithZeroMulInt.toNNReal_neg_apply _ (by simp), NNReal.coe_zpow]
+-  simp [WithZero.exp]
++  rw [WithZero.log_exp]
+
+ @[simp] lemma valToReal_zero : v.valToReal 0 = 0 := rfl
+
+@@ -149,9 +150,9 @@
+     {x : R} (hx : IsIntegral ℤ x) : w x ≤ 1 := by
+   let u : Valuation R ℝ≥0 :=
+     { toFun := fun x => ⟨w x, w.nonneg x⟩
+-      map_zero' := Subtype.ext (map_zero w)
+-      map_one' := Subtype.ext (map_one w)
+-      map_mul' := fun x y => Subtype.ext (map_mul w x y)
++      map_zero' := NNReal.eq (map_zero w)
++      map_one' := NNReal.eq (map_one w)
++      map_mul' := fun x y => NNReal.eq (map_mul w x y)
+       map_add_le_max' := fun x y => by
+         rcases le_max_iff.mp (hw x y) with h | h
+         · exact le_max_iff.mpr (Or.inl (NNReal.coe_le_coe.mp h))
+--- a/OAI/NumberTheory/Transcendence/Arith/Scl/Pack.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Scl/Pack.lean
+@@ -1,6 +1,8 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import Mathlib.Basic.Real.Basic
++import Mathlib.Algebra.Ring.Divisibility.Basic
+ public meta import OAI.NumberTheory.Transcendence.Arith.Scl.Simplex
+
+ /-!
+--- a/OAI/NumberTheory/Transcendence/Hermite.lean
++++ b/OAI/NumberTheory/Transcendence/Hermite.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import Mathlib.Algebra.Polynomial.FieldDivision
+ import Mathlib.Algebra.Polynomial.Roots
+@@ -77,7 +78,7 @@
+         iterate_derivative_X_pow_eq_C_mul, eval_finsetSum, eval_mul, eval_C, eval_pow, eval_X]
+       exact congrFun (congrFun ha i) ⟨n, hn⟩
+   funext r
+-  have := congrArg (fun p => coeff p r.val) h
++  have := congrArg (fun p : K[X] => p.coeff r.val) h
+   simpa [finsetSum_coeff, coeff_C_mul, coeff_X_pow, Fin.val_injective.eq_iff] using this
+
+ theorem jets_bijective (hx : Function.Injective x) (hm : N = ∑ i, m i) :
+--- a/OAI/NumberTheory/Transcendence/MatrixApprox/Basic.lean
++++ b/OAI/NumberTheory/Transcendence/MatrixApprox/Basic.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.Transcendence.MatrixApprox.Defs
+
+@@ -25,8 +26,8 @@
+ variable [Field K] [Fintype n]
+
+ theorem rank_add_le (A B : Matrix m n K) : (A + B).rank ≤ A.rank + B.rank := by
+-  unfold rank
+-  rw [mulVecLin_add]
++  rw [← Matrix.finrank_range_mulVecLin, ← Matrix.finrank_range_mulVecLin,
++    ← Matrix.finrank_range_mulVecLin, Matrix.mulVecLin_add]
+   exact (Submodule.finrank_mono (LinearMap.range_add_le _ _)).trans
+     (Submodule.finrank_add_le_finrank_add_finrank _ _)
+
+@@ -41,6 +42,7 @@
+ theorem eq_zero (h : LowRank 0 A) : A = 0 := by
+   classical
+   have he : A.rank = 0 := by simpa [LowRank] using h
++  rw [← Matrix.finrank_range_mulVecLin] at he
+   have hf : A.mulVecLin = 0 :=
+     LinearMap.range_eq_bot.mp (Submodule.finrank_eq_zero.mp he)
+   apply Matrix.ext_of_mulVec_single
+@@ -233,7 +235,7 @@
+   · simpa using (Real.exp_pos a).le
+
+ theorem one [DecidableEq m] : MatSmall 0 (1 : Matrix m m K) := by
+-  intro i j; rw [one_apply]; split <;> simp
++  intro i j; rw [Matrix.one_apply]; split <;> simp
+
+ end MatSmall
+ end small
+--- a/OAI/NumberTheory/Transcendence/MatrixApprox/Coords.lean
++++ b/OAI/NumberTheory/Transcendence/MatrixApprox/Coords.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.Transcendence.MatrixApprox.Factor
+ public import OAI.NumberTheory.Transcendence.MatrixApprox.Chain
+@@ -395,7 +396,7 @@
+ omit [Fintype m] [Fintype n] in
+ theorem reindex_one [One K] [Zero K] [DecidableEq m] [DecidableEq n] (e : m ≃ n) :
+     reindex e e (1 : Matrix m m K) = 1 := by
+-  ext; simp only [reindex_apply, submatrix_apply, one_apply, EmbeddingLike.apply_eq_iff_eq]
++  ext; simp only [reindex_apply, submatrix_apply, Matrix.one_apply, EmbeddingLike.apply_eq_iff_eq]
+
+ omit [Fintype m] [Fintype n] [Fintype p] [Fintype q] in
+ theorem map_reindex (e : m ≃ p) (f : n ≃ q) (A : Matrix m n K) (σ : K → L) :
+--- a/OAI/NumberTheory/Transcendence/MatrixApprox/Factor.lean
++++ b/OAI/NumberTheory/Transcendence/MatrixApprox/Factor.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.Transcendence.MatrixApprox.Basic
+ import OAI.NumberTheory.Transcendence.Shared.Rank
+@@ -38,13 +39,13 @@
+
+ theorem basisMap_apply [DecidableEq m] (f : n → m) (i j) :
+     basisMap K f i j = if i = f j then 1 else 0 := by
+-  simp only [basisMap, submatrix_apply, one_apply, id_eq]
++  simp only [basisMap, submatrix_apply, Matrix.one_apply, id_eq]
+   congr
+
+ @[simp]
+ theorem basisMap_id [DecidableEq m] :
+     basisMap K (id : m → m) = 1 := by
+-  ext; rw [basisMap_apply, one_apply]; rfl
++  ext; rw [basisMap_apply, Matrix.one_apply]; rfl
+
+ theorem basisMap_transpose (e : m ≃ n) :
+     (basisMap K e)ᵀ = basisMap K e.symm := by
+@@ -71,13 +72,13 @@
+     A * basisMap K f = A.submatrix id f := by
+   classical
+   ext
+-  simp [mul_apply, basisMap_apply]
++  simp [Matrix.mul_apply, basisMap_apply]
+
+ theorem basisMap_transpose_mul [Fintype m] (f : p → m) (A : Matrix m n K) :
+     (basisMap K f)ᵀ * A = A.submatrix f id := by
+   classical
+   ext
+-  simp [mul_apply, basisMap_apply]
++  simp [Matrix.mul_apply, basisMap_apply]
+
+ theorem submatrix_eq [Fintype m] [Fintype n] (A : Matrix m n K) (f : p → m) (g : q → n) :
+     A.submatrix f g = (basisMap K f)ᵀ * A * basisMap K g := by
+@@ -99,33 +100,33 @@
+   classical
+   rw [basisMap_transpose_mul]
+   ext i j
+-  simp only [submatrix_apply, id_eq, basisMap_apply, one_apply, hf.eq_iff]
++  simp only [submatrix_apply, id_eq, basisMap_apply, Matrix.one_apply, hf.eq_iff]
+
+ variable [Fintype m]
+
+ theorem basisMap_mul_apply (hf : Function.Injective f) (A : Matrix m n K) (i j) :
+     (basisMap K f * A) (f i) j = A i j := by
+   classical
+-  simp [mul_apply, basisMap_apply, hf.eq_iff]
++  simp [Matrix.mul_apply, basisMap_apply, hf.eq_iff]
+
+ theorem basisMap_mul_apply_of_notMem {i} (hi : i ∉ Set.range f)
+     (A : Matrix m n K) (j) :
+     (basisMap K f * A) i j = 0 := by
+   classical
+-  rw [mul_apply]
++  rw [Matrix.mul_apply]
+   refine Finset.sum_eq_zero (fun k _ => ?_)
+   rw [basisMap_apply, ite_eq_right (fun e => hi ⟨k, e.symm⟩), zero_mul]
+
+ theorem mul_basisMap_transpose_apply (hf : Function.Injective f) (A : Matrix n m K) (i j) :
+     (A * (basisMap K f)ᵀ) i (f j) = A i j := by
+   classical
+-  simp [mul_apply, basisMap_apply, hf.eq_iff]
++  simp [Matrix.mul_apply, basisMap_apply, hf.eq_iff]
+
+ theorem mul_basisMap_transpose_apply_of_notMem {j} (hj : j ∉ Set.range f)
+     (A : Matrix n m K) (i) :
+     (A * (basisMap K f)ᵀ) i j = 0 := by
+   classical
+-  rw [mul_apply]
++  rw [Matrix.mul_apply]
+   refine Finset.sum_eq_zero (fun k _ => ?_)
+   rw [transpose_apply, basisMap_apply, ite_eq_right (fun e => hj ⟨k, e.symm⟩), mul_zero]
+
+@@ -200,6 +201,7 @@
+ theorem exists_factor_cols (g : p → n) (h : A.rank ≤ (A.submatrix id g).rank) :
+     ∃ Y : Matrix p n K, A.submatrix id g * Y = A := by
+   rw [← range_le_iff_exists_mul]
++  rw [← Matrix.finrank_range_mulVecLin, ← Matrix.finrank_range_mulVecLin] at h
+   refine ge_of_eq (Submodule.eq_of_le_of_finrank_le ?_ h)
+   exact (range_le_iff_exists_mul ..).mpr ⟨_, mul_basisMap A g⟩
+
+@@ -297,7 +299,7 @@
+   next hy =>
+     subst y
+     rw [submatrix_apply, Function.update_self]
+-    simpa only [mul_apply, mul_comm, smul_eq_mul, submatrix_apply, id_eq] using
++    simpa only [Matrix.mul_apply, mul_comm, smul_eq_mul, submatrix_apply, id_eq] using
+       (Matrix.ext_iff.mpr e x k).symm
+   next hy =>
+     rw [submatrix_apply, Function.update_of_ne hy]; rfl
+--- a/OAI/NumberTheory/Transcendence/MatrixApprox/PiKronecker.lean
++++ b/OAI/NumberTheory/Transcendence/MatrixApprox/PiKronecker.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.Transcendence.MatrixApprox.Defs
+ public import Mathlib.LinearAlgebra.PiTensorProduct.Basis
+@@ -226,19 +227,19 @@
+ variable [CommSemiring R]
+
+ /-- Multilinear tensoring. -/
+-def piKVecMulti : MultilinearMap R (fun i => μ i → R) ((∀ i, μ i) → R) where
++def piKVecMulti : MultilinearMap (RingHom.id R) (fun i => μ i → R) ((∀ i, μ i) → R) where
+   toFun := piKVec
+   map_update_add' _ _ _ _ := by
+     funext
+     simp only [Pi.add_apply, piKVec_update, add_mul]
+   map_update_smul' _ _ _ _ := by
+     funext
+-    simp only [Pi.smul_apply, piKVec_update, smul_mul_assoc]
++    simp only [Pi.smul_apply, piKVec_update, smul_mul_assoc, RingHom.id_apply]
+
+ theorem piKVecMulti_apply (v : ∀ i, μ i → R) : piKVecMulti v = piKVec v := rfl
+
+ /-- Kronecker product as a multilinear map of its factors. -/
+-def piKroneckerMulti : MultilinearMap R (fun i => Matrix (μ i) (ν i) R)
++def piKroneckerMulti : MultilinearMap (RingHom.id R) (fun i => Matrix (μ i) (ν i) R)
+     (Matrix (∀ i, μ i) (∀ i, ν i) R) where
+   toFun := piKronecker
+   map_update_add' _ _ _ _ := by
+@@ -356,10 +357,10 @@
+ variable {E : Type*} [AddCommMonoid E] [Module R E]
+
+ /-- Linearization. -/
+-def piKVecLift : MultilinearMap R (fun i => μ i → R) E ≃ₗ[R] (((∀ i, μ i) → R) →ₗ[R] E) :=
++def piKVecLift : MultilinearMap (RingHom.id R) (fun i => μ i → R) E ≃ₗ[R] (((∀ i, μ i) → R) →ₗ[R] E) :=
+   PiTensorProduct.lift.trans (piKVecEquiv.arrowCongr (LinearEquiv.refl _ _))
+
+-theorem piKVecLift_piKVec (f : MultilinearMap R (fun i => μ i → R) E) (v : ∀ i, μ i → R) :
++theorem piKVecLift_piKVec (f : MultilinearMap (RingHom.id R) (fun i => μ i → R) E) (v : ∀ i, μ i → R) :
+     piKVecLift f (piKVec v) = f v := by
+   change PiTensorProduct.lift f (piKVecEquiv.symm _) = _
+   rw [piKVecEquiv_symm_piKVec, PiTensorProduct.lift.tprod]
+--- a/OAI/NumberTheory/Transcendence/MatrixApprox/Tensor.lean
++++ b/OAI/NumberTheory/Transcendence/MatrixApprox/Tensor.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.Transcendence.MatrixApprox.PiKronecker
+ public import OAI.NumberTheory.Transcendence.MatrixApprox.Coords
+@@ -128,7 +129,7 @@
+ theorem telescoping {M : ι → Type*} {N : Type*}
+     [Semiring K] [∀ i, AddCommGroup (M i)] [AddCommGroup N]
+     [∀ i, Module K (M i)] [Module K N]
+-    (f : MultilinearMap K M N) (A B : ∀ i, M i) :
++    (f : MultilinearMap (RingHom.id K) M N) (A B : ∀ i, M i) :
+     ∃ D : ι → ∀ i, M i,
+       (∀ i, D i i = A i - B i) ∧
+       (∀ i j, j ≠ i → D i j = A j ∨ D i j = B j) ∧
+--- a/OAI/NumberTheory/Transcendence/Schanuel/CAT/Basic.lean
++++ b/OAI/NumberTheory/Transcendence/Schanuel/CAT/Basic.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+ public import Mathlib.Topology.MetricSpace.Lipschitz
+ public import Mathlib.Tactic.LinearCombination
+ public import Mathlib.Topology.UnitInterval
+@@ -157,7 +158,7 @@
+   have h :
+       Tendsto (fun i => ((1 - (r i : ℝ)) * dist (f i) a + r i * dist (g i) b) +
+         dist (r i) t * dist a b) l (𝓝 0) := by
+-    have hr' := (continuous_subtype_val.tendsto t).comp hr
++    have hr' := (continuous_subtypeVal.tendsto t).comp hr
+     simpa using (((tendsto_const_nhds (x := (1:ℝ))).sub hr').mul
+       (tendsto_iff_dist_tendsto_zero.mp hf) |>.add
+       (hr'.mul (tendsto_iff_dist_tendsto_zero.mp hg))).add
+@@ -216,7 +217,7 @@
+     simpa only [← hc, hf.dist_eq] using cn (f a) (f b) t (f z)
+
+ theorem space (hs : Geoconvex s) : Space s :=
+-  of_range (by simpa) isometry_subtype_coe
++  of_range (by simpa) isometry_subtypeVal
+
+ theorem range_iso {f : Y → X} (hf : Isometry f) :
+     Geoconvex (Set.range f) := by
+@@ -229,7 +230,7 @@
+   have h := dist_chord_le a b x x t
+   rw [chord_same] at h
+   have h0 := unitInterval.nonneg t
+-  have h1 := unitInterval.one_minus_nonneg t
++  have h1 := unitInterval.one_sub_nonneg t
+   linear_combination h + (1 - (t : ℝ)) * ha + (t : ℝ) * hb
+
+ theorem equalizer {f g : X → Y} (hf : Isometry f) (hg : LipschitzWith 1 g) :
+@@ -252,7 +253,7 @@
+
+ theorem val_chord {s : Set X} [Space s] (a b : s) (t : I) :
+     ((chord a b t : s) : X) = chord (a : X) b t :=
+-  map_chord isometry_subtype_coe a b t
++  map_chord isometry_subtypeVal a b t
+
+ /-- Polarization on two directed chords. -/
+ def cross (a b c d : X) : ℝ :=
+@@ -290,7 +291,7 @@
+   rw [dist_comm d a, dist_comm d c] at hd
+   unfold cross
+   have h0 := unitInterval.nonneg t
+-  have h1 := unitInterval.one_minus_nonneg t
++  have h1 := unitInterval.one_sub_nonneg t
+   linear_combination (1 - (t : ℝ)) * hb + (t : ℝ) * hd
+
+ private theorem polar {A B c : ℝ} (a : 0 < A) (b : 0 < B)
+--- a/OAI/NumberTheory/Transcendence/Schanuel/Cube/Geodesic.lean
++++ b/OAI/NumberTheory/Transcendence/Schanuel/Cube/Geodesic.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Basic
+ public import OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Comparison
+@@ -70,8 +71,10 @@
+       |>.ultrafilter_le_nhds (F.map P) (le_principal_iff.mpr bound)
+     exact ⟨_, ((Price.continuous_eval y).tendsto q).comp (show Tendsto P F (𝓝 q) from h)⟩
+   choose p hp using lim
+-  exact ⟨⟨p, Price.closed.mem_of_tendsto (tendsto_pi_nhds.mpr hp) (Eventually.of_forall Price.spec)⟩,
+-    tendsto_id'.mp (IsInducing.subtypeVal.tendsto_nhds_iff.mpr (tendsto_pi_nhds.mpr hp))⟩
++  have h := Price.closed.mem_of_tendsto (tendsto_pi_nhds.mpr hp) (Eventually.of_forall Price.spec)
++  refine ⟨⟨p,h⟩, tendsto_id'.mp ?_⟩
++  exact (tendsto_subtype_rng (f := fun x : Price K S => (⟨x, x.property⟩ :
++      {q : Obj K S → ℝ // IsPrice q})) (x := ⟨p,h⟩)).mpr (tendsto_pi_nhds.mpr hp)
+
+ /-- Stretch, with incidence conclusion. -/
+ theorem stretch [Finite S] [Nonempty S] [Finite T] [Nonempty T]
+--- a/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Boundary.lean
++++ b/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Boundary.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Menu
+
+@@ -170,7 +171,9 @@
+   obtain ⟨d,c,y, gap, hd, hy⟩ := seed_coupon p hg one
+   let near := U ∩ {q | q.pay d < q.pay c + (γ - 1) ∧ q.pay c + (γ - 10) < q.pay y}
+   have near_mem : near ∈ 𝓝 p := by
+-    refine inter_mem mem (inter_mem ?_ ?_)
++    refine inter_mem mem ?_
++    rw [Set.setOf_and]
++    refine inter_mem ?_ ?_
+     · exact (isOpen_lt (Price.pay_continuous d)
+         ((Price.pay_continuous c).add continuous_const)).mem_nhds hd
+     · exact (isOpen_lt ((Price.pay_continuous c).add continuous_const)
+--- a/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/FiniteGeneration.lean
++++ b/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/FiniteGeneration.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import Mathlib.GroupTheory.Finiteness
+ public import Mathlib.Basic.Real.Basic
+@@ -28,7 +29,7 @@
+ /-- Gordan's lemma, here with a single inequality. -/
+ theorem fg_cut (w : M →* Multiplicative ℤ) {P : Submonoid M} (hP : P.FG) :
+     (cut w P).FG := by
+-  obtain ⟨s, rfl⟩ := hP
++  obtain ⟨s, rfl⟩ := Submonoid.isMulFG_iff.mp hP
+   -- Use multiplicity vectors on s plus a slot for leftover weight.
+   let G := Multiplicative (Option s → ℕ)
+   have : WellQuasiOrderedLE G := inferInstanceAs (WellQuasiOrderedLE (Option s → ℕ))
+--- a/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Weights.lean
++++ b/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Weights.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Powers
+ public import OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.FiniteGeneration
+@@ -107,7 +108,7 @@
+       Submonoid.closure_le.mpr Set.inter_subset_right,
+       c, fun n x hx => g (ofAdd n, x) (words_iff.mp hx)⟩
+     have f := fs.inter_of_left (P.bank b)
+-    exact ⟨f.toFinset, by rw [f.coe_toFinset]; rfl⟩
++    exact (Submonoid.fg_iff _).mpr ⟨_, rfl, f⟩
+   · rintro _ ⟨⟨n,x⟩, ⟨hx, hn⟩, rfl⟩
+     obtain ⟨c, h⟩ := (hb n x hx).liquid
+     obtain ⟨s, fs, g⟩ := cash (δ:=δ) (c:=c) hn h
+@@ -135,13 +136,13 @@
+       (∀ n x, (n,x) ∈ B → ∀ i, P.price i x ≤ n * b i) ∧
+       ∀ n x j, issues M n x j → 0 ≤ j → x ∈ Words B n := by
+   let w : GradedTensor K S →* _ := MonoidHom.snd _ _
+-  obtain ⟨s, hs⟩ := fg_cut w fg
++  obtain ⟨s, hs, fs⟩ := (Submonoid.fg_iff _).mp (fg_cut w fg)
+   let B : Alpha K S := (fun t => (toAdd t.1.1, t.1.2)) '' (s : Set (GradedTensor K S))
+   have good (t) (ht : t ∈ (s : Set (GradedTensor K S))) :
+       t ∈ P.bank b ∧ 0 ≤ toAdd t.2 := by
+     have h : t ∈ cut w M := by rw [← hs]; exact Submonoid.subset_closure ht
+     exact ⟨ok h.1, h.2⟩
+-  refine ⟨B, s.finite_toSet.image _, ?_, ?_⟩
++  refine ⟨B, fs.image _, ?_, ?_⟩
+   · rintro n x ⟨t, ht, e⟩ i
+     obtain ⟨rfl,rfl⟩ := Prod.mk.inj e
+     obtain ⟨⟨h, _⟩, pos⟩ := good t ht
+--- a/OAI/NumberTheory/Transcendence/Schanuel/TensorPrice/Basic.lean
++++ b/OAI/NumberTheory/Transcendence/Schanuel/TensorPrice/Basic.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Tensor
+ public import OAI.NumberTheory.Transcendence.Tensor.Price
+@@ -270,7 +271,8 @@
+
+ lemma continuous_of {A : Type*} [TopologicalSpace A] {f : A → Price K S}
+     (h : ∀ x, Continuous (fun a => f a x)) : Continuous f :=
+-  IsInducing.subtypeVal.continuous_iff.mpr (continuous_pi h)
++  by
++    exact (continuous_pi h).subtype_mk (fun a => (f a).property)
+
+ lemma continuous_pull (f : S → S') : Continuous (fun p : Price K S' => p.pull f) :=
+   continuous_of (fun _ => continuous_eval _)
+--- a/OAI/NumberTheory/Transcendence/Schanuel/TensorPrice/Extension.lean
++++ b/OAI/NumberTheory/Transcendence/Schanuel/TensorPrice/Extension.lean
+@@ -1,4 +1,7 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
++
++import Mathlib.Data.Fin.Tuple.Sort
+
+ public import OAI.NumberTheory.Transcendence.Schanuel.TensorPrice.Labels
+
+--- a/OAI/NumberTheory/Transcendence/Schanuel/TensorPrice/Tensor.lean
++++ b/OAI/NumberTheory/Transcendence/Schanuel/TensorPrice/Tensor.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.Transcendence.Tensor.Layout.Restrictions
+ public import Mathlib.Data.Fintype.BigOperators
+@@ -149,7 +150,7 @@
+     (pi R).obj = ∏ i, (R i).obj := by
+   classical
+   induction hn : Fintype.card I using Nat.strong_induction_on generalizing I with
+-  | h n ih =>
++  | ind n ih =>
+     rcases isEmpty_or_nonempty I with he | ⟨⟨i⟩⟩
+     · rw [Fintype.prod_empty, ← one_obj, obj_eq]
+       exact .inl ⟨Equiv.ofUnique _ _, fun _ _ _ _ => trivial,
+--- a/OAI/NumberTheory/Transcendence/Schanuel/ThermalPrice/Operator.lean
++++ b/OAI/NumberTheory/Transcendence/Schanuel/ThermalPrice/Operator.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.Transcendence.Schanuel.ThermalPrice.Defs
+ public import Mathlib.Analysis.CStarAlgebra.Matrix
+@@ -175,7 +176,7 @@
+     {M : ∀ i, Matrix (A i) (B i) ℂ} {a : I → ℝ} (h : ∀ i, Op (M i) (a i)) :
+     Op (Matrix.of (fun (x : ∀ i, A i) (y : ∀ i, B i) => ∏ i, M i (x i) (y i))) (∏ i, a i) := by
+   induction hn : Fintype.card I using Nat.strong_induction_on generalizing I with
+-  | h n IH =>
++  | ind n IH =>
+     rcases isEmpty_or_nonempty I with e|hne
+     · simp only [Finset.univ_eq_empty, Finset.prod_empty]
+       refine Op.of_sq zero_le_one fun v => ?_
+--- a/OAI/NumberTheory/Transcendence/Shared/AGL/Tile.lean
++++ b/OAI/NumberTheory/Transcendence/Shared/AGL/Tile.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.Transcendence.Drive.AGL
+ public import OAI.NumberTheory.Transcendence.Shared.Matrix.BlockUnitriangular
+@@ -120,7 +121,7 @@
+       (if j = none then f.offset i else 0) := by
+   cases j with
+   | none => rw [ite_eq_left rfl]; rfl
+-  | some _ => rw [ite_eq_right (by simp), add_zero]; exact mul_apply ..
++  | some _ => rw [ite_eq_right (by simp), add_zero]; exact Matrix.mul_apply ..
+
+ theorem entry_mul_sub (f g : AGL ι R) (i : ι) (j : Option ι) :
+     (f * g).entry i j - g.entry i j = (∑ k, (f.lin.val - 1) i k * g.entry k j) +
+@@ -433,7 +434,7 @@
+ variable {X Y : Type*} {A B : ℕ} {p q : X → Prop}
+
+ theorem mono [Finite X] (h : Rare A p) (hq : ∀ x, q x → p x) : Rare A q :=
+-  (Nat.mul_le_mul_left _ (Nat.card_mono (s := q) (t := p) (Set.toFinite _) (fun _ => hq _))).trans h
++  (Nat.mul_le_mul_left _ (Nat.card_mono (s := {x | q x}) (t := {x | p x}) (Set.toFinite _) (fun _ => hq _))).trans h
+
+ theorem weaken (h : Rare A p) (hB : B ≤ A) : Rare B p :=
+   (Nat.mul_le_mul_right _ hB).trans h
+--- a/OAI/NumberTheory/Transcendence/Shared/Batcher.lean
++++ b/OAI/NumberTheory/Transcendence/Shared/Batcher.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import Mathlib.Data.Fin.Tuple.Basic
+ public import Mathlib.Order.MinMax
+@@ -410,12 +411,12 @@
+ def partner (j x : ℕ) : ℕ := x ^^^ 2 ^ j
+
+ @[simp] theorem partner_partner (j x : ℕ) : partner j (partner j x) = x :=
+-  Nat.xor_xor_cancel_right x (2 ^ j)
++  by simp [partner, Nat.xor_assoc]
+
+ theorem partner_ne (j x : ℕ) : partner j x ≠ x := by
+   intro heq
+   have h := congrArg (fun y ↦ x ^^^ y) heq
+-  simp [partner] at h
++  simp [partner, ← Nat.xor_assoc] at h
+
+ /-- A comparator partner is a valid position in the same power-of-two array. -/
+ theorem partner_lt {b j x : ℕ} (hx : x < 2 ^ b) (hj : j < b) : partner j x < 2 ^ b :=
+--- a/OAI/NumberTheory/Transcendence/Shared/Compound.lean
++++ b/OAI/NumberTheory/Transcendence/Shared/Compound.lean
+@@ -1,5 +1,7 @@
+ module
+-
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
++
++import Mathlib.LinearAlgebra.Matrix.SchurComplement
+ public import Mathlib.Data.Set.PowersetCard
+ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+ import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
+@@ -233,7 +235,7 @@
+ theorem det_mul_expand_cols [Fintype n] [DecidableEq m] [Fintype m]
+     (A : Matrix m n R) (B : Matrix n m R) :
+     (A * B).det = ∑ x : m → n, (A.submatrix id x).det * ∏ i, B (x i) i := by
+-  simp only [det_apply', mul_apply, Fintype.prod_sum, Finset.prod_mul_distrib, Finset.mul_sum,
++  simp only [det_apply', Matrix.mul_apply, Fintype.prod_sum, Finset.prod_mul_distrib, Finset.mul_sum,
+     Finset.sum_mul, submatrix_apply, id_eq, mul_assoc]
+   rw [Finset.sum_comm]
+
+--- a/OAI/NumberTheory/Transcendence/Shared/Matrix/BlockUnitriangular.lean
++++ b/OAI/NumberTheory/Transcendence/Shared/Matrix/BlockUnitriangular.lean
+@@ -1,8 +1,10 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import Mathlib.LinearAlgebra.Matrix.Block
+ public import Mathlib.LinearAlgebra.Matrix.Kronecker
+ public import Mathlib.RingTheory.Nilpotent.Basic
++import Mathlib.Algebra.Ring.GeomSum
+
+ /-!
+ # Upper block-unitriangular matrices
+@@ -87,21 +89,21 @@
+
+ protected theorem smul [SMulZeroClass S R] (h : M.BlockStrictTriangular b) (a : S) :
+     (a • M).BlockStrictTriangular b :=
+-  fun _ _ hij => by rw [smul_apply, h hij, smul_zero]
++  fun _ _ hij => by rw [Matrix.smul_apply, h hij, smul_zero]
+
+ end
+
+ protected theorem add [Preorder α] [AddZeroClass R] (h : M.BlockStrictTriangular b)
+     (k : N.BlockStrictTriangular b) : (M + N).BlockStrictTriangular b :=
+-  fun _ _ hij => by rw [add_apply, h hij, k hij, add_zero]
++  fun _ _ hij => by rw [Matrix.add_apply, h hij, k hij, add_zero]
+
+ protected theorem neg [Preorder α] [NegZeroClass R] (h : M.BlockStrictTriangular b) :
+     (-M).BlockStrictTriangular b :=
+-  fun _ _ hij => by rw [neg_apply, h hij, neg_zero]
++  fun _ _ hij => by rw [Matrix.neg_apply, h hij, neg_zero]
+
+ protected theorem sub [Preorder α] [SubNegZeroMonoid R] (h : M.BlockStrictTriangular b)
+     (k : N.BlockStrictTriangular b) : (M - N).BlockStrictTriangular b :=
+-  fun _ _ hij => by rw [sub_apply, h hij, k hij, sub_eq_add_neg, neg_zero, add_zero]
++  fun _ _ hij => by rw [Matrix.sub_apply, h hij, k hij, sub_eq_add_neg, neg_zero, add_zero]
+
+ protected theorem sum {ι : Type*} [Preorder α] [AddCommMonoid R] {s : Finset ι}
+     {f : ι → Matrix m m R} (h : ∀ i ∈ s, (f i).BlockStrictTriangular b) :
+@@ -117,7 +119,7 @@
+     (k : ∀ ⦃i j⦄, N i j ≠ 0 → b i ≤ b j) :
+     (M * N).BlockStrictTriangular b := by
+   intro i j hij
+-  rw [mul_apply]
++  rw [Matrix.mul_apply]
+   refine Finset.sum_eq_zero fun l _ => ?_
+   by_contra hne
+   exact hij ((h.lt (left_ne_zero_of_mul hne)).trans_le (k (right_ne_zero_of_mul hne)))
+@@ -133,7 +135,7 @@
+ theorem blockTriangular_mul [LinearOrder α] (h : N.BlockStrictTriangular b)
+     (k : M.BlockTriangular b) : (M * N).BlockStrictTriangular b := by
+   intro i j hij
+-  rw [mul_apply]
++  rw [Matrix.mul_apply]
+   refine Finset.sum_eq_zero fun l _ => ?_
+   by_contra hne
+   have hm : b i ≤ b l := le_of_not_gt fun hi => left_ne_zero_of_mul hne (k hi)
+@@ -155,11 +157,11 @@
+     blockDepth b i + l.length ≤ blockDepth b j := by
+   induction l generalizing i with
+   | nil =>
+-    simp [one_apply] at hne
++    simp [Matrix.one_apply] at hne
+     obtain ⟨rfl, _⟩ := hne
+     simp
+   | cons M l ih =>
+-    rw [List.prod_cons, mul_apply] at hne
++    rw [List.prod_cons, Matrix.mul_apply] at hne
+     obtain ⟨k, _, hk⟩ := Finset.exists_ne_zero_of_sum_ne_zero hne
+     have hi := blockDepth_lt ((h M List.mem_cons_self).lt (left_ne_zero_of_mul hk))
+     have hj := ih (fun N hn => h _ (List.mem_cons_of_mem _ hn)) (right_ne_zero_of_mul hk)
+@@ -169,7 +171,7 @@
+ theorem prod_eq_zero {l : List (Matrix m m R)}
+     (h : ∀ M ∈ l, M.BlockStrictTriangular b) (hlen : Fintype.card m ≤ l.length) : l.prod = 0 := by
+   ext i j
+-  rw [zero_apply]
++  rw [Matrix.zero_apply]
+   by_contra hne
+   exact (blockDepth_lt_card b j).not_ge
+     (hlen.trans (le_add_self.trans (depth_add_length_le h hne)))
+@@ -193,7 +195,7 @@
+
+ theorem blockUnitriangular_iff [AddGroup R] [One R] :
+     M.BlockUnitriangular b ↔ (M - 1).BlockStrictTriangular b := by
+-  simp only [BlockUnitriangular, BlockStrictTriangular, sub_apply, sub_eq_zero]
++  simp only [BlockUnitriangular, BlockStrictTriangular, Matrix.sub_apply, sub_eq_zero]
+
+ namespace BlockUnitriangular
+
+@@ -220,7 +222,7 @@
+ theorem mk (hd : ∀ i, M i i = 1) (hlt : ∀ ⦃i j⦄, i ≠ j → M i j ≠ 0 → b i < b j) :
+     M.BlockUnitriangular b := by
+   intro i j hij
+-  rw [one_apply]
++  rw [Matrix.one_apply]
+   split_ifs with hij'
+   · subst j; exact hd _
+   · exact of_not_not fun h => hij (hlt hij' h)
+@@ -245,17 +247,17 @@
+     [ZeroHomClass F R S] [OneHomClass F R S]
+     (h : M.BlockUnitriangular b) (f : F) : (M.map f).BlockUnitriangular b := by
+   intro i j hij
+-  rw [map_apply, h hij, one_apply, one_apply]
++  rw [map_apply, h hij, Matrix.one_apply, Matrix.one_apply]
+   split <;> simp
+
+ protected theorem fromBlocks [DecidableEq n] {c : n → α} {P : Matrix n n R}
+     (h : M.BlockUnitriangular b) (k : P.BlockUnitriangular c) :
+     (M.fromBlocks 0 0 P).BlockUnitriangular (Sum.elim b c) := by
+   rintro (i|i) (j|j) hij <;> simp only [Sum.elim_inl, Sum.elim_inr] at hij
+-  · simp [h hij, one_apply]
++  · simp [h hij, Matrix.one_apply]
+   · simp
+   · simp
+-  · simp [k hij, one_apply]
++  · simp [k hij, Matrix.one_apply]
+
+ end
+
+@@ -274,14 +276,14 @@
+
+ theorem add [AddZeroClass R] [One R] (h : M.BlockUnitriangular b)
+     (k : N.BlockStrictTriangular b) : (M + N).BlockUnitriangular b :=
+-  fun _ _ hij => by rw [add_apply, h hij, k hij, add_zero]
++  fun _ _ hij => by rw [Matrix.add_apply, h hij, k hij, add_zero]
+
+ variable [Fintype m]
+
+ protected theorem mul [NonAssocSemiring R] (h : M.BlockUnitriangular b)
+     (k : N.BlockUnitriangular b) : (M * N).BlockUnitriangular b := by
+   intro i j hij
+-  rw [mul_apply, Finset.sum_eq_single_of_mem i (Finset.mem_univ _)]
++  rw [Matrix.mul_apply, Finset.sum_eq_single_of_mem i (Finset.mem_univ _)]
+   · rw [h.diag, k hij, one_mul]
+   intro l _ hne
+   by_contra hn
+@@ -333,7 +335,7 @@
+     ext i j
+     have hb : blockDepth b i = blockDepth b j := i.prop.trans j.prop.symm
+     change M i j = _
+-    simp only [h' (not_lt_of_ge hb.ge), one_apply, Subtype.val_inj]
++    simp only [h' (not_lt_of_ge hb.ge), Matrix.one_apply, Subtype.val_inj]
+   rw [he, det_one]
+
+ theorem inv_mul (h : M.BlockUnitriangular b) : M⁻¹ * M = 1 := nonsing_inv_mul _ (by simp [h.det])
+--- a/OAI/NumberTheory/Transcendence/Shared/Matrix/UnitriangularGrowth.lean
++++ b/OAI/NumberTheory/Transcendence/Shared/Matrix/UnitriangularGrowth.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.Transcendence.Shared.Matrix.BlockUnitriangular
+ public import Mathlib.Analysis.Normed.Ring.Basic
+@@ -28,7 +29,7 @@
+       (blockDepth_lt_card _ i))
+   induction l generalizing i with
+   | nil =>
+-    rw [List.prod_nil, one_apply]
++    rw [List.prod_nil, Matrix.one_apply]
+     split <;> simp
+   | cons A l ih =>
+     specialize ih (fun a ha => ht _ (.tail _ ha)) (fun a ha => h _ (.tail _ ha))
+--- a/OAI/NumberTheory/Transcendence/Shared/MvPolynomial/Coefficient.lean
++++ b/OAI/NumberTheory/Transcendence/Shared/MvPolynomial/Coefficient.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import Mathlib.Algebra.MvPolynomial.CommRing
+ public import Mathlib.Algebra.MvPolynomial.Eval
+@@ -23,12 +24,12 @@
+
+ public theorem coeff_X_apply [DecidableEq σ] (m : σ →₀ ℕ) (i : σ) :
+     coeff m (X i : MvPolynomial σ R) = if Finsupp.single i 1 = m then 1 else 0 :=
+-  coeff_X i m
++  by simpa only [eq_comm (a := Finsupp.single i 1)] using (coeff_X (R := R) i m)
+
+ @[simp]
+ public theorem coeff_monomial_apply [DecidableEq σ] (m n : σ →₀ ℕ) (a : R) :
+     coeff m (monomial n a) = if n = m then a else 0 :=
+-  coeff_monomial m n a
++  by simpa only [eq_comm (a := n)] using coeff_monomial m n a
+
+ public theorem coeff_mul_apply [DecidableEq σ] (p q : MvPolynomial σ R) (m : σ →₀ ℕ) :
+     coeff m (p * q) = ∑ ij ∈ Finset.antidiagonal m, coeff ij.1 p * coeff ij.2 q :=
+@@ -37,11 +38,11 @@
+ public theorem coeff_smul_apply {S : Type*} [SMulZeroClass S R]
+     (m : σ →₀ ℕ) (a : S) (p : MvPolynomial σ R) :
+     coeff m (a • p) = a • coeff m p :=
+-  coeff_smul m a p
++  by simp [coeff]
+
+ public theorem coeff_neg_apply {T : Type*} [CommRing T] (m : σ →₀ ℕ)
+     (p : MvPolynomial σ T) : coeff m (-p) = -coeff m p :=
+-  coeff_neg σ m p
++  by simp [coeff]
+
+ public theorem coeff_sub_apply {T : Type*} [CommRing T] (m : σ →₀ ℕ)
+     (p q : MvPolynomial σ T) : coeff m (p - q) = coeff m p - coeff m q := by
+@@ -49,7 +50,7 @@
+
+ public theorem coeff_one_apply [DecidableEq σ] (m : σ →₀ ℕ) :
+     coeff m (1 : MvPolynomial σ R) = if 0 = m then 1 else 0 :=
+-  coeff_one m
++  by simpa only [eq_comm (a := (0 : σ →₀ ℕ))] using coeff_one (R := R) m
+
+ public theorem coeff_map_apply {T : Type*} [CommSemiring T] (f : R →+* T)
+     (p : MvPolynomial σ R) (m : σ →₀ ℕ) : coeff m (map f p) = f (coeff m p) :=
+@@ -61,7 +62,7 @@
+
+ public theorem coeff_C_apply [DecidableEq σ] (m : σ →₀ ℕ) (a : R) :
+   coeff m (C a : MvPolynomial σ R) = if 0 = m then a else 0 :=
+-  coeff_C m a
++  by simpa only [eq_comm (a := (0 : σ →₀ ℕ))] using coeff_C m a
+
+ public theorem coeff_C_mul_apply (m : σ →₀ ℕ) (a : R) (p : MvPolynomial σ R) :
+     coeff m (C a * p) = a * coeff m p :=
+--- a/OAI/NumberTheory/Transcendence/Shared/MvPolynomial/Norm.lean
++++ b/OAI/NumberTheory/Transcendence/Shared/MvPolynomial/Norm.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.Transcendence.Shared.MvPolynomial.Coefficient
+
+@@ -81,7 +82,7 @@
+ def addNorm : AddGroupSeminorm (MvPolynomial σ R) where
+   toFun p := ∑ d ∈ p.support, v (coeff d p) * radiusWeight r d
+   map_zero' := by simp
+-  neg' p := by simp [map_neg_eq_map]
++  neg' p := by simp [MvPolynomial.coeff_neg, map_neg_eq_map]
+   add_le' p q := by
+     classical
+     let s := p.support ∪ q.support
+--- a/OAI/NumberTheory/Transcendence/Shared/MvPolynomial/Sum.lean
++++ b/OAI/NumberTheory/Transcendence/Shared/MvPolynomial/Sum.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import Mathlib.Algebra.MvPolynomial.Equiv
+ public import OAI.NumberTheory.Transcendence.Shared.MvPolynomial.CoeffsSubring
+@@ -68,7 +69,7 @@
+     Finsupp.sumFinsuppEquivProdFinsupp.symm.injective.eq_iff.trans
+       (iff_of_eq (Prod.mk.injEq a b i j))
+   simp only [this]
+-  by_cases h : a = i <;> simp [h]
++  by_cases h : a = i <;> simp [h, eq_comm (a := j)]
+
+ lemma sumAlgEquiv_symm_monomial_monomial (x : R) :
+     (sumAlgEquiv R σ τ).symm (monomial a (monomial b x)) = monomial (a.sumElim b) x := by
+--- a/OAI/NumberTheory/Transcendence/Shared/PolyAction/Coords.lean
++++ b/OAI/NumberTheory/Transcendence/Shared/PolyAction/Coords.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.Transcendence.Shared.PolyAction.Defs
+ public import Mathlib.Algebra.MvPolynomial.Degrees
+@@ -86,7 +87,7 @@
+ def coeffVec (d : ℕ) : MvPolynomial σ R →ₗ[R] (Mon σ d → R) where
+   toFun p m := coeff m.val p
+   map_add' p q := by funext m; simp [coeff_add_apply]
+-  map_smul' a p := by funext m; simp
++  map_smul' a p := by funext m; simp [MvPolynomial.coeff_smul]
+
+ lemma coeffVec_apply (m : Mon σ d) (p : MvPolynomial σ R) : coeffVec d p m = coeff m.val p :=
+   rfl
+--- a/OAI/NumberTheory/Transcendence/Shared/Rank.lean
++++ b/OAI/NumberTheory/Transcendence/Shared/Rank.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import Mathlib.Data.Matrix.ColumnRowPartitioned
+ public import Mathlib.LinearAlgebra.Matrix.Rank
+@@ -41,21 +42,21 @@
+     have hspan : Submodule.span K (range (M.row ∘ rows)) = Submodule.span K (range M.row) := by
+       apply Submodule.eq_of_le_of_finrank_eq
+       · exact Submodule.span_mono (range_comp_subset_range ..)
+-      · rw [← M.rank_eq_finrank_span_row, hq]
++      · rw [M.finrank_span_range_row, hq]
+         simpa [Set.finrank] using (linearIndependent_iff_card_eq_finrank_span.mp hrows).symm
+     -- Restricting both equal spaces to the selected columns preserves equality.
+     have hrank : (M.submatrix rows cols).rank = (M.submatrix id cols).rank := by
+-      rw [Matrix.rank_eq_finrank_span_row, Matrix.rank_eq_finrank_span_row]
++      rw [← Matrix.finrank_span_range_row, ← Matrix.finrank_span_range_row]
+       have hs := congrArg (Submodule.map restrict) hspan
+       rw [Submodule.map_span, Submodule.map_span, ← range_comp, ← range_comp] at hs
+       exact congrArg (fun S : Submodule K (q → K) => Module.finrank K S) hs
+     have hfull : (M.submatrix rows cols).rank = Fintype.card q := by
+-      rw [hrank, Matrix.rank_eq_finrank_span_cols]
++      rw [hrank, ← Matrix.finrank_span_range_col]
+       exact (linearIndependent_iff_card_eq_finrank_span.mp hcols).symm
+     have h : LinearIndependent K (M.submatrix rows cols).row := by
+       apply linearIndependent_iff_card_eq_finrank_span.mpr
+-      exact hfull.symm.trans (Matrix.rank_eq_finrank_span_row _)
+-    exact ((Matrix.isUnit_iff_isUnit_det _).mp (Matrix.linearIndependent_rows_iff_isUnit.mp h)).ne_zero
++      exact hfull.symm.trans (Matrix.finrank_span_range_row _).symm
++    exact ((Matrix.isUnit_iff_isUnit_det _).mp (Matrix.linearIndependent_row_iff_isUnit.mp h)).ne_zero
+
+ lemma exists_independent_rows (M : Matrix m n K) (h : Fintype.card q ≤ M.rank) :
+     ∃ f : q ↪ m, LinearIndependent K (M.row ∘ f) := by
+@@ -64,7 +65,7 @@
+   let := Fintype.ofInjective s hs
+   replace h : Fintype.card q ≤ Fintype.card ι := by
+     rw [linearIndependent_iff_card_eq_finrank_span.mp hi, Set.finrank, hs',
+-      ← M.rank_eq_finrank_span_row]
++      M.finrank_span_range_row]
+     exact h
+   obtain ⟨e⟩ := Function.Embedding.nonempty_of_card_le h
+   exact ⟨e.trans ⟨s, hs⟩, hi.comp _ e.injective⟩
+@@ -78,7 +79,7 @@
+     ∃ (f : q ↪ m) (g : q ↪ n), (M.submatrix f g).det ≠ 0 := by
+   obtain ⟨f, hf⟩ := M.exists_independent_rows h
+   let N := M.submatrix f id
+-  have hN : N.rank = Fintype.card q := N.rank_eq_finrank_span_row.trans
++  have hN : N.rank = Fintype.card q := N.finrank_span_range_row.symm.trans
+     (linearIndependent_iff_card_eq_finrank_span.mp hf).symm
+   obtain ⟨g, hg⟩ := N.exists_independent_cols hN.ge
+   exact ⟨f, g, (N.det_submatrix_ne_zero_iff hN id g).mpr ⟨hf, hg⟩⟩
+@@ -128,7 +129,7 @@
+ omit [Fintype m] in
+ lemma range_le_iff_rank (M : Matrix m n K) (N : Matrix m p K) :
+     M.mulVecLin.range ≤ N.mulVecLin.range ↔ (M.fromCols N).rank ≤ N.rank := by
+-  rw [rank, rank, range_fromCols]
++  rw [← finrank_range_mulVecLin, ← finrank_range_mulVecLin, range_fromCols]
+   constructor
+   · intro h
+     exact Submodule.finrank_mono (sup_le h le_rfl)
+@@ -148,7 +149,7 @@
+ lemma injective_mulVec_iff_rank (M : Matrix m n K) :
+     Function.Injective M.mulVec ↔ M.rank = Fintype.card n := by
+   change Function.Injective M.mulVecLin ↔ _
+-  rw [← LinearMap.ker_eq_bot, ← Submodule.finrank_eq_zero, rank]
++  rw [← LinearMap.ker_eq_bot, ← Submodule.finrank_eq_zero, ← finrank_range_mulVecLin]
+   have h := M.mulVecLin.finrank_range_add_finrank_ker
+   rw [Module.finrank_pi] at h
+   omega
+@@ -156,7 +157,7 @@
+ lemma surjective_mulVec_iff_rank (M : Matrix m n K) :
+     Function.Surjective M.mulVec ↔ M.rank = Fintype.card m := by
+   change Function.Surjective M.mulVecLin ↔ _
+-  rw [← LinearMap.range_eq_top, rank, ← Module.finrank_pi K]
++  rw [← LinearMap.range_eq_top, ← finrank_range_mulVecLin, ← Module.finrank_pi K]
+   constructor
+   · intro h; rw [h]; simp
+   · exact Submodule.eq_top_of_finrank_eq
+@@ -196,7 +197,7 @@
+ lemma rank_add_rank_le_rank_mul_add_card {m n p K : Type*} [Field K] [Fintype n] [Fintype p]
+     (M : Matrix m n K) (N : Matrix n p K) :
+     M.rank + N.rank ≤ (M * N).rank + Fintype.card n := by
+-  rw [rank, rank, rank, mulVecLin_mul, LinearMap.range_comp]
++  rw [← finrank_range_mulVecLin, ← finrank_range_mulVecLin, ← finrank_range_mulVecLin, mulVecLin_mul, LinearMap.range_comp]
+   have hp := M.mulVecLin.finrank_range_add_finrank_ker
+   rw [Module.finrank_pi] at hp
+   have hn := M.mulVecLin.finrank_map_add_finrank_inf_ker N.mulVecLin.range
+--- a/OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Extraction.lean
++++ b/OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Extraction.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Kernel
+ public import Mathlib.Data.List.InsertIdx
+@@ -413,7 +414,7 @@
+       by_contra hn
+       exact hd (hf _ hn)
+     simp [hfd, hfb]
+-  · rw [ite_eq_right he]
++  · rw [ite_eq_right (Ne.symm he)]
+     have hgw : g w = 0 := by
+       by_contra hn
+       exact he (hg _ hn)
+--- a/OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Kernel.lean
++++ b/OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Kernel.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Wick
+ public import Mathlib.RingTheory.PowerSeries.WellKnown
+@@ -246,7 +247,7 @@
+   refine ⟨fun N ↦ approxPoly k c (N-d), fun N ↦ trimPole_eq_embed _ _ _ _, fun n ↦ ?_⟩
+   filter_upwards [eventually_ge_atTop (n+d+1)] with N hN
+   have hn : n < N-d := by omega
+-  simp [approxPoly, Polynomial.coeff_monomial, hn]
++  simp [approxPoly, Finsupp.single_apply, hn]
+
+ private theorem coeff_toLaurent_nat (P : Polynomial ℤ) (n : ℕ) :
+     P.toLaurent.coeff n = P.coeff n := by
+--- a/OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Rigidity.lean
++++ b/OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Rigidity.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ import Mathlib.Analysis.Calculus.Deriv.Slope
+ import Mathlib.Analysis.Calculus.FDeriv.Norm
+@@ -241,7 +242,7 @@
+   have hp : (f, g) ∈ closure (convexHull ℝ (S ×ˢ S)) := by
+     rw [convexHull_prod, closure_prod_eq]
+     exact ⟨hf, hg⟩
+-  exact closure_minimal (convexHull_min (fun p hp ↦ h p.1 hp.1 p.2 hp.2) hc) hclosed hp
++  exact closure_minimal (convexHull_min (s := S ×ˢ S) (fun p hp ↦ h p.1 hp.1 p.2 hp.2) hc) hclosed hp
+
+ variable [FiniteDimensional ℝ E] [Nontrivial E]
+
+--- a/OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostCargo.lean
++++ b/OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostCargo.lean
+@@ -1,4 +1,7 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
++
++import Mathlib.Data.Finset.Max
+
+ public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostNetwork
+ public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLArithmetic
+--- a/OAI/NumberTheory/Transcendence/Tensor/Tropical/Object.lean
++++ b/OAI/NumberTheory/Transcendence/Tensor/Tropical/Object.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.NumberTheory.Transcendence.Tensor.Layout.Restrictions
+ public import Mathlib.Analysis.Complex.Basic
+@@ -129,7 +130,7 @@
+     (pi R).obj = ∏ i, (R i).obj := by
+   classical
+   induction hn : Fintype.card I using Nat.strong_induction_on generalizing I with
+-  | h n ih =>
++  | ind n ih =>
+     rcases isEmpty_or_nonempty I with he | ⟨⟨i⟩⟩
+     · rw [Fintype.prod_empty, ← one_obj, obj_eq]
+       exact ⟨Equiv.ofUnique _ _, fun _ _ _ _ => trivial,
+--- a/OAI/RingTheory/LogValuation/Extension.lean
++++ b/OAI/RingTheory/LogValuation/Extension.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.RingTheory.LogValuation.Basic
+ public import Mathlib.RingTheory.Valuation.ValuationSubring
+@@ -72,7 +73,7 @@
+ noncomputable def ofSubring (S : ValuationSubring K) :
+     LogValuation K (Additive S.ValueGroupˣ) :=
+   let e := (OrderMonoidIso.withZeroUnits (α := S.ValueGroup)).symm
+-  LogValuation.ofValuation (S.valuation.map e.toMonoidWithZeroHom (OrderHomClass.monotone e))
++  LogValuation.ofValuation (S.valuation.map e.toOrderMonoidWithZeroHom)
+
+ theorem ofSubring_surjective (S : ValuationSubring K) :
+     Function.Surjective (ofSubring S) :=
+--- a/OAI/RingTheory/LogValuation/Gauss.lean
++++ b/OAI/RingTheory/LogValuation/Gauss.lean
+@@ -1,4 +1,5 @@
+ module
++-- Modified from openai/math at d8a83e95 for Lean and Mathlib 4.37.
+
+ public import OAI.RingTheory.LogValuation.Basic
+ public import Mathlib.Algebra.Group.UniqueProds.Basic
+@@ -168,7 +169,7 @@
+   map_one' := by rw [one_def, weightedSup_single]; simp
+   map_add' p q := by
+     refine le_of_terms _ _ fun i => ?_
+-    rw [coeff_add, Finsupp.add_apply]
++    rw [coeff_add, add_apply]
+     refine (add_le_add_left (v.map_add _ _) _).trans ?_
+     rw [← max_add_add_right]
+     exact max_le_max (term_le ..) (term_le ..)
+@@ -238,7 +239,7 @@
+
+ /-- Weighted Gauss valuation for univariate polynomials. -/
+ def gauss : LogValuation A[X] Γ :=
+-  (v.monoidGauss (multiplesHom Γ g)).comap (toFinsuppIso A).toRingHom
++  (v.monoidGauss (multiplesHom Γ g)).comap (RingHom.id _)
+
+ theorem gauss_apply (p : A[X]) :
+     v.gauss g p = p.support.sup fun i => v (p.coeff i) + ↑(i • g) := rfl
+@@ -263,27 +264,27 @@
+
+ theorem le_gauss (p : A[X]) (i : ℕ) :
+     v (p.coeff i) + ↑(i • g) ≤ v.gauss g p :=
+-  v.le_monoidGauss (multiplesHom Γ g) p.toFinsupp i
++  v.le_monoidGauss (multiplesHom Γ g) p i
+
+ theorem gauss_le_iff :
+     v.gauss g p ≤ b ↔ ∀ i : ℕ, v (p.coeff i) + ↑(i • g) ≤ b :=
+-  v.monoidGauss_le_iff (multiplesHom Γ g) (p := p.toFinsupp)
++  v.monoidGauss_le_iff (multiplesHom Γ g) (p := p)
+
+ theorem gauss_lt_iff :
+     v.gauss g p < b ↔ ∀ i : ℕ, v (p.coeff i) + ↑(i • g) < b :=
+-  v.monoidGauss_lt_iff (multiplesHom Γ g) (p := p.toFinsupp)
++  v.monoidGauss_lt_iff (multiplesHom Γ g) (p := p)
+
+ theorem exists_mem_eq_gauss (hp : p ≠ 0) :
+     ∃ i ∈ p.support, v (p.coeff i) + ↑(i • g) = v.gauss g p :=
+-  v.exists_mem_eq_monoidGauss (multiplesHom Γ g) (p := p.toFinsupp)
+-    (by simpa using hp)
++  v.exists_mem_eq_monoidGauss (multiplesHom Γ g) (p := p)
++    hp
+
+ theorem exists_eq_gauss (p : A[X]) :
+     ∃ i : ℕ, v (p.coeff i) + ↑(i • g) = v.gauss g p :=
+-  v.exists_eq_monoidGauss (multiplesHom Γ g) p.toFinsupp
++  v.exists_eq_monoidGauss (multiplesHom Γ g) p
+
+ instance [v.Faithful] : (v.gauss g).Faithful :=
+-  (v.monoidGauss (multiplesHom Γ g)).faithful_comap _ (toFinsuppIso A).injective
++  (v.monoidGauss (multiplesHom Γ g)).faithful_comap _ Function.injective_id
+
+ instance [Algebra k A] [v.Trivial k] : (v.gauss g).Trivial k where
+   eq_zero' x hx := by

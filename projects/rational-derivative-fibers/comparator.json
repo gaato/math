@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RationalDerivativeFibers.uniformEstimate",
+    "RationalDerivativeFibers.fixedTarget",
+    "RationalDerivativeFibers.possibleLimits",
+    "RationalDerivativeFibers.largestFibers",
+    "RationalDerivativeFibers.secondLargest"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

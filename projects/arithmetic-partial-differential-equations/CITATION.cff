@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use these Lean proofs, please cite this formalization."
+type: software
+title: "Finite or dense rational solution sets for equations in arithmetic partial derivatives"
+authors:
+  - given-names: "Gakuto"
+    family-names: "Furuya"
+    orcid: "https://orcid.org/0009-0001-7732-2716"
+license: Apache-2.0
+keywords:
+  - arithmetic partial derivative
+  - rational height
+  - number theory
+  - formal proof
+  - Lean 4

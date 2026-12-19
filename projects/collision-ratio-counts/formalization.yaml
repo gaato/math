@@ -1,0 +1,188 @@
+version: "v0.4"
+
+project:
+  name: "Counting collision ratios and the gaps between successful indices"
+  description: >-
+    For the ordinary derivative put H = 1/log 4. Count n > 1 up to X for which
+    every target in [0,H] is approximated within a/n by both rates D(x)/(x log
+    x) at a positive-output collision cn,c(n+1), with the multiplier c chosen
+    per target. At a = H the count grows logarithmically. For a > H it is
+    X^(1−H/a) times a positive nonconstant periodic function of log X, up to a
+    lower order term. For consecutive successful indices in (X,2X], division of
+    their gaps by any eventually positive scale gives convergence against all
+    continuous tests valued in [0,1] exactly when the scale grows faster than
+    X^(H/a). The limit then concentrates at zero.
+  # Palomar uses a structured author to link an ORCID iD. The upstream v0.4 schema only accepts names.
+  authors:
+    - name: "Gakuto Furuya"
+      github: "gaato"
+      orcid: "0009-0001-7732-2716"
+  responsible_maintainers: ["Gakuto Furuya"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25", "11N56"]
+
+sources:
+  - title: "Counting collision ratios and the gaps between successful indices"
+    type: original-proof
+    relationship: other
+    note: >-
+      This project presents our counting asymptotic, oscillation and spacing
+      theorems for successful ratios.
+  - title: "Arithmetic Subderivatives and Leibniz-Additive Functions"
+    authors: ["Jorma K. Merikoski", "Pentti Haukkanen", "Timo Tossavainen"]
+    type: paper
+    id: "https://arxiv.org/abs/1901.02216"
+    location: "Theorem 5.1"
+    relationship: background
+    note: >-
+      The classical upper bound for D(n)/(n log n) sets the reference rate H =
+      1/log 4.
+  - title: "How to Differentiate a Number"
+    authors: ["Victor Ufnarovski", "Bo Åhlander"]
+    type: paper
+    id: "https://cs.uwaterloo.ca/journals/JIS/VOL6/Ufnarovski/ufnarovski.pdf#page=14"
+    location: "Theorems 16 and 17"
+    relationship: background
+    note: >-
+      The condition for an integral logarithmic derivative accounts for rounding
+      the prime exponents in the prescribed gap divisor.
+
+related_formalizations:
+  - id: "arithmetic-derivative at faeff78985afacd102bfb564ef83381270075e45"
+    relationship: builds-on
+    note: >-
+      This private research revision supplies 120 support modules. Their source
+      files are included unchanged.
+
+status:
+  scope: >-
+    The opening count uses m=1 and K=0. The results allow a prescribed positive
+    gap divisor m and a lower output constraint indexed by K. At a=H logarithmic
+    growth persists precisely for powers of two as divisors. The spacing results
+    require a>H.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: CollisionCounts.threshold
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: CollisionCounts.boundary
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: CollisionCounts.periodicCount
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: CollisionCounts.clusterInterval
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: CollisionCounts.spacing
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: CollisionCounts.gapLimit
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: CollisionCounts.meanGaps
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex developed the mathematical arguments and Lean proofs in the
+        research project. It prepared the comparison targets and documentation
+        and ran local Lean checks.
+  notes: >-
+    Gakuto Furuya directed the research and selected the results.
+    The AI contribution includes the mathematics and the code.
+
+fidelity:
+  divergences: >-
+    We count successful indices n in (0,X] and study gaps between those indices
+    in (X,2X]. Each n must exceed K+1. Its collision multiplier c may vary with
+    the target and is subject to m dividing c and D(cn) > Kc(n+1).
+
+review:
+  status: unchecked
+  notes: >-
+    Local checks cover the Lean proofs and their comparison with the
+    challenge. Independent human review is pending. Novelty remains
+    unconfirmed.
+
+alignment:
+  namespace: CollisionCounts
+  statements:
+    - source: "Threshold for unbounded success"
+      lean: CollisionCounts.threshold
+      module: Solution
+      status: proved
+      note: >-
+        There are arbitrarily large successful n exactly when a>H or when a=H
+        and m is a power of two.
+    - source: "Exact count at a=H"
+      lean: CollisionCounts.boundary
+      module: Solution
+      status: proved
+      note: >-
+        For m=1 and K=0 the count is floor(log₂ X)−2 from X=8 on. For m a power
+        of two there is an eventual constant offset.
+    - source: "Asymptotic number of successful ratios"
+      lean: CollisionCounts.periodicCount
+      module: Solution
+      status: proved
+      note: >-
+        A single positive continuously differentiable multiplicatively periodic
+        function handles all m and K for fixed a>H. It varies in every
+        neighbourhood of one.
+    - source: "Subsequential limits"
+      lean: CollisionCounts.clusterInterval
+      module: Solution
+      status: proved
+      note: >-
+        After normalization by X^(1−H/a), the cluster set is a nondegenerate
+        compact interval scaled by a factor depending on m and a.
+    - source: "Distances to neighbouring successes"
+      lean: CollisionCounts.spacing
+      module: Solution
+      status: proved
+      note: >-
+        The proportion with a neighbour in a radius much smaller than X^(H/a)
+        tends to zero. For radii of larger order it tends to one.
+    - source: "Convergence under arbitrary rescaling"
+      lean: CollisionCounts.gapLimit
+      module: Solution
+      status: proved
+      note: >-
+        For an eventually positive scale w(X), all test averages converge
+        exactly when X^(H/a)/w(X) tends to zero. The limits are the test values
+        at zero.
+    - source: "Normalization by the sample mean"
+      lean: CollisionCounts.meanGaps
+      module: Solution
+      status: proved
+      note: >-
+        Some continuous test gives a divergent sequence of averages even after
+        division by the sample mean.
+
+acknowledgements: >-
+  The author thanks fellow members of 数学を愛する会 for sparking his interest in
+  arithmetic derivatives, and the Lean and Mathlib communities.

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CollisionNote.collisionRates",
+    "CollisionNote.localRealization",
+    "CollisionNote.uniformRealization",
+    "CollisionNote.ratioCount"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

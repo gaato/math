@@ -1,0 +1,178 @@
+version: "v0.4"
+
+project:
+  name: "Growth rates at collisions of generalized arithmetic derivatives"
+  description: >-
+    Let D be a nonzero integer-valued function on the positive integers with
+    D(xy) = yD(x) + xD(y). Write R(n) = D(n)/(n log n) for n > 1.
+    Prescribe any sequence of positive integers m_i. The common finite
+    limits of R(a_i) and R(b_i) at collisions 1 < a_i < b_i form exactly
+    the smallest closed interval containing all prime rates R(p), even
+    when a_i and |D(a_i)|/b_i tend to infinity, b_i/a_i tends to 1,
+    and the gap equals gcd(a_i,b_i), is divisible by m_i and divides D(a_i).
+    For pairs cn and c(n+1), each such rate can be approximated in every
+    sufficiently large window of fixed positive relative width for n.
+    If D takes a positive value, a single n serves any bounded set of
+    nonnegative rates in the interval with positive outputs, with c
+    chosen for each target. The set need not be closed.
+    Allowing either output sign, a finite number of ratios per window
+    suffices exactly for bounded subsets of the interval. For a nonempty
+    such set the minimum is two if it contains both positive and negative
+    rates and one otherwise. The ratios may depend on the tolerance.
+  # Palomar uses a structured author to link an ORCID iD. The upstream v0.4 schema only accepts names.
+  authors:
+    - name: "Gakuto Furuya"
+      github: "gaato"
+      orcid: "0009-0001-7732-2716"
+  responsible_maintainers: ["Gakuto Furuya"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25", "11N56"]
+
+sources:
+  - title: "Growth rates at collisions of generalized arithmetic derivatives"
+    type: original-proof
+    relationship: other
+    note: >-
+      This Lean project first presented our limiting-rate, local and
+      compact uniform realization results in commit 805c209. This revision
+      extends uniform realization to bounded sets and gives the minimum
+      number of ratios.
+  - title: "How to Differentiate a Number"
+    authors: ["Victor Ufnarovski", "Bo Åhlander"]
+    type: paper
+    id: "https://cs.uwaterloo.ca/journals/JIS/VOL6/Ufnarovski/ufnarovski.pdf#page=19"
+    location: "Journal of Integer Sequences 6 (2003), Article 03.3.4, §11, p. 19, Conjectures 15 and 16"
+    relationship: background
+    note: >-
+      Conjectures 15 and 16 motivate the study of collisions. The
+      selected theorems concern rates and the number of input ratios.
+  - title: "The arithmetic derivative and Leibniz-additive functions"
+    authors: ["Pentti Haukkanen", "Jorma K. Merikoski", "Timo Tossavainen"]
+    type: paper
+    id: "https://arxiv.org/abs/1803.06849"
+    location: "Corollary 2.1"
+    relationship: background
+    note: "For positive n the function D(n)/n is completely additive. The included code proves the identities it uses."
+  - title: "The Arithmetic Partial Derivative"
+    authors: ["Brad Emmons", "Xiao Xiao"]
+    type: paper
+    id: "https://cs.uwaterloo.ca/journals/JIS/VOL25/Xiao/xiao3.pdf#page=10"
+    location: "Journal of Integer Sequences 25 (2022), Article 22.4.7, §3.2, p. 10, opening example"
+    relationship: background
+    note: >-
+      For the partial derivative at a fixed prime p, their example gives
+      equal derivatives at cn and c(n+1) with n = p^p and c = n^n.
+      Our theorem characterizes limiting rates at collisions for arbitrary
+      nonzero integer-valued derivatives satisfying the product rule.
+
+related_formalizations:
+  - id: "https://github.com/gaato/arithmetic-derivative-collisions/tree/0b3f4e713df1f75ad6a3ae7c3e08c515d521d942"
+    relationship: builds-on
+    note: "This package reproduces the four statements and proofs from the standalone repository."
+  - id: "https://github.com/gaato/arithmetic-derivative-collisions/tree/805c209dea223a965c0e88ab356d6a5db704f6d4"
+    relationship: supersedes
+    note: >-
+      The earlier selection included the conjectures and three rate
+      results. This selection covers rates only, extends uniform
+      realization to bounded sets and adds the minimum ratio count.
+  - id: "arithmetic-derivative at faeff78985afacd102bfb564ef83381270075e45"
+    relationship: builds-on
+    note: >-
+      The nine support modules come from this private revision. Only
+      the import prefix changed. The package builds independently.
+
+status:
+  scope: >-
+    Four comparison targets in CollisionNote. The limit, local and ratio-count theorems
+    assume D is nonzero. Uniform realization assumes D takes a positive
+    value and gives positive outputs. The windows constrain n, with no
+    upper bound on the gap c.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: CollisionNote.collisionRates
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: CollisionNote.localRealization
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: CollisionNote.uniformRealization
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: CollisionNote.ratioCount
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["gpt-6.3-astra"]
+      tool_setup: >-
+        Codex developed the mathematical arguments and Lean formalization
+        in the source project.
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["gpt-6.3-astra"]
+      tool_setup: >-
+        Prepared the standalone statements and documentation and ran
+        local checks with Lean 4.37.0 and Mathlib.
+  notes: >-
+    Gakuto Furuya directed the research and selected the result for
+    packaging. The AI contribution includes the mathematics and the code.
+
+fidelity:
+  divergences: >-
+    The rate theorems use natural inputs including zero. The product rule
+    forces D(0) = 0, and each positive-input rule extends by that value.
+    The limits use only inputs greater than one. No normalization at
+    primes is imposed.
+
+review:
+  status: self-assessed
+  notes: >-
+    The author checked selected steps in the earlier construction.
+    An AI review of the earlier version suggested the single-ratio
+    criterion. Codex extended it to finite k and formalized the proof.
+    Independent human review is pending. Novelty remains unconfirmed.
+
+alignment:
+  namespace: CollisionNote
+  statements:
+    - source: "Growth-rate question posed in this project"
+      lean: CollisionNote.collisionRates
+      module: Solution
+      status: proved
+      note: "The interval of prime rates is preserved for any sequence of prescribed gap divisors."
+    - source: "Local realization question posed in this project"
+      lean: CollisionNote.localRealization
+      module: Solution
+      status: proved
+      note: "Interval membership is equivalent to approximation in every sufficiently large relative window for n."
+    - source: "Uniform realization question posed in this project"
+      lean: CollisionNote.uniformRealization
+      module: Solution
+      status: proved
+      note: "One ratio (n+1)/n serves any bounded set of nonnegative rates in the interval with positive outputs at the chosen precision."
+    - source: "Minimum number of ratios"
+      lean: CollisionNote.ratioCount
+      module: Solution
+      status: proved
+      note: "For any target set and finite k, the theorem characterizes coverage with at most k ratios per window."
+
+acknowledgements: >-
+  The author thanks fellow members of 数学を愛する会
+  for sparking his interest in arithmetic derivatives,
+  and the Lean and Mathlib communities.
