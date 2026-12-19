@@ -133,9 +133,10 @@ fidelity:
 review:
   status: unchecked
   notes: >-
-    Local checks cover the Lean proofs and their comparison with the
-    challenge. Independent human review is pending. Novelty remains
-    unconfirmed.
+    Local checks cover the Lean proofs and their comparison with the challenge.
+    Independent human review is pending. We found no earlier description of the
+    joint second-order limit regions for collision gaps in the literature
+    surveyed.
 
 alignment:
   namespace: CollisionDistance

@@ -109,7 +109,9 @@ review:
   notes: >-
     The author checked selected proof steps by hand and used ChatGPT to
     compare the Lean statements of Conjectures 15 and 16 with the paper.
-    Independent human review is pending. Novelty remains unconfirmed.
+    Independent human review is pending.
+    We found no published solution by other authors to either conjecture
+    for integer-valued derivatives in the literature surveyed.
 
 alignment:
   namespace: ElementaryCollisions

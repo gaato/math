@@ -128,7 +128,7 @@ review:
     f8a456d, inspected the sources and CI results, and checked numerical
     examples. The agent did not run a local Lean build or inspect axiom
     dependencies with Lean. Independent human review is pending.
-    Novelty remains unconfirmed.
+    We found no earlier result of this generality in the literature surveyed.
 
 alignment:
   namespace: CollisionCounts

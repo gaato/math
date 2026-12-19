@@ -146,7 +146,9 @@ review:
     The author checked selected steps in the earlier construction.
     An AI review of the earlier version suggested the single-ratio
     criterion. Codex extended it to finite k and formalized the proof.
-    Independent human review is pending. Novelty remains unconfirmed.
+    Independent human review is pending.
+    We found no earlier characterization of limiting rates at collisions
+    in this generality in the literature surveyed.
 
 alignment:
   namespace: CollisionNote

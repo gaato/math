@@ -112,9 +112,10 @@ fidelity:
 review:
   status: unchecked
   notes: >-
-    Local checks cover the Lean proofs and their comparison with the
-    challenge. Independent human review is pending. Novelty remains
-    unconfirmed.
+    Local checks cover the Lean proofs and their comparison with the challenge.
+    Independent human review is pending. We found no earlier criterion in the
+    literature surveyed for when a given accuracy and cost budget yield a
+    positive density of successful indices.
 
 alignment:
   namespace: CollisionAccuracy

@@ -92,8 +92,8 @@ fidelity:
 review:
   status: unchecked
   notes: >-
-    Local checks include Lean and Comparator. Independent human review
-    is pending. Novelty remains unconfirmed.
+    Local checks include Lean and Comparator. Independent human review is
+    pending.
 
 alignment:
   namespace: ArithmeticDerivative.PartialQ

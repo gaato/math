@@ -129,7 +129,9 @@ review:
   notes: >-
     Claude Fable 5.2 and ChatGPT 6.3 Astra Pro reviewed an earlier
     draft. The depth-four proof was added later. Independent human review is pending.
-    Novelty remains unconfirmed.
+    The literature surveyed contained no earlier finite-or-dense
+    classification in this generality or encoding of arbitrarily many
+    integer variables using two fixed primes.
 
 alignment:
   namespace: ArithmeticDerivative.HigherOperators

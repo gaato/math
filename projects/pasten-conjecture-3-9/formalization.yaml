@@ -123,9 +123,10 @@ fidelity:
 review:
   status: unchecked
   notes: >-
-    Local checks cover the Lean proofs and their comparison with the
-    challenge. Independent human review is pending. Novelty remains
-    unconfirmed.
+    Local checks cover the Lean proofs and their comparison with the challenge.
+    Independent human review is pending. DkMath gives a related bound on small
+    derivatives. We found no earlier formula in the literature surveyed for the
+    exact minimum in pairMinimum.
 
 alignment:
   namespace: PastenBounds

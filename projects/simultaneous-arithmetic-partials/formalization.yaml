@@ -103,9 +103,10 @@ fidelity:
 review:
   status: unchecked
   notes: >-
-    Local checks cover the Lean proofs and their comparison with the
-    challenge. Independent human review is pending. Novelty remains
-    unconfirmed.
+    Local checks cover the Lean proofs and their comparison with the challenge.
+    Independent human review is pending. We found no earlier classification in
+    the literature surveyed of the possible fiber sizes along lines for two
+    distinct primes.
 
 alignment:
   namespace: PartialMultiplicities

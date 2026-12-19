@@ -94,9 +94,11 @@ fidelity:
 review:
   status: agent-reviewed
   notes: >-
-    Claude Fable 5.2 and ChatGPT 6.3 Astra Pro reviewed these results
-    in an earlier combined draft. Independent human review is pending.
-    Novelty remains unconfirmed.
+    Claude Fable 5.2 and ChatGPT 6.3 Astra Pro reviewed these results in an
+    earlier combined draft. Independent human review is pending. Pandey and
+    Saxena settled the fixed-exponent case of Conjecture 29. We found no earlier
+    result in the literature surveyed proving finiteness across all integer
+    exponents other than one for this class of operators.
 
 alignment:
   namespace: ArithmeticDerivative.HigherOperators
