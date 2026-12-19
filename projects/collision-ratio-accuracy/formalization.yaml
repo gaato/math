@@ -110,12 +110,15 @@ fidelity:
     concerns equality alone. Density counts indices below the cutoff.
 
 review:
-  status: unchecked
+  status: agent-reviewed
   notes: >-
-    Local checks cover the Lean proofs and their comparison with the challenge.
-    Independent human review is pending. We found no earlier criterion in the
-    literature surveyed for when a given accuracy and cost budget yield a
-    positive density of successful indices.
+    At a41c66c an AI agent compared the Challenge and Solution statements,
+    inspected the sources and CI results, and checked numerical examples. The
+    agent did not run Lean locally or check axiom dependencies with Lean.
+    Literature checks relied on summaries. Independent human review is
+    pending. We found no earlier criterion in the literature surveyed for when
+    a given accuracy and cost budget yield a positive density of successful
+    indices. Novelty remains unconfirmed.
 
 alignment:
   namespace: CollisionAccuracy

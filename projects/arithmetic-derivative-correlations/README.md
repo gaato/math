@@ -81,6 +81,32 @@ The summand at $n$ is at least $k^2/6$. The change in the main term
 from $n-1$ to $n$ is just $C(h)$. Comparing the errors at these two
 cutoffs rules out a smaller order. See [Peaks.lean](ArithmeticDerivative/Summatory/Peaks.lean).
 
+### Fixed and moving shifts in the literature
+
+Write $L(n)=\sum_{d\mid n}f(d)$ with $f(p^j)=1/p$ for primes $p$ and
+$j\ge1$, and $f(d)=0$ otherwise. See
+[En-naoui, equation (25)](https://arxiv.org/pdf/2305.09445#page=14).
+Then
+$$
+\sum_{d\le X}|f(d)|\le \log X\sum_p\frac{1}{p\log p}=O(\log X).
+$$
+For fixed $h>0$, the divisor-sum estimate of
+[Balasubramanian and Giri, Theorem 1 and Remark 1](https://arxiv.org/pdf/1408.3394#page=2)
+gives the same main term and an $O_h((\log N)^2)$ upper bound.
+Take both base functions equal to one and both divisor weights equal to
+$f$. The progression error is bounded, and multiplicativity is needed
+only for the Euler product. Shifting the summation endpoint to $N+h$
+changes the main term by a constant for fixed $h$.
+This gives the existence of the limit for each fixed positive shift.
+Recovering the shift from that limit requires the injectivity argument above.
+
+[Balasubramanian, Giri and Srivastav, Theorem A and Theorem 2.2](https://arxiv.org/pdf/1511.02221#page=1)
+distinguish fixed shifts from uniform estimates. The power decay required
+by Theorem 2.2 fails here since $f(2^j)=1/2$ for every $j\ge1$.
+The direct estimate here allows polynomially growing shifts. For fixed
+shifts, including zero, the lower bound shows why the squared logarithm
+cannot be replaced by a smaller order.
+
 ## Verification
 
 With Elan installed, run these commands from this directory.

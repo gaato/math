@@ -101,12 +101,15 @@ fidelity:
     The sign criterion on integers uses encard and allows noncoprime weights.
 
 review:
-  status: unchecked
+  status: agent-reviewed
   notes: >-
-    Local checks cover the Lean proofs and their comparison with the challenge.
-    Independent human review is pending. We found no earlier classification in
-    the literature surveyed of the possible fiber sizes along lines for two
-    distinct primes.
+    At a41c66c an AI agent compared the Challenge and Solution statements,
+    inspected the sources and CI results, and checked numerical examples. The
+    agent did not run Lean locally or check axiom dependencies with Lean.
+    Literature checks relied on summaries. Independent human review is
+    pending. We found no earlier classification in the literature surveyed of
+    the possible fiber sizes along lines for two distinct primes. Novelty
+    remains unconfirmed.
 
 alignment:
   namespace: PartialMultiplicities

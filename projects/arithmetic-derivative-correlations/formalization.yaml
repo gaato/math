@@ -28,7 +28,8 @@ sources:
     relationship: other
     note: >-
       This project presents our results on recovering a shift from correlations
-      and on the sharp summatory error.
+      and on the sharp summatory error. For fixed positive shifts the
+      upper bound also follows from earlier divisor-sum estimates.
   - title: "Asymptotics of partial sums of the Dirichlet series of the arithmetic derivative"
     authors: ["Pentti Haukkanen", "Jorma K. Merikoski", "Timo Tossavainen"]
     type: paper
@@ -39,6 +40,27 @@ sources:
       Background on partial sums for the arithmetic derivative and its
       logarithmic derivative. Here each summand pairs two inputs at a prescribed
       shift.
+  - title: "The Dirichlet series of the arithmetic derivative"
+    authors: ["Es-said En-naoui"]
+    type: paper
+    id: "https://arxiv.org/abs/2305.09445"
+    location: "Equation (25)"
+    relationship: background
+    note: "The logarithmic derivative is a divisor sum with weights supported on prime powers."
+  - title: "Mean-value of product of shifted multiplicative functions and average number of points on elliptic curves"
+    authors: ["R. Balasubramanian", "Sumit Giri"]
+    type: paper
+    id: "https://arxiv.org/abs/1408.3394"
+    location: "Theorem 1 and Remark 1"
+    relationship: background
+    note: "The fixed positive shift upper bound follows by using the divisor weights of L in both factors."
+  - title: "On correlations of certain multiplicative functions"
+    authors: ["R. Balasubramanian", "Sumit Giri", "Priyamvad Srivastav"]
+    type: paper
+    id: "https://arxiv.org/abs/1511.02221"
+    location: "Theorem A, Definition 2.1 and Theorem 2.2"
+    relationship: background
+    note: "The uniform theorem assumes power decay, which fails for these weights at powers of two."
 
 related_formalizations:
   - id: "arithmetic-derivative at faeff78985afacd102bfb564ef83381270075e45"
@@ -100,12 +122,15 @@ fidelity:
     hypothesis is the eventual inequality N+h(N) ≤ N^k for a fixed natural k.
 
 review:
-  status: unchecked
+  status: agent-reviewed
   notes: >-
-    Local checks cover the Lean proofs and their comparison with the challenge.
-    Independent human review is pending. We found no earlier result in the
-    literature surveyed showing that the limiting correlation determines the
-    shift.
+    At a41c66c an AI agent compared the Challenge and Solution statements,
+    inspected the sources and CI results, and checked numerical examples. The
+    agent did not run Lean locally or check axiom dependencies with Lean.
+    Literature checks relied on summaries. Independent human review is
+    pending. We found no earlier result in the literature surveyed showing
+    that the limiting correlation determines the shift. Novelty remains
+    unconfirmed.
 
 alignment:
   namespace: ShiftCorrelations

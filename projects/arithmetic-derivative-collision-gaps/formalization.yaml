@@ -131,12 +131,18 @@ fidelity:
     impose no gap condition.
 
 review:
-  status: unchecked
+  status: agent-reviewed
   notes: >-
-    Local checks cover the Lean proofs and their comparison with the challenge.
-    Independent human review is pending. We found no earlier description of the
-    joint second-order limit regions for collision gaps in the literature
-    surveyed.
+    At a41c66c an AI agent compared the Challenge and Solution statements,
+    inspected the sources and CI results, and checked numerical examples. The
+    agent did not run Lean locally or check axiom dependencies with Lean.
+    Literature checks relied on summaries. The agent checked the abc statement
+    and scanned shared/atg for placeholders and axioms, but did not read the
+    ATG proofs or compare the files with the pinned OpenAI revision. We know
+    of no independent human review of the abc proof. Independent human review
+    is pending. We found no earlier description of the joint second-order
+    limit regions for collision gaps in the literature surveyed. Novelty
+    remains unconfirmed.
 
 alignment:
   namespace: CollisionDistance
