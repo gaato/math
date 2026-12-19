@@ -5,7 +5,9 @@
     "ArithmeticDerivative.HigherOperators.exceptionalFinite",
     "ArithmeticDerivative.HigherOperators.classification",
     "ArithmeticDerivative.HigherOperators.integerTest",
-    "ArithmeticDerivative.HigherOperators.twoPrimeTest"
+    "ArithmeticDerivative.HigherOperators.twoPrimeTest",
+    "ArithmeticDerivative.HigherOperators.Branching.prescribe",
+    "ArithmeticDerivative.HigherOperators.Branching.depthFourTest"
   ],
   "permitted_axioms": [
     "propext",

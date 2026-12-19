@@ -10,6 +10,7 @@ project:
     holds exactly when all homogeneous parts have a common nonzero solution.
     We encode integer polynomial solvability as density of a single
     homogeneous equation, even using only the primes 3 and 5 with iteration.
+    For up to fifteen integer variables, four nested derivatives suffice.
     Without an integer solution the encoded equation has only the zero solution.
   authors:
     - name: "Gakuto Furuya"
@@ -27,7 +28,7 @@ sources:
     type: original-proof
     relationship: other
     note: >-
-      This project presents the polynomial classification and both
+      This project presents the polynomial classification and three
       reductions.
   - title: "On Arithmetic Partial Differential Equations"
     authors: ["Pentti Haukkanen", "Jorma K. Merikoski", "Timo Tossavainen"]
@@ -60,7 +61,7 @@ sources:
     note: "Used only in the informal undecidability argument in the README."
 
 related_formalizations:
-  - id: "arithmetic-derivative at b5b470f69df1e61572d15de5f29d79033742bb52"
+  - id: "arithmetic-derivative at 018c7e44ef10f18ee39ac135e79efa7a0fa31acb"
     relationship: builds-on
     note: >-
       The proofs extend this private revision. All local dependencies
@@ -68,8 +69,8 @@ related_formalizations:
 
 status:
   scope: >-
-    Four comparison targets. The solution has no placeholders.
-    Challenge.lean has four intentional placeholders. Lean verifies
+    Six comparison targets. The solution has no placeholders.
+    Challenge.lean has six intentional placeholders. Lean verifies
     the reductions. The undecidability argument in the README is informal.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -95,6 +96,16 @@ status:
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: comparator.json
+    - declaration: ArithmeticDerivative.HigherOperators.Branching.prescribe
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: ArithmeticDerivative.HigherOperators.Branching.depthFourTest
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
 
 automation:
   methods:
@@ -104,7 +115,9 @@ automation:
       tool_setup: >-
         Developed the mathematical arguments, wrote the Lean proofs
         and prepared the project and documentation.
-  notes: "Gakuto Furuya directed the research."
+  notes: >-
+    Gakuto Furuya directed the research. A ChatGPT review suggested
+    the branching construction for depth four.
 
 fidelity:
   divergences: >-
@@ -115,8 +128,7 @@ review:
   status: agent-reviewed
   notes: >-
     Claude Fable 5.2 and ChatGPT 6.3 Astra Pro reviewed an earlier
-    draft without the explicit prime and degree certificate or the
-    separate height bound. Independent human review is pending.
+    draft. The depth-four proof was added later. Independent human review is pending.
     Novelty remains unconfirmed.
 
 alignment:
@@ -142,6 +154,16 @@ alignment:
       module: Solution
       status: proved
       note: "HomOn certifies primes 3 and 5 and degree 3N+1 for N variable occurrences. In the absence of an integral zero the encoded equation has just the zero solution."
+    - source: "Independent valuation increments"
+      lean: ArithmeticDerivative.HigherOperators.Branching.prescribe
+      module: Solution
+      status: proved
+      note: "All sixteen nonnegative increments can be prescribed simultaneously."
+    - source: "Depth-four encoding"
+      lean: ArithmeticDerivative.HigherOperators.Branching.depthFourTest
+      module: Solution
+      status: proved
+      note: "For up to fifteen variables, Form certifies depth at most four using 3 and 5 and degree 4N+1 for N variable occurrences."
 
 acknowledgements: >-
   The author thanks fellow members of 数学を愛する会 for sparking his

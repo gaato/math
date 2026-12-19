@@ -5,7 +5,8 @@ Given any polynomial with integer coefficients, we construct a single
 homogeneous equation in one rational input. Its solutions are dense in
 $\mathbb Q$ if the polynomial has an integer zero. Otherwise the sole
 solution is zero. The construction uses just the arithmetic partial
-derivatives at 3 and 5, with iteration.
+derivatives at 3 and 5. For up to fifteen integer variables,
+[depth four suffices](#four-nested-derivatives).
 
 For a prime $p$, put $D_p(x)=xv_p(x)/p$ for nonzero rational $x$ and
 $D_p(0)=0$. We first characterize when polynomial systems in these
@@ -34,7 +35,9 @@ set where both sides vanish and at most finitely many other solutions.
 | [exceptionalFinite](Solution.lean#L322) | Only finitely many solutions require cancellation across degrees. |
 | [classification](Solution.lean#L336) | The criterion above holds for every finite system. |
 | [integerTest](Solution.lean#L391) | First derivatives suffice to encode integer polynomial solvability if we may use one prime per variable. |
-| [twoPrimeTest](Solution.lean#L696) | Iteration allows the same reduction with just 3 and 5. |
+| [twoPrimeTest](Solution.lean#L715) | Iteration allows the same reduction with just 3 and 5. |
+| [Branching.prescribe](Solution.lean#L867) | A single nonzero input realizes any sixteen nonnegative valuation increments. |
+| [Branching.depthFourTest](Solution.lean#L1008) | Up to fifteen variables can be encoded using only 3 and 5 at derivative depth at most four. |
 
 ### Why only finitely many exceptions occur
 
@@ -104,7 +107,7 @@ $2s_{2j+1}-s_{2j}-s_{2j+2}=d_{2j}-d_{2j+1}$ now represents an arbitrary
 integer. Clearing denominators and multiplying by $x$ finishes the encoding.
 
 An integral zero gives a nonzero solution and hence density. Without one,
-the sole solution is zero. Lean verifies the two explicit reductions.
+the sole solution is zero.
 
 The certificate `HomOn {3, 5} (f.encodingDegree + 1) f.atTwoPrimes`
 restricts all derivative generators to 3 and 5. Each variable uses three
@@ -119,7 +122,42 @@ prescribe lengths of runs of valuation increments equal to $-1$ under
 iteration of a single $D_p$. Here the iteration uses $\mathrm{id}+6D_3$ as an
 operator, and a second prime reads arbitrary nonnegative increments.
 
-### An informal consequence for decidability
+## Four nested derivatives
+
+The branching construction uses both primes at each step.
+For a word $w$ over $\{3,5\}$, start at
+$y_{\varnothing}=x\ne 0$ and set
+$$
+t_w(p)=1+2v_p(y_w),\qquad
+y_{wp}=y_w+2pD_p(y_w)=y_w t_w(p).
+$$
+The multipliers are odd integers, so every branch stays nonzero. Read
+$e_{wpq}=v_q(y_{wp})-v_q(y_w)=v_q(t_w(p))$.
+The key identity is $t_{wp}(q)=t_w(q)+2e_{wpq}$.
+
+`Branching.prescribe` realizes **any sixteen nonnegative integers** as
+the readings on words of length four. Given these targets $a_s$, work
+backwards at lengths three and two. Set
+$a_s=2^{B_s}3^{a_{s3}}5^{a_{s5}}$, choosing $B_s$ large enough that
+$a_{wqr}>a_{wpqr}$ for both choices of the inserted letter $p$.
+At the root, prescribe $t_{\varnothing}(p)=3^{a_{p3}}5^{a_{p5}}$
+by setting $v_p(x)=(t_{\varnothing}(p)-1)/2$ for each prime.
+This realizes all length-two targets. At each subsequent level,
+the two summands in the key identity have distinct $r$-adic valuations
+$a_{wqr}$ and $a_{wpqr}$. The smaller one gives exactly the desired
+next reading.
+
+Subtract one common reading from the other fifteen. Choosing the common
+offset large enough realizes any tuple of fifteen integers.
+For example, targets $-3,2,0$
+can use the four readings $3,0,5,3$, with the first as the offset. Each reading
+uses two ratios $qD_q(y)/y$ with at most three steps inside the derivative.
+Clearing denominators and multiplying by $x$ gives degree $4N+1$ for
+$N$ variable occurrences. `Branching.depthFourTest` proves the density
+equivalence and the zero-only alternative for up to fifteen variables.
+Its `Form` certificate bounds derivative nesting by four.
+
+## An informal consequence for decidability
 
 By the negative solution to Hilbert's tenth problem (MRDP), no algorithm
 can decide density for these equations. Given an integer polynomial,
@@ -129,13 +167,11 @@ whether the polynomial has an integer zero. The height bound controls
 exceptions due to cancellation across degrees, while this obstruction
 already occurs for one homogeneous equation.
 
-In fact [Sun's eleven-variable result](https://arxiv.org/abs/1704.03504)
-lets us bound the nesting depth of derivatives by 23. With variables
-indexed from 0 through 10, the largest index read is $2\cdot10+2=22$.
-Computing $F_{22}$ needs at most 22 nested applications of $D_3$, followed
-by one $D_5$. Polynomial operations add no nesting. The polynomial degree
-is unrestricted. The depth count and undecidability argument are informal
-consequences outside the Lean comparison targets.
+Combining the depth-four encoding with [Sun's eleven-variable result](https://arxiv.org/abs/1704.03504)
+rules out a density algorithm for depth at most four. Use eleven of the
+fifteen available variables. The polynomial degree is unrestricted.
+Lean verifies the depth bound and the reduction. The computability
+argument and Sun's theorem are outside the comparison targets.
 
 ## Verification
 
@@ -148,7 +184,7 @@ lake build
 ../shared/compare.sh
 ```
 
-The four intentional `sorry` placeholders are confined to the challenge.
+The six intentional `sorry` placeholders are confined to the challenge.
 The [comparison script](../shared/compare.sh) builds and exports locally
 in a trusted checkout, then runs the kernel and statement checks in the
 sandbox. See the [requirements](../shared/operators/#verification).
@@ -156,10 +192,11 @@ sandbox. See the [requirements](../shared/operators/#verification).
 ## Provenance and review
 
 Gakuto Furuya directed the research. OpenAI Codex developed the arguments
-and wrote the Lean proofs.
+and wrote the Lean proofs. An earlier ChatGPT review suggested the
+binary tree construction for the depth bound.
 
 The proofs build on the private `arithmetic-derivative` project at
-`b5b470f69df1e61572d15de5f29d79033742bb52`. The [source hashes](source.sha256)
+`018c7e44ef10f18ee39ac135e79efa7a0fa31acb`. The [source hashes](source.sha256)
 identify the original files before trimming the supporting lemmas and
 extending the statements. Run `sha256sum -c SHA256SUMS` to check the
 files distributed here.

@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Topology.Instances.Rat
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
 public import Mathlib.Data.Nat.Factorization.Basic
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
@@ -13,10 +14,9 @@ in the resulting outputs by total degree. All but finitely many solutions
 must annihilate every homogeneous part separately. One nonzero solution
 of those separated equations gives a dense set of rational solutions.
 
-The last two theorems reduce integer polynomial solvability to density.
-One uses only first derivatives with a prime per variable. The other
-uses iterated operators at just 3 and 5. Neither assumes an external
-undecidability theorem.
+Three constructions encode integer polynomial solvability as density.
+The last uses only 3 and 5 with at most four nested derivatives for
+up to fifteen variables. No undecidability theorem is assumed.
 -/
 
 @[expose] public section
@@ -169,3 +169,77 @@ theorem twoPrimeTest {k : ℕ} (f : Expr k) :
   sorry
 
 end ArithmeticDerivative.HigherOperators
+
+namespace ArithmeticDerivative.HigherOperators.Branching
+
+def prime (p : Bool) : ℕ := if p then 5 else 3
+
+def step (p : Bool) (x : ℚ) := x + (2 * (prime p : ℚ)) * partialD (prime p) x
+
+def v (p : Bool) (x : ℚ) := padicValRat (prime p) x
+
+def inc (x : ℚ) (p q : Bool) := v q (step p x) - v q x
+
+abbrev Leaf := Bool × Bool × Bool × Bool
+
+def reading (x : ℚ) (w : Leaf) : ℤ :=
+  inc (step w.2.1 (step w.1 x)) w.2.2.1 w.2.2.2
+
+/-- All sixteen increments can be specified independently, including zeros. -/
+theorem prescribe (a : Leaf → ℕ) :
+    ∃ x : ℚ, x ≠ 0 ∧ ∀ w, reading x w = a w := by
+  sorry
+
+/-- Four binary digits, with the low bit first. -/
+def address (i : Fin 16) : Leaf :=
+  (i.val.testBit 0, i.val.testBit 1, i.val.testBit 2, i.val.testBit 3)
+
+variable {k : ℕ}
+
+def slot (hk : k ≤ 15) (i : Fin (k+1)) := address ⟨i.val, Nat.lt_of_lt_of_le i.isLt (Nat.succ_le_succ hk)⟩
+
+/-- Linear combinations cost no derivative depth. Each axis costs one. -/
+inductive Op : ℕ → (ℚ → ℚ) → Prop where
+  | ident {d} : Op d (fun x => x)
+  | scale {d f} (c : ℚ) : Op d f → Op d (fun x => c * f x)
+  | add {d f g} : Op d f → Op d g → Op d (fun x => f x + g x)
+  | diff {d f} (p : Bool) : Op d f → Op (d+1) (fun x => partialD (prime p) (f x))
+
+/-- Homogeneous forms of degree j in outputs of depth at most four. -/
+inductive Form : ℕ → (ℚ → ℚ) → Prop where
+  | const (a : ℚ) : Form 0 (fun _ => a)
+  | op {f} : Op 4 f → Form 1 f
+  | add {j f g} : Form j f → Form j g → Form j (fun x => f x + g x)
+  | mul {i j f g} : Form i f → Form j g → Form (i+j) (fun x => f x * g x)
+
+def ratio (p : Bool) (f : ℚ → ℚ) : Pair :=
+  ⟨fun x => (prime p : ℚ) * partialD (prime p) (f x), f⟩
+
+def minus (a b : Pair) := a.add ((Pair.lit (-1)).mul b)
+
+def leaf (w : Leaf) : Pair :=
+  let y := fun x => step w.2.1 (step w.1 x)
+  minus (ratio w.2.2.2 (fun x => step w.2.2.1 (y x))) (ratio w.2.2.2 y)
+
+def encode (hk : k ≤ 15) : Expr k → Pair
+  | .lit a => Pair.lit a
+  | .var i => minus (leaf (slot hk i.succ)) (leaf (slot hk 0))
+  | .add f g => (encode hk f).add (encode hk g)
+  | .mul f g => (encode hk f).mul (encode hk g)
+
+def degree : Expr k → ℕ
+  | .lit _ => 0
+  | .var _ => 4
+  | .add f g | .mul f g => degree f + degree g
+
+def equation (hk : k ≤ 15) (f : Expr k) (x : ℚ) := (encode hk f).num x * x
+
+/-- Up to fifteen integer variables, two fixed primes and at most four
+nested derivatives. The final factor x ensures that zero is always a root. -/
+theorem depthFourTest (hk : k ≤ 15) (f : Expr k) :
+    Form (degree f + 1) (equation hk f) ∧
+    (Dense {x : ℚ | equation hk f x = 0} ↔ ∃ z : Fin k → ℤ, f.value z = 0) ∧
+    ({x : ℚ | equation hk f x = 0} = {0} ↔ ¬∃ z : Fin k → ℤ, f.value z = 0) := by
+  sorry
+
+end ArithmeticDerivative.HigherOperators.Branching
