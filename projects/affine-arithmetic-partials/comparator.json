@@ -3,7 +3,9 @@
   "solution_module": "Solution",
   "theorem_names": [
     "ArithmeticDerivative.PartialQ.threeSolutions",
-    "ArithmeticDerivative.PartialQ.leastCoefficient"
+    "ArithmeticDerivative.PartialQ.leastCoefficient",
+    "ArithmeticDerivative.PartialQ.rationalCounterexample",
+    "ArithmeticDerivative.PartialQ.rationalFamily"
   ],
   "permitted_axioms": [
     "propext",

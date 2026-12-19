@@ -11,7 +11,10 @@ project:
     nonnegative integer A for which D_p(x) = 1 − Ax has at least k+2
     rational solutions. At A_k the count is exactly k+2 and p does not
     divide A_k. Every individual equation in this family has finitely
-    many rational solutions.
+    many rational solutions. A separate example with a rational right-hand
+    side has at least three solutions, exceeding the bound of two in
+    Choque's Theorem 4.6. For every numerator degree n ≥ 2 we construct
+    an example with a linear denominator and at least n+1 solutions.
   # Palomar uses a structured author to link an ORCID iD. The upstream v0.4 schema only accepts names.
   authors:
     - name: "Gakuto Furuya"
@@ -29,12 +32,13 @@ sources:
     authors: ["Ramiro Choque C."]
     type: paper
     id: "https://cmat.umsa.bo/revmat/rbm4/rchoque_ecuaciones.pdf#page=4"
-    location: "Revista Boliviana de Matemática – UMSA 4 (2020), pp. 30–31, Theorems 4.4 and 4.5"
+    location: "Revista Boliviana de Matemática – UMSA 4 (2020), pp. 30–31, Theorems 4.4–4.6"
     relationship: adapts
     note: >-
       We refute the claimed count in Theorem 4.5 with a concrete example,
       which also exceeds the degree-one bound in Theorem 4.4. We then
       determine sharp thresholds in the family with constant term one.
+      The rational examples refute Theorem 4.6 for every numerator degree at least two.
   - title: "The Arithmetic Partial Derivative"
     authors: ["Brad Emmons", "Xiao Xiao"]
     type: paper
@@ -55,7 +59,7 @@ related_formalizations:
 
 status:
   scope: >-
-    Both comparison targets are proved. The two placeholders are confined
+    All four comparison targets are proved. The four placeholders are confined
     to Challenge.lean.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -67,6 +71,16 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: comparator.json
     - declaration: ArithmeticDerivative.PartialQ.leastCoefficient
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: ArithmeticDerivative.PartialQ.rationalCounterexample
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: ArithmeticDerivative.PartialQ.rationalFamily
       file: Solution.lean
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -85,17 +99,21 @@ automation:
 
 fidelity:
   divergences: >-
-    We specialize the coefficients to a = −A and b = 1. The threshold
+    For the affine equation we specialize the coefficients to a = −A and b = 1. The threshold
     compares all natural A, including zero. Finiteness is explicit because
-    Set.ncard returns zero for an infinite set.
+    Set.ncard returns zero for an infinite set. For Theorem 4.6 the proof
+    checks the denominator at each witness and gives a lower bound only.
+    In rationalFamily the numerator is a natural-coefficient polynomial
+    evaluated over the rationals, and the prime may vary with its degree.
 
 review:
   status: agent-reviewed
   notes: >-
     At a41c66c an AI agent compared the Challenge and Solution statements,
     inspected the sources and CI results, and checked numerical examples. The
-    review covered threeSolutions and leastCoefficient. The agent did not run
-    Lean locally or check axiom dependencies with Lean. Literature checks
+    review covered threeSolutions and leastCoefficient. It did not cover
+    rationalCounterexample or rationalFamily, added later. The agent did not
+    run Lean locally or check axiom dependencies with Lean. Literature checks
     relied on summaries. Independent human review is pending. Novelty remains
     unconfirmed.
 
@@ -112,6 +130,16 @@ alignment:
       module: Solution
       status: proved
       note: "The first A reaching k+2 solutions attains equality and is a p-adic unit."
+    - source: "Counterexample to Choque, Theorem 4.6"
+      lean: ArithmeticDerivative.PartialQ.rationalCounterexample
+      module: Solution
+      status: proved
+      note: "For degrees (2,1), the three inputs 1, 2 and 5 exceed the proposed bound of two."
+    - source: "Family of counterexamples to Choque, Theorem 4.6"
+      lean: ArithmeticDerivative.PartialQ.rationalFamily
+      module: Solution
+      status: proved
+      note: "For n ≥ 2 the distinct inputs −1 through −n and p exceed the claimed bound n."
 
 acknowledgements: >-
   The author thanks fellow members of 数学を愛する会 for sparking his interest in
