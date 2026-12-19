@@ -45,6 +45,15 @@ sources:
     note: >-
       Further background on small derivatives and estimates in terms of the
       radical.
+  - title: "NOTE-012　素数住所と非退化な重みの高さ"
+    type: "research note"
+    id: "https://github.com/Deskuma/dkmath/blob/3aa62cded158ee6de606ff54cbe1998982a98a6d/lean/dk_math/docs/dev/ABC-GN-core-261211-v0/ASTRA-RESEARCH-NOTE012.md"
+    location: "DkMath, 2026-12-13, Section 1"
+    relationship: background
+    note: >-
+      DkMath formalizes a related finite counting bound in Lean. For a,b > 1
+      and R = rad(abc) < c, the note derives on paper the stronger bound
+      E(a,b) ≪_ε c^(1+ε)/√R.
   - title: "The abc conjecture"
     type: paper
     id: "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-abc-conjecture-December-11-2026/paper.pdf"

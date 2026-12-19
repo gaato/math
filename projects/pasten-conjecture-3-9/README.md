@@ -45,6 +45,14 @@ Under $c\le\operatorname{rad}(abc)^M$, `transfer` takes
 $\delta=1-1/M$ and gives exponents above $3/2-1/M$. For $M=3/2$ these
 two thresholds are $11/12$ and $5/6$ respectively. Both are strict.
 
+[DkMath NOTE-012, §1](https://github.com/Deskuma/dkmath/blob/3aa62cded158ee6de606ff54cbe1998982a98a6d/lean/dk_math/docs/dev/ABC-GN-core-261211-v0/ASTRA-RESEARCH-NOTE012.md#L5)
+formalizes a related finite counting lemma in Lean. For $a,b>1$ and
+$R=\operatorname{rad}(abc)<c$, the note derives on paper
+$E(a,b)\ll_\varepsilon c^{1+\varepsilon}/\sqrt R$.
+When $R\ge c^{1-\delta}$ in this range, the exponent loss is
+$\delta/2$ instead of the $\delta$ in `transfer`. Our formalized
+estimate also covers $R\ge c$ and admissible triples with a summand of one.
+
 The proof of [`transfer`](ArithmeticDerivative/Pasten/Height.lean) uses
 only the radical inequality for the given triple. Although `smallWeights`
 also implies its conclusion by monotonicity in the exponent, the counting
