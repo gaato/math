@@ -25,13 +25,17 @@ In the asymptotic statements exclude permutations of $(1,N,q)$ with $q$
 prime. This is the exception in [Pasten's Small Derivatives Conjecture
 3.9](https://arxiv.org/pdf/2106.16165#page=8). All logarithms are natural.
 
-Only `smallWeights` uses the shared abc estimate. The other six
-proofs use only Mathlib and this project’s own lemmas.
+Write $R=\operatorname{rad}(abc)$. The question is how much a small
+radical costs in the exponent of $c$. For each fixed $\varepsilon>0$,
+the bounds below hold for all sufficiently large $c$ in the indicated
+range. The threshold is uniform in $\delta\ge0$.
 
-* **`smallWeights`.** For every $\varepsilon>0$ and all sufficiently
-  large $c$, one has $E(a,b)<c^{1/2+\varepsilon}$. The threshold depends
-  only on $\varepsilon$. This proof uses the radical bound from
-  [OpenAI’s Lean formalization of the abc conjecture](../shared/atg/).
+**When $R\ge c$, the weights can be chosen with
+$E(a,b)<c^{1/2+\varepsilon}$ and nonzero Wronskian.** This follows
+by setting $\delta=0$ in `transfer`. Only `abcSmallWeights` takes a
+global abc bound as a hypothesis. All seven proofs use Mathlib and
+the local modules.
+
 * **`transfer`.** For a single triple with
   $\operatorname{rad}(abc)\ge c^{1-\delta}$, $\delta\ge0$, the bound
   is $E(a,b)<c^{1/2+\delta+\varepsilon}$. The same threshold works for
@@ -40,13 +44,22 @@ proofs use only Mathlib and this project’s own lemmas.
   $E(a,b)<c^{1/2+\delta/2+\varepsilon}$ except possibly when the three
   terms in some order are $1,x,q^j$, with $q$ an odd prime, $j\ge2$,
   $x=q^j\pm1$ and $\operatorname{rad}(x)<q$. For instance, $1+8=9$
-  lies outside this argument. The exception concerns the proof.
+  is in this family. Membership alone does not imply failure.
+  In the family $R=q\operatorname{rad}(x)<q^2\le c$, so it never
+  occurs in the range $R\ge c$.
 * **`halfTransferIff`.** The bound with loss $\delta/2$ holds uniformly
   for all admissible triples if and only if, for every fixed $j\ge2$
   and $\alpha>0$, both $\operatorname{rad}(q^j-1)$ and
   $\operatorname{rad}(q^j+1)$ are at least $q^{1-\alpha}$ for all
   sufficiently large odd primes $q$. Both implications use only the
   arithmetic of the triple and elementary estimates.
+* **`abcSmallWeights`.** Suppose that for every $\eta>0$ all sufficiently
+  large primitive sums satisfy $R\ge c^{1-\eta}$ (`AbcRadical`).
+  Then $E(a,b)<c^{1/2+\varepsilon}$ on all admissible triples for
+  sufficiently large $c$. The proof takes $\eta=\delta=\varepsilon/2$
+  and applies `transfer` with tolerance $\varepsilon/2$.
+  The conclusion for $0<\varepsilon<1/2$ gives the exponent required
+  by Conjecture 3.9 under this assumption.
 * **`pairMinimum`.** For primes $p,q$ satisfying $1+p^2=2q$,
   $E(1,p^2)=(p+1)/2$. The first four examples $p=3,5,11,19$ give
   $2,3,6,10$. Infinitude of these prime pairs would imply sharpness of
@@ -62,7 +75,8 @@ each sum.
 * **`powerMinimum`.** In the prime-power case above, put
   $c=\max(x,q^j)$. If $8\lfloor\log_2 c\rfloor\operatorname{rad}(x)\le q$,
   the minimum equals the [forced weight](#the-forced-weight-at-an-isolated-prime)
-  at $q$, given by a gcd. This covers any sufficiently large triple
+  at $q$, given by a gcd. We put the unit first since swapping $a,b$
+  only negates the Wronskian. This covers any sufficiently large triple
   where the bound with half loss could fail for fixed $\varepsilon$.
 * **`exceptionalCount`.** For fixed $\varepsilon>0$, count sums $c\le X$
   at which half loss fails for at least one admissible decomposition and
@@ -73,35 +87,61 @@ each sum.
 
 ## Comparison with earlier bounds
 
-[Pasten, Theorem 4.5](https://arxiv.org/pdf/2106.16165#page=11)
-obtains exponents above $1-(2-M)/(4M)$ from an abc bound with
-$1<M<2$. See also [Laniewski and Müller, Section 4](https://arxiv.org/pdf/2610.26490#page=6).
-Under $c\le\operatorname{rad}(abc)^M$, `transfer` takes
-$\delta=1-1/M$ and gives exponents above $3/2-1/M$. For $M=3/2$ these
-two thresholds are $11/12$ and $5/6$ respectively. Both are strict.
+[Pasten, Theorem 2.8](https://arxiv.org/pdf/2106.16165#page=5)
+obtains the exponent $1/2+\varepsilon$ for $a,b>1$ with a weaker
+requirement that at least one derivative be nonzero. We require a nonzero
+Wronskian. For this stronger requirement
+[Pasten, Theorem 3.3](https://arxiv.org/pdf/2106.16165#page=6)
+gives $E\ge c\log 2/(R\log c)$ when $(a,b)\ne(1,1)$.
+Thus for $R=c^{1-\delta}\le c$ outside the exceptional family,
+
+$$
+\frac{c^\delta\log 2}{\log c}\le E(a,b)<c^{1/2+\delta/2+\varepsilon}.
+$$
+
+Here $\delta$ is the actual logarithmic deficit. An inequality
+$R\ge c^{1-\delta}$ alone only suffices for the upper bound.
+
+For $1<M<2$, suppose $c\le R^M$. Taking $\delta=1-1/M$ gives
+the following strict thresholds for the exponent. The first row
+assumes $c<R^M$ for all primitive sums, as in Pasten’s Conjecture 3.2.
+The other two apply to one triple at a time.
+
+| Estimate | Any exponent above | At $M=3/2$ |
+|---|---|---|
+| [Pasten, Theorem 4.5](https://arxiv.org/pdf/2106.16165#page=11) | $5/4-1/(2M)$ | $11/12$ |
+| `transfer` | $3/2-1/M$ | $5/6$ |
+| `halfTransfer` outside `ExceptionalPower` | $1-1/(2M)$ | $2/3$ |
+
+In the exceptional family, $q^j\le c\le(q\operatorname{rad}(x))^M<q^{2M}$
+forces $j<2M$. For $1<M\le3/2$ only squares can remain.
+For further bounds in terms of the radical, see [Laniewski and Müller, §4](https://arxiv.org/pdf/2610.26490#page=6).
+
+The premise in `abcSmallWeights` allows arbitrarily small losses,
+as in [Pasten, Conjecture 3.1](https://arxiv.org/pdf/2106.16165#page=6).
+The fixed constant in that formulation can be absorbed for large $c$
+by first taking a smaller loss. In particular, the limiting threshold
+from Theorem 4.5 is $3/4$, while `abcSmallWeights` gives every exponent
+above $1/2$ under the same asymptotic hypothesis. In the other direction,
+[Pasten, Lemma 4.1](https://arxiv.org/pdf/2106.16165#page=9) shows
+that an unconditional exponent $\alpha<1$ in Conjecture 3.9 would
+imply an abc bound for every $M>1/(1-\alpha)$. The cited lower bound
+and this converse are literature comparisons outside the Lean targets.
+
+### Relation to DkMath
 
 [DkMath NOTE-012, §1](https://github.com/Deskuma/dkmath/blob/3aa62cded158ee6de606ff54cbe1998982a98a6d/lean/dk_math/docs/dev/ABC-GN-core-261211-v0/ASTRA-RESEARCH-NOTE012.md#L5)
-formalizes a related finite counting lemma in Lean. For $a,b>1$ and
-$R=\operatorname{rad}(abc)<c$, the note derives on paper
-$E(a,b)\ll_\varepsilon c^{1+\varepsilon}/\sqrt R$.
-In this range the note gives the same loss $\delta/2$ as `halfTransfer`,
-after absorbing the constant in the tolerance. The
-[finite lemma](https://github.com/Deskuma/dkmath/blob/3aa62cded158ee6de606ff54cbe1998982a98a6d/lean/dk_math/DkMath/ABC/ArithmeticHeight.lean#L70-L73)
-itself allows a unit summand. Our half-loss estimate covers all $R$
-when $a,b>1$ and isolates the remaining case for a unit summand.
-
-The proof of [`transfer`](ArithmeticDerivative/Pasten/Height.lean) uses
-only the radical inequality for the given triple. Monotonicity of the
-exponent also gives the full half-loss conclusion from `smallWeights`.
-The counting argument and the equivalence below work independently of
-the shared abc estimate.
-
-Conversely, [Pasten, Lemma 4.1](https://arxiv.org/pdf/2106.16165#page=9)
-shows that an exponent $\eta<1$ in Conjecture 3.9 gives the abc
-inequality for every $M>1/(1-\eta)$. For any $M>2$, choose
-$0<\varepsilon<1/2-1/M$ and put $\eta=1/2+\varepsilon$.
-Thus `smallWeights` implies the abc inequality for each $M>2$.
-This implication is an informal consequence outside the Lean comparison.
+already derives $E\ll_\varepsilon c^{1+\varepsilon}/\sqrt R$
+on paper for $a,b>1$ and $R<c$. This gives the same exponent as
+`halfTransfer` throughout that range after absorbing the constant.
+Its Lean lemma
+[`two_pivot_height`](https://github.com/Deskuma/dkmath/blob/3aa62cded158ee6de606ff54cbe1998982a98a6d/lean/dk_math/DkMath/ABC/ArithmeticHeight.lean#L70-L73)
+allows a unit term and places no size restriction on $R$.
+Both arguments use two unrestricted prime coordinates and control the
+others by congruences. Our [count](ArithmeticDerivative/Pasten/Box.lean)
+uses a separate implementation. We formalize the asymptotic bound,
+include $R\ge c$ and isolate the obstruction when a summand is one.
+The criterion, count and minimum above describe that remaining family.
 
 ## Counting the weights
 
@@ -151,9 +191,9 @@ $$
 $$
 
 Choose $k$ large in terms of $\varepsilon$, then take $c$ large to
-absorb the last term. For `smallWeights` the
-[radical estimate](DerivativeATG/Radical.lean) supplies arbitrarily
-small positive $\delta$ via the [shared formal proof](../shared/atg/).
+absorb the last term. For `abcSmallWeights` take the maximum of the
+threshold here and the threshold in the abc hypothesis, each with
+loss $\varepsilon/2$.
 
 ## When can the loss be halved?
 
@@ -277,8 +317,9 @@ Then $d<q$ implies $u<B$. There are [three cases](NumberTheory/Counting/PowerNei
    and at most $9K$ choices of $w$ give at most $72K$ values of $q$.
 
 Combining the two counts gives the smaller exponent threshold in
-`exceptionalCount`. Both arguments are independent of `smallWeights`,
-which would itself imply that only finitely many failures occur.
+`exceptionalCount`. This count does not assume abc. Under `AbcRadical`,
+`abcSmallWeights` would leave only finitely many failures for each
+fixed tolerance because $\delta\ge0$.
 
 For a related treatment of small radicals of quadratic and cubic values,
 [Saito, §§2–4](https://doi.org/10.5281/zenodo.21942580) also separates
@@ -302,12 +343,9 @@ lake exe cache get
 lake build
 ```
 
-The [shared ATG library](../shared/atg/) must be in the same checkout.
-For a [fresh sandboxed build and comparison](../shared/atg/#build-from-scratch-in-the-sandbox),
-use a temporary copy with the dependency inside the project. For a
-quicker check on a trusted checkout, run `../shared/compare.sh` here.
-It builds and exports locally, then compares the exports in Lake's
-sandbox. Both procedures require Linux and Bubblewrap.
+In a separate fresh copy without `.lake`, run `lake comparator`
+as an unprivileged user on Linux with Bubblewrap. It builds dependencies
+from source. No sibling package is needed.
 
 [Challenge.lean](Challenge.lean) has 7 intentional `sorry` placeholders.
 [Solution.lean](Solution.lean) proves the [selected statements](comparator.json).
@@ -321,18 +359,20 @@ import Solution
 #print axioms PastenBounds.halfTransferIff
 #print axioms PastenBounds.powerMinimum
 #print axioms PastenBounds.exceptionalCount
-#print axioms PastenBounds.smallWeights
+#print axioms PastenBounds.abcSmallWeights
 #print axioms PastenBounds.pairMinimum
 EOF
 ```
 
 ## Provenance and review
 
-The 36 support modules come from the private `arithmetic-derivative`
+The 34 support modules come from the private `arithmetic-derivative`
 research repository at `14cb310005febe9d40ba764621b1b3da88ef1b75`.
-Only `smallWeights` uses the radical bound from OpenAI's Lean development.
-The [shared package](../shared/atg/#source-and-scope) records the
-upstream revision, license and porting changes.
+This project retains six results from the
+[earlier version](https://github.com/gaato/math/tree/e49de8c3bfb2aa850245f597e758a5d4c3ba8bc7/projects/pasten-conjecture-3-9)
+and replaces its ATG-dependent `smallWeights` with a conditional
+deduction from `transfer`. The earlier version supplies the radical
+bound internally. The present one states it as a hypothesis.
 
 Gakuto Furuya directed the research. OpenAI Codex developed the
 arguments and Lean proofs for this project and prepared the documentation.

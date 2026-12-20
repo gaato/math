@@ -5,7 +5,6 @@ public import Mathlib.RingTheory.Radical.NatInt
 public import Mathlib.Data.Nat.Factorization.Basic
 public import Mathlib.Algebra.GCDMonoid.Finset
 public import Mathlib.Data.Nat.Log
-import DerivativeATG.Pasten
 import ArithmeticDerivative.Pasten.PrimePairs
 import ArithmeticDerivative.Pasten.FixedPowers
 import ArithmeticDerivative.Pasten.ExceptionalSums
@@ -16,7 +15,7 @@ import ArithmeticDerivative.Pasten.ExceptionalSums
 For a+b=c, the derivative must respect this one sum and have nonzero
 Wronskian. The norm is the largest absolute prime weight.
 The transfer bounds take a radical estimate on the single triple as input.
-Only smallWeights uses the shared abc estimate. The equivalence spells out
+The abc corollary takes the full bound as a hypothesis. The equivalence spells out
 what suffices to obtain the half loss for all admissible triples.
 We determine the minimum on imbalanced prime powers and bound
 the number of sums at which half transfer could fail.
@@ -42,6 +41,13 @@ def Allowed (a b : ℕ) : Prop :=
 def Witness (a b : ℕ) (s : ℝ) : Prop :=
   ∃ f : ℕ → ℤ, Good a b f ∧ (∀ p ∉ (a*b*(a+b)).primeFactors, f p = 0) ∧
     ∀ p, |(f p:ℝ)| < (↑(a+b : ℕ):ℝ) ^ s
+
+/-- An asymptotic abc hypothesis on all primitive sums.
+The threshold can depend on the loss η but must work for every pair a, b. -/
+def AbcRadical : Prop :=
+  ∀ η : ℝ, 0 < η → ∃ C : ℝ, ∀ a b : ℕ, 0 < a → 0 < b → a.Coprime b →
+    C ≤ log ↑(a+b : ℕ) →
+      (1-η)*log ↑(a+b : ℕ) ≤ log (radical (a*b*(a+b)) : ℕ)
 
 /-- One of x and q^j is the successor of the other. -/
 def Adjacent (x q j : ℕ) : Prop :=
@@ -87,7 +93,7 @@ open ArithmeticDerivative.Pasten
 /-- The threshold depends only on ε. Even δ can vary from one triple to the next.
 For c ≤ rad(abc)^M with 1 < M < 2 take δ = 1 - 1/M.
 The proof uses counting and the stated inequality for this triple.
-Only the proof of smallWeights uses the shared abc estimate. -/
+At δ = 0 this gives exponent 1/2+ε whenever rad(abc) ≥ c. -/
 theorem transfer (ε : ℝ) (hε : 0 < ε) :
     ∃ C : ℝ, ∀ a b : ℕ, 0 < a → 0 < b → a.Coprime b → Allowed a b →
       C ≤ log ↑(a+b : ℕ) → ∀ δ : ℝ, 0 ≤ δ →
@@ -109,7 +115,7 @@ theorem halfTransfer (ε : ℝ) (hε : 0 < ε) :
   exact (energy_lt_iff ha hb).mp (half_transfer ha hb hab h hx hδ hε hc hr)
 
 /-- An exact criterion for removing the remaining exception.
-Neither implication uses the shared abc estimate. -/
+Neither implication assumes abc. -/
 theorem halfTransferIff : UniformHalf ↔ PowerRadicals := by
   change UniformHalf ↔ FixedPowerRadicals
   rw [← half_transfer_iff_fixed]
@@ -124,8 +130,8 @@ theorem halfTransferIff : UniformHalf ↔ PowerRadicals := by
     exact (energy_lt_iff ha hb).mp (hC a b ha hb hab h hc δ hδ hr)
 
 /-- For the imbalanced prime powers that could obstruct half transfer,
-the divisibility lower bound is attained. Here Nat.log 2 is the floor
-of the logarithm to base two. -/
+the divisibility lower bound is attained. Nat.log 2 rounds down. The unit
+comes first since exchanging summands only negates the Wronskian. -/
 theorem powerMinimum (x q j : ℕ) (hn : Adjacent x q j)
     (hbig : 8 * Nat.log 2 (max x (q^j)) * radical x ≤ q) (B : ℕ) :
     (∃ f : ℕ → ℤ, (∀ r, (f r).natAbs ≤ B) ∧ Good 1 (min x (q^j)) f) ↔
@@ -154,14 +160,18 @@ theorem exceptionalCount (ε s : ℝ) (hε : 0 < ε)
   subst c
   exact (energy_lt_iff ha hb).mp hv
 
-/-- Pasten's small derivatives with any exponent above one half. -/
-theorem smallWeights (ε : ℝ) (hε : 0 < ε) :
+/-- Assuming the asymptotic abc bound, Pasten's small derivatives exist
+with any exponent above one half. The abc bound is an explicit premise. -/
+theorem abcSmallWeights (habc : AbcRadical) (ε : ℝ) (hε : 0 < ε) :
     ∃ C : ℝ, ∀ a b : ℕ, 0 < a → 0 < b → a.Coprime b → Allowed a b →
       C ≤ log ↑(a+b : ℕ) → Witness a b (1/2+ε) := by
-  obtain ⟨C, hC⟩ := ArithmeticDerivative.Pasten.ATG.small_derivatives ε hε
-  refine ⟨C, fun a b ha hb hab h hc => ?_⟩
-  obtain ⟨f, had, hw, hs, hf⟩ := hC a b ha hb hab h hc
-  exact ⟨f, ⟨had, hw⟩, hs, hf⟩
+  obtain ⟨C, hC⟩ := PastenBounds.transfer (ε/2) (half_pos hε)
+  obtain ⟨H, hH⟩ := habc (ε/2) (half_pos hε)
+  refine ⟨max C H, fun a b ha hb hcop hallowed hc => ?_⟩
+  obtain ⟨hc₁, hc₂⟩ := max_le_iff.mp hc
+  have hr := hH a b ha hb hcop hc₂
+  have hw := hC a b ha hb hcop hallowed hc₁ (ε/2) (half_pos hε).le hr
+  rwa [add_assoc, add_halves] at hw
 
 /-- Exact optimal norm on 1+p²=2q with both p and q prime. -/
 theorem pairMinimum (p q : ℕ) (hp : p.Prime) (hq : q.Prime) (he : 1+p^2 = 2*q) (B : ℕ) :

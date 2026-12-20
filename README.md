@@ -54,26 +54,22 @@ over all primes.
 
 | Project | Result |
 |---|---|
-| [Small derivatives and Pasten’s Conjecture 3.9](projects/pasten-conjecture-3-9/) | For Pasten's admissible sums $a+b=c$ and each $\varepsilon>0$, weights smaller in magnitude than $c^{1/2+\varepsilon}$ suffice for all sufficiently large $c$. The proof uses [ATG](projects/shared/atg/). |
+| [Small derivatives and Pasten’s Conjecture 3.9](projects/pasten-conjecture-3-9/) | For each $\varepsilon>0$ and every sufficiently large admissible sum $a+b=c$ with $\operatorname{rad}(abc)\ge c$, weights of magnitude below $c^{1/2+\varepsilon}$ preserve the sum with nonzero Wronskian. Assuming abc, this holds for all sufficiently large admissible sums. |
 | [Recovering a shift](projects/arithmetic-derivative-correlations/) | The limiting correlation of $L(n)=D(n)/n$ determines the shift. Finite samples suffice on bounded ranges. For prime powers, fourth-order limits correspond exactly to recurring prime differences. |
 
 ## Which proofs use the abc estimate?
 
-Four of the 63 comparison targets use a radical bound from OpenAI's
+Three of the 63 comparison targets use the
+[ATG library](projects/shared/atg/). In [collision distances](projects/arithmetic-derivative-collision-gaps/),
+`edgeBound`, `rightBound` and `nearest` use a radical bound from OpenAI's
 Lean formalization accompanying [*The abc conjecture*](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-abc-conjecture-December-11-2026/paper.pdf).
+The library includes a compatibility patch for the pinned upstream revision.
+The three proofs introduce no abc axiom. The constructions
+`edgeRealization` and `rightRealization` use only Mathlib and the project's own proofs.
 
-- [Small derivatives](projects/pasten-conjecture-3-9/) uses it for
-  `smallWeights`. The two transfer bounds take a radical inequality
-  for one triple as a hypothesis. The half-loss criterion, the count
-  of possible exceptions and both exact minima also use no abc estimate.
-- [Collision distances](projects/arithmetic-derivative-collision-gaps/)
-  uses it for `edgeBound`, `rightBound` and `nearest`. The constructions
-  `edgeRealization` and `rightRealization` use only Mathlib and the
-  project's own proofs.
-
-The [shared ATG library](projects/shared/atg/) contains the Lean proofs
-used to derive the bound, including a compatibility patch for the
-pinned upstream revision. These four proofs introduce no abc axiom.
+The [small derivatives project](projects/pasten-conjecture-3-9/) depends only on Mathlib.
+The conclusion of `abcSmallWeights` is conditional on the explicit hypothesis
+`AbcRadical`. The other six results require no global abc bound.
 
 ## Verification
 
@@ -88,25 +84,25 @@ lake exe cache get
 lake build
 ```
 
-Eight projects use Mathlib alone as their direct dependency. For a
+Nine projects use Mathlib alone as their direct dependency. For a
 sandboxed comparison on Linux, use a separate fresh checkout with
 Bubblewrap installed. As a regular user, run `lake comparator` in the
 project directory before creating a `.lake` directory.
 
-Two pairs of projects also use local Lake dependencies. Small prime
-weights and distances at collisions share [ATG](projects/shared/atg/).
-The classification and the power equations share [operator estimates](projects/shared/operators/).
-Keep the directory structure intact and build one consumer of each
-library at a time. For these four projects, `../shared/compare.sh`
+Three projects use local Lake dependencies. The collision distances project uses
+[ATG](projects/shared/atg/). The classification and the power equations
+share [operator estimates](projects/shared/operators/).
+Keep the directory structure intact and build the two consumers of the
+operator library one at a time. For these three projects, `../shared/compare.sh`
 builds and exports from a trusted local checkout, then compares the
 exports in Lake's sandbox. See the [steps](projects/shared/operators/#verification).
-For the two ATG projects there is also a
+For collision distances there is also a
 [fresh sandboxed build](projects/shared/atg/#build-from-scratch-in-the-sandbox)
-that stages the shared library inside the project.
+that stages the ATG library inside the project.
 
 [Lean builds](.github/workflows/ci.yml) checks changed projects on
-pull requests and pushes to main. A change to either shared library selects
-both consumers. A manual run checks all twelve projects.
+pull requests and pushes to main. A change to a shared library selects
+each project that depends on it. A manual run checks all twelve projects.
 [Palomar preflight](.github/workflows/palomar-preflight.yml) checks one
 project at a selected public revision. Enter the directory name without
 the `projects/` prefix, for example `arithmetic-derivative-collisions`.

@@ -1,15 +1,13 @@
 # Shared arithmetic tensor geometry proofs
 
-[Pasten bounds](../../pasten-conjecture-3-9/) and
-[collision gaps](../../arithmetic-derivative-collision-gaps/) use the
-same effective radical estimate. Each project imports this library
-through its solution. Both challenges can be read and elaborated with
-Mathlib alone.
+The [collision gaps project](../../arithmetic-derivative-collision-gaps/)
+imports this library in its solution to obtain an effective radical
+bound. Its challenge uses Mathlib alone.
 
 ## Source and scope
 
 The 562 files under [OAI/](OAI/) are the transitive upstream imports
-of the two copies of `DerivativeATG.Radical`. They come from
+of `DerivativeATG.Radical` in the collision gaps project. They come from
 [OpenAI's Lean sources at d8a83e95](https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI).
 The [original license](OAI-LICENSE) is Apache 2.0.
 The [revision](upstream/revision.txt) pins Lean 4.34.1 upstream.
@@ -23,7 +21,7 @@ The entry points are the
 and [one-target](OAI/NumberTheory/ABC/Effective/OneTarget.lean) results,
 combined by the [rational deduction](OAI/NumberTheory/ABC/Effective/Rational/Deduction.lean).
 See the [statement](OAI/NumberTheory/ABC/Effective/Statement.lean) and
-the [conversion to Mathlib's radical](../../pasten-conjecture-3-9/DerivativeATG/Radical.lean).
+the [conversion to Mathlib's radical](../../arithmetic-derivative-collision-gaps/DerivativeATG/Radical.lean).
 The port covers this proof chain. The mathematical background is in
 [The abc conjecture](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-abc-conjecture-December-11-2026/paper.pdf).
 
@@ -47,9 +45,9 @@ done
 
 ## Local comparison
 
-Keep `projects/shared/atg` in the checkout. Both applications use it as
-a Lake path dependency. On Linux, run the commands below as a regular
-user from either **application** directory with Elan, Bash, jq and
+Keep `projects/shared/atg` in the checkout as a Lake path dependency.
+On Linux, run the commands below as a regular user from
+`projects/arithmetic-derivative-collision-gaps` with Elan, Bash, jq and
 Bubblewrap installed.
 
 ### Compare local exports
@@ -62,8 +60,7 @@ lake exe cache get
 ```
 
 [The script](../compare.sh) builds and exports locally, then compares
-both exports in Lake's sandbox. Build one consumer at a time because
-the two applications write to the same ATG build directory.
+both exports in Lake's sandbox.
 
 ### Build from scratch in the sandbox
 
@@ -92,5 +89,5 @@ and ATG from source.
 ```
 
 [Palomar's verifier](https://github.com/PalomarRegistry/PalomarSubmission/blob/376657d4d8127a301358b3f10bbcf535307ef954/scripts/verify_submission.py)
-controls the checkout, build and exports separately. The submitted
-projects use the shared path in this repository.
+controls the checkout, build and exports separately. The collision gaps
+project uses the shared path in this repository.

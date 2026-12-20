@@ -7,7 +7,7 @@
     "PastenBounds.halfTransferIff",
     "PastenBounds.powerMinimum",
     "PastenBounds.exceptionalCount",
-    "PastenBounds.smallWeights",
+    "PastenBounds.abcSmallWeights",
     "PastenBounds.pairMinimum"
   ],
   "permitted_axioms": [
