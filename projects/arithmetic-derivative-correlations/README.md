@@ -26,9 +26,14 @@ The two [bounds](Challenge.lean) below guarantee a unique answer.
 | All nonnegative integers | $3/(8M^8)$ | $N>48 M^8 B^2(4+\log(N+M))^2$ |
 | Prime powers $p^j$ with $j\ge1$ | $2/M^4$ | $N>9 M^4 B^2(4+\log(N+M))^2$ |
 
-These are sufficient conditions. The optimal exponent for unrestricted
-shifts is open in this work. For prime powers we can see why the
-fourth power enters.
+For unrestricted shifts, `separation` and the prime pairs from
+`primeSpacing` give, for all sufficiently large $M$,
+$$
+\frac{3}{8M^8}\le \min_{0\le a<b\le M}|C(a)-C(b)|
+  <\frac{256\log M}{M^4}.
+$$
+These bounds leave the optimal exponent between $4$ and $8$.
+For prime powers the fourth power has a precise interpretation.
 
 * **`primeSpacing`** gives two primes $M/2<p<q\le M$ with
   $|C(p)-C(q)|<256\log M/M^4$ for every sufficiently large $M$.
@@ -39,6 +44,12 @@ fourth power enters.
   $p+d$ are both prime for infinitely many $p$. The primes need not be
   consecutive. In particular, $6$ occurs if and only if there are
   infinitely many twin primes. This equivalence leaves their infinitude open.
+
+[Polymath, Theorem 1.4(i)](https://arxiv.org/pdf/1407.4897#page=2)
+gives infinitely many consecutive prime gaps of size at most $246$.
+Some even gap $2\le d\le246$ must therefore recur infinitely often.
+Thus at least one limit in $[6,738]$ exists. This consequence of
+`powerLimits` and the bounded gaps theorem is outside the Lean proof.
 
 ## Limits and error terms
 
@@ -161,6 +172,36 @@ by Theorem 2.2 fails here since $f(2^j)=1/2$ for every $j\ge1$.
 The direct estimate here allows polynomially growing shifts. For fixed
 shifts, including zero, the lower bound shows why the squared logarithm
 cannot be replaced by a smaller order.
+
+In the Erdős–Kátai line of work,
+[Mauclaire (1999), §II](https://matwbn.icm.edu.pl/ksiazki/aa/aa91/aa9134.pdf)
+studies what the differences $F(an+b)-G(n)$ tell us about two additive
+functions. Here we fix $L$ and ask what its correlation tells us about $h$.
+
+### A Ramanujan expansion of the limit
+
+The double sum above also gives a short derivation outside Lean.
+Let $c_r(h)$ be the sum of $\zeta^h$ over primitive $r$th roots of unity.
+Grouping all $g$th roots by order gives
+$\sum_{r\mid g}c_r(h)=g\mathbf 1_{g\mid h}$.
+For $g=\gcd(d,e)$ this rewrites the correlation as
+$$
+C(h)=\sum_{d,e\ge1}\frac{f(d)f(e)}{de}\sum_{r\mid g}c_r(h).
+$$
+Since $\sum_{r\mid g}|c_r(h)|\le\sum_{r\mid g}\varphi(r)=g$ and $f\ge0$,
+the sum of absolute values is at most $C(0)<\infty$. Summing first over
+the multiples of $r$ gives
+$$
+C(h)=\sum_{r\ge1}\widehat L(r)^2c_r(h),\qquad
+\widehat L(r)=\sum_{r\mid d}\frac{f(d)}d.
+$$
+This is the main term per sample in
+[Coppola, Murty and Saha, Theorem 1](https://arxiv.org/pdf/1612.03136#page=3).
+For $r>1$ the coefficient vanishes unless $r$ is a prime power.
+For $k\ge1$ the geometric series gives
+$\widehat L(p^k)=1/(p^k(p-1))$. In particular $\widehat L(2^k)=2^{-k}$,
+so the theorem's hypothesis $\widehat L(r)=O(r^{-1-\delta})$ fails for
+every $\delta>0$.
 
 ## Verification
 

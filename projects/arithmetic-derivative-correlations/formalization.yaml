@@ -64,6 +64,33 @@ sources:
     location: "Theorem A, Definition 2.1 and Theorem 2.2"
     relationship: background
     note: "The uniform theorem assumes power decay, which fails for these weights at powers of two."
+  - title: "Finite Ramanujan expansions and shifted convolution sums of arithmetical functions"
+    authors: ["Giovanni Coppola", "M. Ram Murty", "Biswajyoti Saha"]
+    type: paper
+    id: "https://doi.org/10.1016/j.jnt.2016.10.011"
+    location: "Lemma 1 and Theorem 1"
+    relationship: background
+    note: >-
+      The README derives the same Ramanujan series for the limit directly.
+      The coefficient decay in Theorem 1 fails at powers of two.
+  - title: "A characterization of some additive arithmetical functions, III"
+    authors: ["Jean-Loup Mauclaire"]
+    type: paper
+    id: "https://doi.org/10.4064/aa-91-3-229-232"
+    location: "Section II, Theorem (p. 229)"
+    relationship: background
+    note: >-
+      Mauclaire constrains additive functions using shifted differences.
+      Here the function is fixed and we recover the shift from a correlation.
+  - title: "Variants of the Selberg sieve, and bounded intervals containing many primes"
+    authors: ["D. H. J. Polymath"]
+    type: paper
+    id: "https://doi.org/10.1186/s40687-014-0012-7"
+    location: "Theorem 1.4(i)"
+    relationship: background
+    note: >-
+      Some even prime gap at most 246 recurs infinitely often. With powerLimits
+      this gives a finite limit in [6, 738]. This corollary is outside Lean.
 
 related_formalizations:
   - id: "arithmetic-derivative at e4a656a28a3f3a86181d6a610532898c083cc99b"
@@ -139,6 +166,8 @@ automation:
   notes: >-
     Gakuto Furuya directed the research and selected the results.
     The AI contribution includes the mathematics and the code.
+    Claude Code suggested the Ramanujan expansion and the related
+    literature in pull request 2.
 
 fidelity:
   divergences: >-
