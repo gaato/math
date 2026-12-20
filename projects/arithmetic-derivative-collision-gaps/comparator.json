@@ -5,8 +5,10 @@
     "CollisionDistance.commonPower",
     "CollisionDistance.relativeLimits",
     "CollisionDistance.largeGaps",
-    "CollisionDistance.edgeLimits",
-    "CollisionDistance.rightLimits",
+    "CollisionDistance.edgeRealization",
+    "CollisionDistance.rightRealization",
+    "CollisionDistance.edgeBound",
+    "CollisionDistance.rightBound",
     "CollisionDistance.nearest"
   ],
   "permitted_axioms": [

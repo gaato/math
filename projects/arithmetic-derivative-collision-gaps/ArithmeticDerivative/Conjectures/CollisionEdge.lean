@@ -45,31 +45,37 @@ theorem edge_iff (budget : Height.PairBudget) (hm : ∀ i, 0 < m i) (x y : ℝ) 
       x ≤ y ∧ y - x ≤ topRate ∧ log 27 * topRate ≤ log 4 * x + log 27 * y :=
   ⟨fun h => h.mem budget,fun h => EdgeRegion.realize h hm⟩
 
+/-- Every allowed right loss can be attained on both sides at once, with
+prescribed gap divisors. The construction uses no two-point estimate. -/
+theorem diagonal_edge (hm : ∀ i, 0 < m i) (hy : topRate - coprimeBound ≤ y) :
+    EdgeLimit m y y := by
+  apply EdgeRegion.realize _ hm
+  refine ⟨le_rfl,by simp [topRate_pos.le],?_⟩
+  rw [← add_mul,← corner]
+  exact mul_le_mul_of_nonneg_left hy (add_pos pos4 pos27).le
+
 /-- Both inputs can approach the top rate at the sharp constant.
 This construction works for every prescribed divisor sequence. -/
 theorem sharp_edge (hm : ∀ i, 0 < m i) :
-    EdgeLimit m (topRate - coprimeBound) (topRate - coprimeBound) := by
-  apply EdgeRegion.realize _ hm
-  exact ⟨le_rfl,by simp [topRate_pos.le],by rw [← add_mul,corner]⟩
+    EdgeLimit m (topRate - coprimeBound) (topRate - coprimeBound) :=
+  diagonal_edge hm le_rfl
+
+/-- The constructive direction of the one-sided classification. -/
+theorem right_edge_realize (hy : topRate - coprimeBound ≤ y) :
+    ∃ a b : ℕ → ℕ, (∀ i, 0 < a i ∧ a i < b i ∧ D (a i) = D (b i)) ∧
+      Tendsto b atTop atTop ∧ Tendsto (fun i => secondRate (b i)) atTop (𝓝 y) := by
+  obtain ⟨a,b,g,_,hr⟩ := diagonal_edge (m := fun _ => 1) (fun _ => one_pos) hy
+  refine ⟨a,b,?_,tendsto_atTop_mono (fun i => (g.1 i).2.1.le) g.2.1,hr⟩
+  intro i
+  obtain ⟨ha,hb,_,_,_,he⟩ := g.1 i
+  exact ⟨zero_lt_one.trans ha,hb,by exact_mod_cast he⟩
 
 /-- At the larger input the exact range is a half-line. For necessity
 there is no assumption on the gap or even on the ratio of the inputs. -/
 theorem right_edge_iff (budget : Height.PairBudget) (y : ℝ) :
     (∃ a b : ℕ → ℕ, (∀ i, 0 < a i ∧ a i < b i ∧ D (a i) = D (b i)) ∧
       Tendsto b atTop atTop ∧ Tendsto (fun i => secondRate (b i)) atTop (𝓝 y)) ↔
-      topRate - coprimeBound ≤ y := by
-  constructor
-  · rintro ⟨a,b,hp,hb,hy⟩
-    exact lower budget hp hb hy
-  intro hy
-  have h : EdgeRegion y y := by
-    refine ⟨le_rfl,by simp [topRate_pos.le],?_⟩
-    rw [← add_mul,← corner]
-    exact mul_le_mul_of_nonneg_left hy (add_pos pos4 pos27).le
-  obtain ⟨a,b,g,_,hr⟩ := h.realize (m := fun _ => 1) (fun _ => one_pos)
-  refine ⟨a,b,?_,tendsto_atTop_mono (fun i => (g.1 i).2.1.le) g.2.1,hr⟩
-  intro i
-  obtain ⟨ha,hb,_,_,_,he⟩ := g.1 i
-  exact ⟨zero_lt_one.trans ha,hb,by exact_mod_cast he⟩
+      topRate - coprimeBound ≤ y :=
+  ⟨fun ⟨_,_,hp,hb,hy⟩ => lower budget hp hb hy,right_edge_realize⟩
 
 end ArithmeticDerivative.Collision.Ordinary

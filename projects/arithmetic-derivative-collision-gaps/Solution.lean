@@ -14,6 +14,7 @@ product rule. A collision consists of a < b with D(a) = D(b).
 Write H = 1 / log 4 and R(n) = D(n) / (n log n).
 A collision can have b/a tending to one while both rates tend to H.
 We ask how far apart the inputs can be and how fast the two rates approach H.
+Only edgeBound, rightBound and nearest use the shared abc estimate.
 -/
 
 @[expose] public section
@@ -95,28 +96,55 @@ theorem largeGaps (D : ℕ → ℕ) (hp : ∀ p : ℕ, p.Prime → D p = 1)
   apply forced_at_top (Eventually.of_forall h) hb
   simpa only [rate, rule, Int.cast_natCast] using hr
 
-/-- The exact region of joint finite second-order limits at the top rate. -/
-theorem edgeLimits (D : ℕ → ℕ) (hp : ∀ p : ℕ, p.Prime → D p = 1)
+/-- Construct every pair of limits in the region, with prescribed divisors.
+This direction uses no abc estimate. -/
+theorem edgeRealization (D : ℕ → ℕ) (hp : ∀ p : ℕ, p.Prime → D p = 1)
     (hmul : ∀ a b, D (a*b) = D a*b + a*D b)
-    (m : ℕ → ℕ) (hm : ∀ i, 0 < m i) (x y : ℝ) :
-    (∃ a b, sequence D m H a b ∧
+    (m : ℕ → ℕ) (hm : ∀ i, 0 < m i) (x y : ℝ)
+    (h : x ≤ y ∧ y - x ≤ H ∧ log 27 * H ≤ log 4 * x + log 27 * y) :
+    ∃ a b, sequence D m H a b ∧
       Tendsto (fun i => Q D (a i)) atTop (𝓝 x) ∧
-      Tendsto (fun i => Q D (b i)) atTop (𝓝 y)) ↔
-      x ≤ y ∧ y - x ≤ H ∧ log 27 * H ≤ log 4 * x + log 27 * y := by
+      Tendsto (fun i => Q D (b i)) atTop (𝓝 y) := by
   rw [ArithmeticDerivative.unique D hp hmul]
+  rw [ceiling_eq] at h
   simp only [sequence_iff, ceiling_eq, Q_eq]
-  exact ATG.edge_iff hm x y
+  exact EdgeRegion.realize h hm
 
-/-- For the larger input, remove every condition on the gap and on
-the first-order rates. The least finite second-order limit persists. -/
-theorem rightLimits (D : ℕ → ℕ) (hp : ∀ p : ℕ, p.Prime → D p = 1)
-    (hmul : ∀ a b, D (a*b) = D a*b + a*D b) (y : ℝ) :
-    (∃ a b : ℕ → ℕ, (∀ i, 0 < a i ∧ a i < b i ∧ D (a i) = D (b i)) ∧
-      Tendsto b atTop atTop ∧ Tendsto (fun i => Q D (b i)) atTop (𝓝 y)) ↔
-      H - 1 / log 108 ≤ y := by
-  rw [ArithmeticDerivative.unique D hp hmul]
-  simp only [Q_eq, ceiling_eq]
-  exact ATG.right_edge_iff y
+/-- Every value on the ray is possible for the larger input.
+The construction uses no abc estimate. -/
+theorem rightRealization (D : ℕ → ℕ) (hp : ∀ p : ℕ, p.Prime → D p = 1)
+    (hmul : ∀ a b, D (a*b) = D a*b + a*D b) (y : ℝ) (hy : H - 1 / log 108 ≤ y) :
+    ∃ a b : ℕ → ℕ, (∀ i, 0 < a i ∧ a i < b i ∧ D (a i) = D (b i)) ∧
+      Tendsto b atTop atTop ∧ Tendsto (fun i => Q D (b i)) atTop (𝓝 y) := by
+  rw [ArithmeticDerivative.unique D hp hmul, Q_eq]
+  rw [ceiling_eq] at hy
+  exact right_edge_realize hy
+
+/-- The shared abc estimate excludes every point outside the region. -/
+theorem edgeBound (D : ℕ → ℕ) (hp : ∀ p : ℕ, p.Prime → D p = 1)
+    (hmul : ∀ a b, D (a*b) = D a*b + a*D b)
+    (m a b : ℕ → ℕ) (x y : ℝ) (h : sequence D m H a b)
+    (hx : Tendsto (fun i => Q D (a i)) atTop (𝓝 x))
+    (hy : Tendsto (fun i => Q D (b i)) atTop (𝓝 y)) :
+    x ≤ y ∧ y - x ≤ H ∧ log 27 * H ≤ log 4 * x + log 27 * y := by
+  rw [ArithmeticDerivative.unique D hp hmul] at h hx hy
+  rw [sequence_iff, ceiling_eq] at h
+  rw [Q_eq] at hx hy
+  rw [ceiling_eq]
+  exact EdgeLimit.mem (m := m) ⟨a,b,h,hx,hy⟩ ATG.pair_budget
+
+/-- The lower bound uses the shared abc estimate. It applies to all
+collisions without any restriction on the gap or first-order rates. -/
+theorem rightBound (D : ℕ → ℕ) (hp : ∀ p : ℕ, p.Prime → D p = 1)
+    (hmul : ∀ a b, D (a*b) = D a*b + a*D b)
+    (a b : ℕ → ℕ) (h : ∀ i, 0 < a i ∧ a i < b i ∧ D (a i) = D (b i))
+    (hb : Tendsto b atTop atTop)
+    (y : ℝ) (hy : Tendsto (fun i => Q D (b i)) atTop (𝓝 y)) :
+    H - 1 / log 108 ≤ y := by
+  rw [ArithmeticDerivative.unique D hp hmul] at h hy
+  rw [Q_eq] at hy
+  rw [ceiling_eq]
+  exact Edge.lower ATG.pair_budget h hb hy
 
 /-- When Q(b) tends to its least finite limit, the scaled gap tends
 to zero. The gap and the largest common power of two both have size

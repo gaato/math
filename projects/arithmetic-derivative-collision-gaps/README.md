@@ -41,7 +41,7 @@ T(a,b)=\frac{h}{a}\frac{\log b}{\log\log b},\qquad
 E(z)=H\log z-L(z),\qquad Q(z)=\frac{E(z)}{\log\log z}.
 $$
 
-Fix any sequence of positive divisors $m_i$. In the next two results we
+Fix any sequence of positive divisors $m_i$. For the joint limits we
 require $1<a_i<b_i$, equal derivatives, $h_i=g_i$,
 $m_i\mid h_i\mid D(a_i)$, $a_i\to\infty$, $b_i/a_i\to1$ and
 $D(a_i)/b_i\to\infty$.
@@ -50,18 +50,23 @@ $D(a_i)/b_i\to\infty$.
   two rates and simultaneous finite limits $t$ of $T$ are exactly
   $0\le r\le H$, $t\ge0$, $rt\le H$. In particular there is no upper
   bound on finite $t$ at $r=0$.
-* **`edgeLimits`.** When $r=H$, the possible joint finite limits
-  $Q(a_i)\to X$ and $Q(b_i)\to Y$ are exactly
+* **`edgeRealization` and `edgeBound`.** When $r=H$, the possible joint
+  finite limits $Q(a_i)\to X$ and $Q(b_i)\to Y$ satisfy exactly
   $$0\le Y-X\le H,\qquad AX+BY\ge BH.$$
 
-The last two results allow **any** sequence of collisions $0<a_i<b_i$
+For the larger input alone, allow **any** sequence of collisions $0<a_i<b_i$
 with $b_i\to\infty$. Put $J=1/(A+B)=1/\log108$.
 
-* **`rightLimits`.** The finite limits of $Q(b_i)$ fill $[H-J,\infty)$.
+* **`rightRealization` and `rightBound`.** The finite limits of
+  $Q(b_i)$ fill $[H-J,\infty)$.
 * **`nearest`.** If $Q(b_i)\to H-J$, then $T\to0$ and both
   $\log(b_i/h_i)/\log\log b_i$ and $\log(b_i/P_i)/\log\log b_i$
   tend to one. Thus the gap and the common power of two both have
   size $b_i/(\log b_i)^{1+o(1)}$.
+
+In both classifications the constructions use no abc estimate.
+The reverse inclusions and the endpoint rigidity use the
+[shared radical estimate](../shared/atg/).
 
 ## Constructing the collisions
 
@@ -93,7 +98,9 @@ The last exponent is eventually nonnegative. This choice preserves
 $L(c)=d$ and adds $j(HB-1)$ to $E(m^m)$. Since $\log\log b\sim\log n$,
 the limits are $(H-\alpha+u,H-\beta+u)$. These cover the region off
 the diagonal. A [diagonal choice](ArithmeticDerivative/Conjectures/CollisionEdge/Realize.lean)
-also gives the points with $X=Y$.
+also gives the points with $X=Y$. Substituting $X=Y$ in the region
+gives $(A+B)Y\ge BH$, or $Y\ge H-J$. This realizes every point of
+the ray even with prescribed gap divisors.
 
 ## Where the height estimate enters
 
@@ -141,14 +148,14 @@ lake exe cache get
 lake build
 ```
 
-Keep the [shared ATG library](../shared/atg/) in the same checkout.
-On Linux with Bash, jq and Bubblewrap, run `../shared/compare.sh`
-as a regular user in this directory. The script builds and exports
-from the trusted local checkout and compares the exports in Lake's
-sandbox. The default `lake comparator` build sandbox cannot read a
-sibling directory. See the [comparison procedure](../shared/atg/#local-comparison).
+The [shared ATG library](../shared/atg/) must be in the same checkout.
+For a [fresh sandboxed build and comparison](../shared/atg/#build-from-scratch-in-the-sandbox),
+use a temporary copy with the dependency inside the project. For a
+quicker check on a trusted checkout, run `../shared/compare.sh` here.
+It builds and exports locally, then compares the exports in Lake's
+sandbox. Both procedures require Linux and Bubblewrap.
 
-[Challenge.lean](Challenge.lean) has 6 intentional `sorry` placeholders.
+[Challenge.lean](Challenge.lean) has 8 intentional `sorry` placeholders.
 [Solution.lean](Solution.lean) proves the [selected statements](comparator.json).
 To print the axioms of each proof, run the following after building.
 
@@ -158,8 +165,10 @@ import Solution
 #print axioms CollisionDistance.commonPower
 #print axioms CollisionDistance.relativeLimits
 #print axioms CollisionDistance.largeGaps
-#print axioms CollisionDistance.edgeLimits
-#print axioms CollisionDistance.rightLimits
+#print axioms CollisionDistance.edgeRealization
+#print axioms CollisionDistance.rightRealization
+#print axioms CollisionDistance.edgeBound
+#print axioms CollisionDistance.rightBound
 #print axioms CollisionDistance.nearest
 EOF
 ```
@@ -167,8 +176,8 @@ EOF
 ## Provenance and review
 
 The 48 support modules come from the private `arithmetic-derivative`
-research repository at `faeff78985afacd102bfb564ef83381270075e45`.
-The proofs of `edgeLimits`, `rightLimits` and `nearest` use the radical bound
+research repository at `a6833ffa8e1b5a4845ec3ac7871a5d05a6c5da84`.
+The proofs of `edgeBound`, `rightBound` and `nearest` use the radical bound
 from OpenAI's Lean development.
 The [shared package](../shared/atg/#source-and-scope) records the
 upstream revision, license and porting changes.

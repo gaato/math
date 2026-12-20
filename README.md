@@ -7,7 +7,7 @@ $D(xy)=yD(x)+xD(y)$. For example, $D(21)=D(25)=10$. What happens
 if we ask for equal derivatives at much closer inputs, change the
 values on primes, or allow rational inputs?
 
-The twelve projects below contain 57 comparison targets. Each project
+The twelve projects below contain 59 comparison targets. Each project
 opens with an informal account and a guide to the proofs. For a
 short starting point, try the [elementary proofs of Conjectures 15
 and 16](projects/ufnarovski-ahlander-conjectures-15-16/). For a
@@ -25,7 +25,7 @@ For the ordinary derivative the maximum is $H=1/\log 4$.
 |---|---|
 | [Ufnarovski–Åhlander conjectures 15 and 16](projects/ufnarovski-ahlander-conjectures-15-16/) | Every integer-valued derivative on the integers has a collision. A separate proof rules out a bijection by considering just the outputs 1, 2 and 3. |
 | [Growth rates at collisions](projects/arithmetic-derivative-collisions/) | For any nonzero integer-valued derivative on positive integers, the common finite limiting rates fill the closed interval spanned by the prime rates, even with $b/a\to1$. |
-| [Distances at collisions](projects/arithmetic-derivative-collision-gaps/) | As the ordinary rate approaches $H$, the relative gap tends to zero while $\log(b-a)/\log b\to1$. The sharp second-order bounds use [ATG](projects/shared/atg/). |
+| [Distances at collisions](projects/arithmetic-derivative-collision-gaps/) | As the ordinary rate approaches $H$, the relative gap tends to zero while $\log(b-a)/\log b\to1$. We construct the full second-order region and use [ATG](projects/shared/atg/) to exclude points outside it. |
 
 For the next two projects fix the ratio $(n+1)/n$ and vary the gap
 $c$. The inputs are $cn$ and $c(n+1)$. Can a single index $n$ serve
@@ -59,15 +59,16 @@ over all primes.
 
 ## Which proofs use the abc estimate?
 
-Four of the 57 comparison targets use a radical bound from OpenAI's
+Four of the 59 comparison targets use a radical bound from OpenAI's
 Lean formalization accompanying [*The abc conjecture*](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-abc-conjecture-December-11-2026/paper.pdf).
 
 - [Small derivatives](projects/pasten-conjecture-3-9/) uses it for
   `smallWeights`. The counting argument in `transfer` takes a radical
   inequality for one triple as a hypothesis.
 - [Collision distances](projects/arithmetic-derivative-collision-gaps/)
-  uses it for the second-order results `edgeLimits`, `rightLimits` and
-  `nearest`.
+  uses it for `edgeBound`, `rightBound` and `nearest`. The constructions
+  `edgeRealization` and `rightRealization` use only Mathlib and the
+  project's own proofs.
 
 The [shared ATG library](projects/shared/atg/) contains the Lean proofs
 used to derive the bound, including a compatibility patch for the

@@ -10,7 +10,8 @@ project:
     Over all collisions with b tending to infinity, the finite limits of (H log
     b − D(b)/b)/log log b fill the ray from H − 1/log 108 upwards. At that
     endpoint both the gap and the largest common power of two have size b/(log
-    b)^(1+o(1)). The three second-order proofs use the radical bound from
+    b)^(1+o(1)). The constructions are elementary. Excluding other limits
+    and proving rigidity at the endpoint use the radical bound from
     OpenAI's Lean formalization of the abc conjecture.
   # Palomar uses a structured author to link an ORCID iD. The upstream v0.4 schema only accepts names.
   authors:
@@ -58,7 +59,7 @@ sources:
       below. The solution includes the deduction from its Lean statements.
 
 related_formalizations:
-  - id: "arithmetic-derivative at faeff78985afacd102bfb564ef83381270075e45"
+  - id: "arithmetic-derivative at a6833ffa8e1b5a4845ec3ac7871a5d05a6c5da84"
     relationship: builds-on
     note: >-
       This private research revision supplies 48 support modules. Their source
@@ -66,15 +67,15 @@ related_formalizations:
   - id: "https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean"
     relationship: adapts
     note: >-
-      The proofs of `edgeLimits`, `rightLimits` and `nearest` use the radical
+      The proofs of `edgeBound`, `rightBound` and `nearest` use the radical
       bound from OpenAI's Lean development. The shared atg package contains the
       562 required modules and a compatibility patch for Lean 4.37.0, reused with 4.37.1.
 
 status:
   scope: >-
-    Six statements for the ordinary derivative. The two joint realizations
-    include prescribed divisibility of the gaps. The last three statements use
-    the shared proof of a radical bound.
+    Eight statements for the ordinary derivative. The joint realizations
+    include prescribed divisibility of the gaps. The second-order constructions
+    and the matching bounds have separate comparison targets.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -94,12 +95,22 @@ status:
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: comparator.json
-    - declaration: CollisionDistance.edgeLimits
+    - declaration: CollisionDistance.edgeRealization
       file: Solution.lean
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: comparator.json
-    - declaration: CollisionDistance.rightLimits
+    - declaration: CollisionDistance.rightRealization
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: CollisionDistance.edgeBound
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: CollisionDistance.rightBound
       file: Solution.lean
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -133,16 +144,15 @@ fidelity:
 review:
   status: agent-reviewed
   notes: >-
-    At a41c66c an AI agent compared the Challenge and Solution statements,
-    inspected the sources and CI results, and checked numerical examples. The
-    agent did not run Lean locally or check axiom dependencies with Lean.
-    Literature checks relied on summaries. The agent checked the abc statement
-    and scanned shared/atg for placeholders and axioms, but did not read the
-    ATG proofs or compare the files with the pinned OpenAI revision. We know
-    of no independent human review of the abc proof. Independent human review
-    is pending. We found no earlier description of the joint second-order
-    limit regions for collision gaps in the literature surveyed. Novelty
-    remains unconfirmed.
+    AI review included a local Lean build, axiom checks on all eight targets
+    and a separate build of the first five without ATG. Comparator accepted
+    the local exports and also passed a fresh sandboxed build with ATG copied
+    into the project as documented. All 562 shared modules matched the
+    pinned OpenAI sources after the documented patch. The review did not
+    assess the mathematics of the ATG proof. We know of no independent human
+    review of that proof. Independent human review of this project is pending.
+    We found no earlier description of the joint second-order region in the
+    literature surveyed. Novelty remains unconfirmed.
 
 alignment:
   namespace: CollisionDistance
@@ -168,20 +178,33 @@ alignment:
       note: >-
         As the larger input's rate tends to H, the gcd and the gap both have
         logarithmic exponent one.
-    - source: "Joint second-order limits"
-      lean: CollisionDistance.edgeLimits
+    - source: "Realizing joint second-order limits"
+      lean: CollisionDistance.edgeRealization
       module: Solution
       status: proved
       note: >-
-        At rate H the deficits X,Y in units of log log satisfy 0 ≤ Y−X ≤ H and X
-        log 4 + Y log 27 ≥ H log 27, and every such pair occurs.
-    - source: "Larger-input deficit"
-      lean: CollisionDistance.rightLimits
+        Every pair with 0 ≤ Y−X ≤ H and X log 4 + Y log 27 ≥ H log 27
+        occurs at rate H for any prescribed sequence of positive gap divisors.
+    - source: "Realizing limits at the larger input"
+      lean: CollisionDistance.rightRealization
       module: Solution
       status: proved
       note: >-
-        Without any prescribed divisibility the exact range of finite limits is
-        [H−1/log 108, ∞).
+        Every Y ≥ H−1/log 108 occurs as the second-order limit at the larger input.
+    - source: "Necessity of the joint second-order inequalities"
+      lean: CollisionDistance.edgeBound
+      module: Solution
+      status: proved
+      note: >-
+        Every joint limit at rate H under the sequence conditions satisfies
+        0 ≤ Y−X ≤ H and X log 4 + Y log 27 ≥ H log 27.
+    - source: "Lower bound at the larger input"
+      lean: CollisionDistance.rightBound
+      module: Solution
+      status: proved
+      note: >-
+        For any sequence of collisions with b tending to infinity, every
+        finite limit of Q(b) is at least H−1/log 108.
     - source: "Rigidity at the least deficit"
       lean: CollisionDistance.nearest
       module: Solution
