@@ -21,7 +21,7 @@ jobs:
           persist-credentials: false
       - name: Verify distribution checksums
         run: |
-          for manifest in projects/*/SHA256SUMS projects/shared/*/SHA256SUMS; do
+          for manifest in formalizations/*/SHA256SUMS formalizations/shared/*/SHA256SUMS; do
             [[ -f "$manifest" ]] || continue
             (cd "${manifest%/*}" && sha256sum --strict --check SHA256SUMS)
           done
@@ -36,10 +36,10 @@ jobs:
             BASE=$(git hash-object -t tree /dev/null)
           fi
           projects=()
-          for config in projects/*/comparator.json; do
+          for config in formalizations/*/comparator.json; do
             [[ -f "$config" ]] || continue
             project=${config%/*}
-            [[ "$project" =~ ^projects/[a-z0-9][a-z0-9_-]*$ ]] || exit 1
+            [[ "$project" =~ ^formalizations/[a-z0-9][a-z0-9_-]*$ ]] || exit 1
             paths=("$project/" .github/workflows/ci.yml .gitattributes)
             # The manifest lists transitive dependencies too. A shared library
             # change should rebuild its consumers even when their pins are unchanged.
@@ -47,7 +47,7 @@ jobs:
             while IFS= read -r dep; do
               [[ -n "$dep" ]] || continue
               [[ "$dep" =~ ^\.\./shared/[a-z0-9][a-z0-9_-]*$ ]] || exit 1
-              paths+=("projects/${dep#../}/")
+              paths+=("formalizations/${dep#../}/")
             done <<< "$deps"
             if git diff --quiet "$BASE" HEAD -- "${paths[@]}"; then
               continue

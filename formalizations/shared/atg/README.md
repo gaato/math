@@ -45,9 +45,9 @@ done
 
 ## Local comparison
 
-Keep `projects/shared/atg` in the checkout as a Lake path dependency.
+Keep `formalizations/shared/atg` in the checkout as a Lake path dependency.
 On Linux, run the commands below as a regular user from
-`projects/arithmetic-derivative-collision-gaps` with Elan, Bash, jq and
+`formalizations/arithmetic-derivative-collision-gaps` with Elan, Bash, jq and
 Bubblewrap installed.
 
 ### Compare local exports
