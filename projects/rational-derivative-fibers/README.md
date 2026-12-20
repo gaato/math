@@ -9,6 +9,11 @@ asymptotic to $N/(4\log N)$. Every eventual runner-up has the form
 $\pm4/p^p$ for an odd prime $p$. The proof leaves open which of these
 candidates win at each cutoff.
 
+[Deza et al., Theorem 4](https://doi.org/10.22405/2226-8383-2025-26-3-96-112)
+use rational preimages to describe solutions of $D(x)+ax=b$ when
+the homogeneous equation has a nonzero solution. Here we count
+preimages by height, uniformly over the target.
+
 ## How to count
 
 Write $x=n/d$ in lowest terms with $d>0$ and set

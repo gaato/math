@@ -3,7 +3,8 @@
 [Statements](Challenge.lean) · [Proofs](Solution.lean) · [Metadata](formalization.yaml)
 
 How large must $b-a$ be when $D(a)=D(b)$ and $b/a$ is close to one?
-For the ordinary arithmetic derivative, $D(98433)=D(98434)=65631$.
+For the ordinary arithmetic derivative, $D(98433)=D(98434)=65631$
+([OEIS A226779](https://oeis.org/A226779)).
 The gap here is one. At nearly maximal growth rates, however, even the
 largest power of two dividing both inputs must be large.
 

@@ -135,6 +135,24 @@ that an unconditional exponent $\alpha<1$ in Conjecture 3.9 would
 imply an abc bound for every $M>1/(1-\alpha)$. The cited lower bound
 and this converse are literature comparisons outside the Lean targets.
 
+### Earlier statements of the exponents and the prime-pair minimum
+
+[Uchida, proposed Theorem 8 and Corollary 8.1](https://doi.org/10.5281/zenodo.25123698)
+proposes the two exponents in the last two rows above and the conditional
+conclusion of `abcSmallWeights`. For the stronger exponent, Uchida treats
+$a,b>1$ and unit summands where the odd member of the other two terms
+has at least two distinct prime factors. Here `halfTransfer` also covers
+an odd prime power $q^j$ when its neighbour $x$ has
+$\operatorname{rad}(x)\ge q$. Both Lean estimates apply to individual
+triples with a threshold uniform in $\delta$.
+
+[Kravatskiy, Theorems 1 and 2](https://github.com/alexlegeartis/MathNotSlop/blob/cd1dddde55d62ca77e4db44d5c42317c497934fa/results/number-theory/pasten-small-arithmetic-derivatives/note.tex#L32-L55)
+also gives the general exponent under an eventual radical bound and
+the exact minimum $(p+1)/2$ in `pairMinimum`. In the same note,
+[Kravatskiy uses Green and Sawhney's prime theorem](https://github.com/alexlegeartis/MathNotSlop/blob/cd1dddde55d62ca77e4db44d5c42317c497934fa/results/number-theory/pasten-small-arithmetic-derivatives/note.tex#L142-L151)
+to rule out every exponent below $1/4$ unconditionally. This last
+lower bound is outside the Lean results here.
+
 ### Relation to DkMath
 
 [DkMath NOTE-012, §1](https://github.com/Deskuma/dkmath/blob/3aa62cded158ee6de606ff54cbe1998982a98a6d/lean/dk_math/docs/dev/ABC-GN-core-261211-v0/ASTRA-RESEARCH-NOTE012.md#L5)
@@ -248,6 +266,14 @@ $$
 The [possible values](ArithmeticDerivative/Pasten/Content.lean) of
 $D_f(x)$ are the multiples of $g$. Since $D_f(x)=A f(q)\ne0$, we
 must have $d\mid f(q)$ and hence $E\ge d$.
+
+For $c=q^j$ this lower bound is [Laniewski and Müller, Proposition 5.2,
+equation (5.5)](https://arxiv.org/pdf/2610.26490v1#page=7).
+Their minimum in (5.4) concerns the magnitude of the derivative,
+whereas $E$ measures the largest absolute prime weight.
+[Uchida, Supplementary Lemma 8A](https://doi.org/10.5281/zenodo.25123698) gives a related lower bound
+for either placement of the prime power. The next step in `powerMinimum`
+is to attain $E=d$ under the stated size condition for either placement.
 
 Start with $f(q)=d$ and any solution to $D_f(x)=Ad$. For each odd
 prime $p\mid x$, [reduce](ArithmeticDerivative/Pasten/Reduction.lean)

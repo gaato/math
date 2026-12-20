@@ -8,16 +8,15 @@ project:
     with q prime. Put R = rad(abc). For each ε > 0 and all sufficiently
     large c, the weights can be chosen below c^(1/2+ε) in absolute value
     when R ≥ c. Assuming the asymptotic abc inequality, the same conclusion
-    holds for all sufficiently large admissible triples. Under this hypothesis,
-    the argument of Pasten's Theorem 4.5 gives a limiting threshold of
-    3/4 after discarding finitely many exceptions for each fixed M in
-    (1,2). Our threshold is 1/2. For R ≥ c^(1−δ), δ ≥ 0, the pointwise exponent is
-    1/2+δ+ε. DkMath NOTE-012 already gives
-    1/2+δ/2+ε for a,b > 1 and R < c. We formalize this estimate and
-    extend it to unit summands outside a family of neighbours of odd
-    prime powers. Removing the exception is equivalent to lower bounds
+    holds for all sufficiently large admissible triples, as in Uchida's
+    Corollary 8.1. For R ≥ c^(1−δ), δ ≥ 0, we prove pointwise bounds
+    uniform in δ. The exponent is 1/2+δ+ε in general and 1/2+δ/2+ε
+    outside a family of neighbours of odd prime powers. These exponents
+    appear in Uchida, with related estimates by Kravatskiy and DkMath.
+    Removing the exception is equivalent to lower bounds
     on rad(q^j±1) at each fixed j ≥ 2. We count possible failures without
-    assuming abc and give exact minima on two families.
+    assuming abc, prove attainment of a gcd lower bound under a size
+    condition and formalize Kravatskiy's exact prime-pair minimum.
   # Palomar uses a structured author to link an ORCID iD. The upstream v0.4 schema only accepts names.
   authors:
     - name: "Gakuto Furuya"
@@ -39,17 +38,39 @@ sources:
     relationship: adapts
     note: >-
       The pointwise estimates improve the exponent obtained from a radical
-      bound in Theorem 4.5. The deduction of Conjecture 3.9 for every
+      bound in Theorem 4.5. Under asymptotic abc its argument gives a
+      limiting threshold of 3/4 after discarding finitely many exceptions
+      for each fixed M in (1,2). The deduction of Conjecture 3.9 for every
       exponent between 1/2 and 1 assumes the asymptotic abc inequality.
   - title: "Pasten's arithmetic derivatives and the decomposition into gains"
     authors: ["R. Laniewski", "K. Müller"]
     type: paper
     id: "https://arxiv.org/abs/2610.26490"
-    location: "Section 4"
-    relationship: background
+    location: "Section 4 and Proposition 5.2, equation (5.5)"
+    relationship: adapts
     note: >-
-      Further background on small derivatives and estimates in terms of the
-      radical.
+      For c = q^j the norm lower bound is forcedWeight. Under a size
+      condition powerMinimum proves attainment for either placement of q^j.
+  - title: "Block decomposition and covering-radius bounds for arithmetic derivatives: A proposed refinement of the exponent in Pasten's Theorem 4.5"
+    authors: ["Koji Uchida"]
+    type: paper
+    id: "https://doi.org/10.5281/zenodo.25123698"
+    location: "Proposed Theorem 8, Corollary 8.1 and Supplementary Lemma 8A"
+    relationship: formalizes
+    note: >-
+      abcSmallWeights proves the conditional conclusion of Corollary 8.1.
+      The two pointwise estimates recover the conditional exponents of
+      Theorem 8. The Lean proofs were developed separately.
+  - title: "Effective bounds for small arithmetic derivatives"
+    authors: ["Alexey Kravatskiy"]
+    type: other
+    id: "https://github.com/alexlegeartis/MathNotSlop/blob/cd1dddde55d62ca77e4db44d5c42317c497934fa/results/number-theory/pasten-small-arithmetic-derivatives/note.tex"
+    location: "Theorems 1 and 2"
+    relationship: formalizes
+    note: >-
+      pairMinimum proves the prime-pair minimum in Theorem 2 by a
+      separately developed proof. Theorem 1 gives the general exponent
+      under an eventual radical bound. We do not formalize its explicit cutoff.
   - title: "NOTE-012　素数住所と非退化な重みの高さ"
     type: other
     id: "https://github.com/Deskuma/dkmath/blob/3aa62cded158ee6de606ff54cbe1998982a98a6d/lean/dk_math/docs/dev/ABC-GN-core-261211-v0/ASTRA-RESEARCH-NOTE012.md"
@@ -167,14 +188,14 @@ review:
 alignment:
   namespace: PastenBounds
   statements:
-    - source: "Pointwise estimate in this project, related to Pasten, Theorem 4.5"
+    - source: "Pointwise bound related to Uchida, Theorem 8, and Kravatskiy, Theorem 1"
       lean: PastenBounds.transfer
       module: Solution
       status: proved
       note: >-
         If rad(abc) ≥ c^(1−δ), then exponent 1/2+δ+ε suffices. The threshold
         depends only on ε, even when δ varies.
-    - source: "DkMath NOTE-012, Section 1, extended to include unit summands outside the prime-power exception"
+    - source: "Extension of the ranges in Uchida, Theorem 8, and DkMath NOTE-012, Section 1"
       lean: PastenBounds.halfTransfer
       module: Solution
       status: proved
@@ -189,7 +210,7 @@ alignment:
         Extending this bound to every admissible triple is equivalent to
         rad(q^j±1) ≥ q^(1−α) for both signs, each fixed j ≥ 2 and α > 0,
         and all sufficiently large odd primes q.
-    - source: "Exact minimum next to an isolated prime power"
+    - source: "Attainment of the bound in Laniewski and Müller, Proposition 5.2, and its analogue for x = q^j+1"
       lean: PastenBounds.powerMinimum
       module: Solution
       status: proved
@@ -206,7 +227,7 @@ alignment:
         sums c ≤ X admit any violation of the half-loss bound, over all
         admissible decompositions and all allowed δ. The proof uses no abc
         bound.
-    - source: "Conditional form of Pasten, Conjecture 3.9, using Conjecture 3.1"
+    - source: "Uchida, Corollary 8.1, conditional on asymptotic abc"
       lean: PastenBounds.abcSmallWeights
       module: Solution
       status: proved
@@ -214,7 +235,7 @@ alignment:
         Assume that for every η > 0 all sufficiently large primitive sums
         satisfy rad(abc) ≥ c^(1−η). Then every exponent above 1/2 suffices
         for all sufficiently large admissible triples.
-    - source: "Exact minimum for 1+p²=2q in this project"
+    - source: "Kravatskiy, Theorem 2, exact minimum for 1+p²=2q"
       lean: PastenBounds.pairMinimum
       module: Solution
       status: proved

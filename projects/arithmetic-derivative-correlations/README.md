@@ -178,6 +178,10 @@ In the Erdős–Kátai line of work,
 studies what the differences $F(an+b)-G(n)$ tell us about two additive
 functions. Here we fix $L$ and ask what its correlation tells us about $h$.
 
+For background on sums of additive functions at shifted arguments,
+see Elliott's [1980 paper](https://doi.org/10.1112/jlms/s2-22.1.25)
+and [1994 memoir](https://doi.org/10.1090/memo/0538).
+
 ### A Ramanujan expansion of the limit
 
 The double sum above also gives a short derivation outside Lean.

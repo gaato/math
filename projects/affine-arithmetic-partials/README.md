@@ -6,8 +6,9 @@ $x\ne0$, with $D_p(0)=0$. Here $v_p$ counts factors of $p$ in the
 numerator minus those in the denominator.
 
 [Choque, Theorem 4.5](https://cmat.umsa.bo/revmat/rbm4/rchoque_ecuaciones.pdf#page=4)
-asserts that $D_p(x)=ax+b$ has exactly two rational solutions when
-$a,b$ are nonzero and both have valuation zero. Consider $D_2(x)=1-5x$.
+asserts that $D_p(x)=ax+b$ has exactly two rational solutions for
+nonzero constant coefficients. Choque takes constants relative to $p$.
+In our example $D_2(x)=1-5x$, both coefficients have valuation zero.
 
 | $x$ | $v_2(x)$ | $D_2(x)=1-5x$ |
 |---|---|---|
