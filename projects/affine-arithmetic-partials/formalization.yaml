@@ -109,12 +109,10 @@ fidelity:
 review:
   status: agent-reviewed
   notes: >-
-    At a41c66c an AI agent compared the Challenge and Solution statements,
-    inspected the sources and CI results, and checked numerical examples. The
-    review covered threeSolutions and leastCoefficient. It did not cover
-    rationalCounterexample or rationalFamily, added later. The agent did not
-    run Lean locally or check axiom dependencies with Lean. Literature checks
-    relied on summaries. Independent human review is pending. Novelty remains
+    AI review covered all four targets, including the coefficient and
+    denominator conditions in the counterexamples to Choque's Theorems
+    4.4–4.6. Local Lean builds, axiom checks and a clean sandboxed Comparator
+    run passed. Independent human review is pending. Novelty remains
     unconfirmed.
 
 alignment:
