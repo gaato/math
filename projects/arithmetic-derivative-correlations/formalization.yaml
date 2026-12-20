@@ -166,8 +166,8 @@ automation:
   notes: >-
     Gakuto Furuya directed the research and selected the results.
     The AI contribution includes the mathematics and the code.
-    Claude Code suggested the Ramanujan expansion and the related
-    literature in pull request 2.
+    Anthropic's Claude Fable 5.2 in Claude Code suggested the Ramanujan
+    expansion and the related literature in pull request 2.
 
 fidelity:
   divergences: >-

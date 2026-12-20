@@ -2,7 +2,7 @@
 
 [![Palomar registration](https://data.palomar-registry.org/badges/PALOMAR-2026-12-20-000015.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000015)
 
-[Paper](../../papers/#integer-valued-arithmetic-derivatives-are-never-injective) · [LaTeX source](../../papers/integer-valued-collisions/main.tex)
+[Hexagon v1](https://hexagonmath.org/2612.04826v1) · [Paper](../../papers/#integer-valued-arithmetic-derivatives-are-never-injective) · [LaTeX source](../../papers/integer-valued-collisions/main.tex)
 
 Can a rule for multiplying numbers force two different inputs to give the
 same output? Suppose $D$ assigns an integer to every integer and satisfies
@@ -265,4 +265,6 @@ The five [support modules](Proof/) come from commit
 package builds independently. See [formalization.yaml](formalization.yaml)
 for the sources and [CITATION.cff](CITATION.cff) for citation details.
 
-This package is licensed under the [Apache License 2.0](../../LICENSE).
+This Lean package is licensed under the [Apache License 2.0](../../LICENSE).
+Only the accompanying paper and its LaTeX source are licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

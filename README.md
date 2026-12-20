@@ -114,13 +114,15 @@ the `projects/` prefix, for example `arithmetic-derivative-collisions`.
 
 [Integer-valued arithmetic derivatives are never injective](papers/#integer-valued-arithmetic-derivatives-are-never-injective)
 gives elementary proofs of Conjectures 15 and 16 of Ufnarovski and Åhlander.
-[LaTeX source](papers/integer-valued-collisions/main.tex) · [Build instructions](papers/)
+[Hexagon v1](https://hexagonmath.org/2612.04826v1) · [LaTeX source](papers/integer-valued-collisions/main.tex) · [Build instructions](papers/)
 
 ## Citation and license
 
 Use the project's `CITATION.cff`, directory and full commit SHA to
 identify the result. Each `formalization.yaml` records sources, the
 contributions of AI tools and the extent of human review.
-The collection uses the [Apache License 2.0](LICENSE). The shared
+The paper above, including its LaTeX source, is licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The rest of the repository
+uses the [Apache License 2.0](LICENSE) unless otherwise noted. The shared
 library includes [OpenAI's license](projects/shared/atg/OAI-LICENSE)
 and a [record of modifications](projects/shared/atg/upstream/).

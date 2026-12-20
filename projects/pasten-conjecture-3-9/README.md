@@ -195,6 +195,11 @@ This [injection](ArithmeticDerivative/Pasten/Box.lean) gives
 $(B+1)^2\prod_{r\in S}\min(B+1,r)\le BT+1$. First take $B=T$ to
 obtain finiteness, then $B=E-1$ to deduce $E^2\le T$ or $E M_S\le T$.
 
+The same alternative follows from
+[Kravatskiy's inequality (1)](https://github.com/alexlegeartis/MathNotSlop/blob/cd1dddde55d62ca77e4db44d5c42317c497934fa/results/number-theory/pasten-small-arithmetic-derivatives/note.tex#L57-L85).
+Fixing $p,q$ in his minimum gives $E\le\max\{\sqrt J,J/M_S\}$,
+where the covolume $J$ is at most the sum $T$ of the absolute coefficients.
+
 ## Passing to the exponent
 
 Take $p=2$ and $q$ the least prime dividing either odd term. If both
