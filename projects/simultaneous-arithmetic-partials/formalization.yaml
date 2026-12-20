@@ -3,14 +3,15 @@ version: "v0.4"
 project:
   name: "Multiplicities of simultaneous arithmetic partial derivatives"
   description: >-
-    Let p,q be distinct primes and put D_p(x) = x v_p(x)/p for nonzero rational
-    x, with D_p(0)=0. Fix a nonzero rational pair (a,b). How many x satisfy
-    D_p(x)=ca and D_q(x)=cb as the nonzero rational c varies? For ab<0 the
-    possible counts are exactly 0, 1 and 2. Otherwise every nonnegative integer
-    occurs. All fibers are finite and every allowed count occurs densely in c.
-    We also give a sign criterion for simultaneous integer valuation equations
-    and a many-prime construction for directions determined by positive
-    exponents with gcd one.
+    Let S be a finite set of primes. Fix a nonzero rational vector (a_p) on S.
+    For D_p(x) = x v_p(x)/p, with D_p(0) = 0, count rational x satisfying
+    D_p(x) = c a_p for all p in S as the nonzero rational c varies. If the
+    vector has both signs, the possible counts are exactly 0, 1 and 2.
+    Otherwise every nonnegative integer occurs. All fibers are finite and
+    every admissible count occurs densely in c. Zero coordinates are allowed.
+    We prove a corresponding sign criterion for integer valuation equations.
+    For nonnegative weights a common multiplier of the weights suffices to
+    realize any prescribed count.
   # Palomar uses a structured author to link an ORCID iD. The upstream v0.4 schema only accepts names.
   authors:
     - name: "Gakuto Furuya"
@@ -32,7 +33,7 @@ sources:
     relationship: adapts
     note: >-
       The positive-direction argument extends their single-prime recurrence to
-      composite bases. The two-prime sign classification and the density
+      composite bases. The finite-set sign classification and the density
       statements are presented here.
   - title: "On Arithmetic Partial Differential Equations"
     authors: ["Pentti Haukkanen", "Jorma K. Merikoski", "Timo Tossavainen"]
@@ -42,21 +43,21 @@ sources:
     relationship: background
     note: >-
       The single-prime uniform bound was already refuted by Emmons and Xiao. The
-      present line problem prescribes two partial derivatives at once.
+      present line problem prescribes finitely many partial derivatives at once.
 
 related_formalizations:
-  - id: "arithmetic-derivative at faeff78985afacd102bfb564ef83381270075e45"
+  - id: "arithmetic-derivative at e4a656a28a3f3a86181d6a610532898c083cc99b"
     relationship: builds-on
     note: >-
-      This private research revision supplies 20 support modules. The import of
+      This private research revision supplies 23 support modules. The import of
       ArithmeticDerivative.Partial.Rational.Homogeneous is redirected to the
       local `Units.lean` adapter for density and equivariance.
 
 status:
   scope: >-
-    The line theorem excludes the origin and fixes a direction throughout. The
-    many-prime theorem fixes the vector of exponents of N, each divided by its
-    prime. It includes the one-prime case.
+    The direction is fixed throughout. Only coordinates on S matter.
+    The integer weights have at least one positive entry and need not be
+    coprime. Zero coordinates are retained as equations in both settings.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -76,7 +77,7 @@ status:
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: comparator.json
-    - declaration: PartialMultiplicities.manyPrimes
+    - declaration: PartialMultiplicities.commonTarget
       file: Solution.lean
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -98,18 +99,17 @@ fidelity:
   divergences: >-
     The scale set is dense in the usual topology of the rationals. Finiteness is
     proved separately because Set.ncard takes the value zero on infinite sets.
-    The sign criterion on integers uses encard and allows noncoprime weights.
+    The same convention applies to the integer solution sets.
 
 review:
   status: agent-reviewed
   notes: >-
-    At a41c66c an AI agent compared the Challenge and Solution statements,
-    inspected the sources and CI results, and checked numerical examples. The
-    agent did not run Lean locally or check axiom dependencies with Lean.
-    Literature checks relied on summaries. Independent human review is
-    pending. We found no earlier classification in the literature surveyed of
-    the possible fiber sizes along lines for two distinct primes. Novelty
-    remains unconfirmed.
+    An AI agent checked the finite-set statements, examples, local Lean build
+    and axiom dependencies. A fresh sandboxed Lake Comparator run passed for
+    all four targets. Earlier literature checks concerned the two-prime
+    case and relied in part on summaries. We found no earlier classification
+    along those lines in the sources surveyed. Novelty remains unconfirmed.
+    Independent human review is pending.
 
 alignment:
   namespace: PartialMultiplicities
@@ -119,30 +119,30 @@ alignment:
       module: Solution
       status: proved
       note: >-
-        If at least one target is nonzero the fiber is finite. Opposite signs
-        give at most two inputs, even without requiring the primes to be
-        distinct.
+        Every nonzero scale gives a finite fiber. A pair of opposite signs
+        bounds its cardinality by two, whatever the other coordinates.
     - source: "Exact spectrum along a fixed direction"
       lean: PartialMultiplicities.lineSpectrum
       module: Solution
       status: proved
       note: >-
-        For distinct primes, occurrence and dense occurrence are each equivalent
-        to ab ≥ 0 or k ≤ 2.
-    - source: "Two integer valuation equations"
+        Occurrence and dense occurrence of k inputs are each equivalent to
+        all pairwise products being nonnegative or k being at most two.
+    - source: "Simultaneous integer valuation equations"
       lean: PartialMultiplicities.signLaw
       module: Solution
       status: proved
       note: >-
-        With A>0 and both right sides free, k nonzero integer solutions are
-        attainable exactly when B ≥ 0 or k ≤ 2.
-    - source: "Extension of the recurrence in Emmons and Xiao, Lemma 19"
-      lean: PartialMultiplicities.manyPrimes
+        With some A_p positive, the system A_p t + v_p(t) = T_p has finitely
+        many nonzero integer solutions. As the right sides vary it admits
+        exactly k solutions if and only if every A_p is nonnegative or k ≤ 2.
+    - source: "Common multiplier for nonnegative weights"
+      lean: PartialMultiplicities.commonTarget
       module: Solution
       status: proved
       note: >-
-        For N>1 with relatively prime exponents, prescribing all partials in the
-        direction v_p(N)/p realizes every finite count densely.
+        For nonnegative weights with some positive entry, the choice
+        T_p = A_p b realizes any k with b arbitrarily large.
 
 acknowledgements: >-
   The author thanks fellow members of 数学を愛する会 for sparking his interest in

@@ -47,7 +47,7 @@ over all primes.
 | [Finite or dense solution sets](projects/arithmetic-partial-differential-equations/) | A polynomial system has dense solutions exactly when its homogeneous parts have a common nonzero solution. Otherwise it has finitely many solutions. The primes 3 and 5 suffice to encode integer polynomial solvability. For up to 15 variables, four nested derivatives suffice. |
 | [Haukkanen–Merikoski–Tossavainen conjectures 29 and 34](projects/haukkanen-merikoski-tossavainen-conjectures-29-34/) | A uniform finiteness theorem strengthens Conjecture 29. All three systems in Conjecture 34 have dense solutions only at zero and finitely many solutions elsewhere. |
 | [Affine equations at one prime](projects/affine-arithmetic-partials/) | The equation $D_2(x)=1-5x$ has exactly three rational solutions. For every prime $p$ and every count of at least two, we find the least natural $A$ attaining that count in $D_p(x)=1-Ax$. A related rational-function bound fails in every numerator degree above one. |
-| [Simultaneous partial derivatives](projects/simultaneous-arithmetic-partials/) | Along any fixed nonzero target direction at two distinct primes, opposite signs allow exactly 0, 1 or 2 inputs. Otherwise every finite count occurs. Each allowed count occurs densely. |
+| [Simultaneous partial derivatives](projects/simultaneous-arithmetic-partials/) | For any finite set of primes, a nonzero direction with both signs allows exactly 0, 1 or 2 inputs. Otherwise every finite count occurs. Each allowed count occurs densely, even with zero coordinates. |
 | [The largest rational fibers](projects/rational-derivative-fibers/) | For the ordinary derivative, the targets $1$ and $-1$ eventually tie for the most preimages of bounded height. The second largest size is asymptotic to $N/(4\log N)$ at height $N$. |
 
 ## Prime weights and averages
@@ -72,7 +72,6 @@ Lean formalization accompanying [*The abc conjecture*](https://github.com/openai
 The [shared ATG library](projects/shared/atg/) contains the Lean proofs
 used to derive the bound, including a compatibility patch for the
 pinned upstream revision. These four proofs introduce no abc axiom.
-The remaining 43 proofs do not use the bound.
 
 ## Verification
 

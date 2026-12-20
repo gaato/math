@@ -2,80 +2,88 @@
 
 [Statements](Challenge.lean) · [Proofs](Solution.lean) · [Metadata](formalization.yaml)
 
-Fix distinct primes $p,q$ and a nonzero rational direction $(a,b)$.
-For $D_p(x)=xv_p(x)/p$ on nonzero rationals and $D_p(0)=0$, how many
-rational inputs can give the two prescribed values
+Fix a finite set $S$ of primes. For $x\in\mathbb Q^\times$ put
+$D_p(x)=xv_p(x)/p$ and set $D_p(0)=0$. Fix a rational vector
+$(a_p)_{p\in S}$ with at least one nonzero entry. How many rational
+inputs give all the prescribed values
+
 $$
-D_p(x)=ca,\qquad D_q(x)=cb
+D_p(x)=c a_p\qquad(p\in S)
 $$
+
 as the nonzero rational scale $c$ varies?
 
-| Direction | Possible numbers of inputs |
+| Signs among the nonzero entries | Possible numbers of inputs |
 |---|---|
-| $ab<0$ | Exactly 0, 1 and 2 |
-| $ab>0$ | Every nonnegative integer |
-| Exactly one coordinate zero | Every nonnegative integer |
+| Both signs | Exactly 0, 1 and 2 |
+| One sign | Every nonnegative integer |
 
 **Every allowed count occurs in every open interval of scales.**
-The direction is fixed throughout. For example, for $p=2,q=3$ and
-targets $(4/9,-8/27)$ both $4/9$ and $8/27$ work. Their valuation pairs
-are $(2,-2)$ and $(3,-3)$. The opposite-sign bound excludes a third input.
+Zero coordinates are allowed in either row. For instance, with
+$S=\{2,3,5\}$ the two inputs $4/9$ and $8/27$ give the same vector
+$(4/9,-8/27,0)$. Opposite signs rule out a third input.
 
 ## The four comparison targets
 
-* **`finiteFibers`** proves finiteness away from the origin and the
-  upper bound of two for opposite signs. Finiteness matters because
-  Lean's `Set.ncard` also returns zero on infinite sets.
-* **`lineSpectrum`** proves both existence and density for precisely the
-  counts in the table.
-* **`signLaw`** gives the corresponding integer theorem. For $A>0$ and
-  any integer $B$, vary $T,U\in\mathbb Z$ independently in
-  $$At+v_p(t)=T,\qquad Bt+v_q(t)=U,\qquad t\in\mathbb Z\setminus\{0\}.$$
-  The possible counts are exactly $0,1,2$ if $B<0$, and all nonnegative
-  integers otherwise. No common-divisor restriction on $A,B$ is needed.
-* **`manyPrimes`** treats any $N>1$ whose positive prime exponents have
-  gcd one. The simultaneous equations $D_p(x)=v_p(N)c/p$ at every
-  $p\mid N$ have finite fibers for $c\ne0$, and every nonnegative
-  integer occurs as the fiber size densely in $c$.
+* **`finiteFibers`** proves finiteness for every nonzero scale and the
+  upper bound of two when both signs occur. Thus zero in the table
+  means an empty fiber. Lean's `Set.ncard` also returns zero on infinite sets.
+* **`lineSpectrum`** characterizes both occurrence and dense occurrence
+  by the table. In particular, for any $N>1$ the direction
+  $a_p=v_p(N)/p$ at the primes dividing $N$ admits all finite counts,
+  even if the exponents have a common factor.
+* **`signLaw`** gives the integer version. Fix integer weights $A_p$
+  with at least one positive entry. Let the $T_p$ vary independently in
+  $$A_p t+v_p(t)=T_p\qquad(p\in S),\qquad t\in\mathbb Z\setminus\{0\}.$$
+  The same table holds for these weights. There is no gcd restriction.
+* **`commonTarget`** shows that for nonnegative weights we can even
+  require $T_p=A_p b$ for a single arbitrarily large integer $b$.
 
 ## A common integer parameter
 
-For a fixed target pair $(a',b')\ne(0,0)$, write
-$pa'=A d$, $qb'=B d$ with coprime integers $A,B$ and $d\ne0$.
-By swapping the coordinates and changing the common sign we can arrange
-$A>0$. At any solution $x$, the quantities $A d/x$ and $B d/x$ are
-the two integer valuations. Bézout's identity gives an integer $t=d/x$.
-Substituting $x=d/t$ gives exactly the system in `signLaw` with
-$T=v_p(d)$ and $U=v_q(d)$. The [bijection](ArithmeticDerivative/Partial/Rational/Rays.lean)
-works in both directions. Conversely, take $d=p^T q^U$ to prescribe
-the two right sides while staying on the line.
+Write $p a_p=d A_p$ with $d\in\mathbb Q^\times$ and relatively prime
+integer weights $A_p$, choosing the sign of $d$ so that some weight is
+positive. For any solution, $A_p cd/x=v_p(x)$ is integral at every
+coordinate. By Bézout's identity $t=cd/x$ is an integer. Substituting
+$x=cd/t$ gives exactly the system in `signLaw` with $T_p=v_p(cd)$.
+This [bijection](ArithmeticDerivative/Partial/Rational/FiniteSpectrum.lean)
+works in both directions. Conversely, take $cd=\prod_{p\in S}p^{T_p}$
+to prescribe the entire vector of right sides.
 
-### Why signs matter
+### Why opposite signs allow exactly three counts
 
-**Opposite signs.** If $t<u<v$ are three indices, the first equation
-forces $p^{v-u}\mid u-t$, and the second forces $q^{u-t}\mid v-u$.
-Each gap would be strictly greater than the other. Two are attainable
-by imposing $v_p(t)=A$ and $v_q(t+1)=-B$ with the Chinese remainder
-theorem. The other two valuations vanish. See the
-[integer argument](NumberTheory/ValuationEquations/Nodes.lean).
+Suppose $A_p>0>A_q$ and $t<u<v$ are three indices. The valuations at
+$p$ decrease by at least one per unit step, so $p^{v-u}\mid u-t$.
+Similarly $q^{u-t}\mid v-u$. Each gap would exceed the other.
+See the [two-coordinate argument](NumberTheory/ValuationEquations/Nodes.lean).
 
-**Positive weights.** For $N=p^Aq^B$ consider
-$R_0=0$, $R_{j+1}=R_j+N^{R_j}$. This extends the single-prime recurrence
-of [Emmons and Xiao, Lemma 19](https://cs.uwaterloo.ca/journals/JIS/VOL25/Xiao/xiao3.pdf#page=12).
-With $d=N^{R_k}$ each earlier record gives one index and they exhaust
-the solutions. The
-[composite-base argument](NumberTheory/ValuationEquations/Composite.lean)
-extends to any finite support. The gcd condition in
-[the rational version](ArithmeticDerivative/Partial/Rational/Positive.lean)
-ensures the shared parameter is integral.
+The right sides $T_p=0$ for all $p$ give no solutions, and $T_p=A_p$
+give only $t=1$. To get two, prescribe a common pair $t,t+2$.
+We need $v_p(t)-v_p(t+2)=2A_p$. For a positive weight, prescribe
+$v_p(t)=v_p(2)+2A_p$ so that $v_p(t+2)=v_p(2)$. For a negative weight
+interchange the two inputs and use $-A_p$. For a zero weight require
+$t\equiv-1\pmod p$. The gap of two makes this possible even at $p=2$.
+The [Chinese remainder theorem](NumberTheory/ValuationEquations/Mixed.lean)
+combines these conditions. For example, at $2,3,5$ with weights
+$(0,1,-1)$ the pair $423,425$ gives right sides $(0,425,-423)$.
 
-**One zero.** In the primitive case take $A=1,B=0$, $U=0$ and choose
-$T$ divisible by $q$. The second equation keeps exactly the first-equation
-indices $r=T-t$ with $q\nmid r$. Consecutive records cannot both be
-multiples of $q$. The count grows without bound in steps of at most one.
-The [congruence construction](NumberTheory/ValuationEquations/Congruent.lean)
-prescribes the residue of $T$ while keeping the index set. The
-[axis proof](NumberTheory/ValuationEquations/Axis.lean) handles any $A>0$.
+### Nonnegative weights, including zeros
+
+Put $N=\prod_{p\in S}p^{A_p}>1$. First ignore the zero weights. For
+$T_p=A_p b$ the [recurrence](NumberTheory/ValuationEquations/Composite.lean)
+$R_0=0$, $R_{j+1}=R_j+N^{R_j}$ produces exactly $j$ indices at
+$b=R_j$, one for each earlier record $r=R_i$ via $t=b-r$. This extends
+the single-prime recurrence of [Emmons and Xiao, Lemma 19](https://cs.uwaterloo.ca/journals/JIS/VOL25/Xiao/xiao3.pdf#page=12).
+
+Now let $m$ be the product of the zero-weight primes. These coordinates
+require $t$ to be coprime to $m$. Among $mk$ earlier records at least
+$k$ have the same residue modulo $m$. Choose $b$ one above that residue
+modulo $m$. All those records pass the unit tests. Stop at the first
+prefix with $k$ survivors, which exists because each step adds at most
+one. The [congruence construction](NumberTheory/ValuationEquations/Congruent.lean)
+lets us move $b$ arbitrarily far into its chosen residue class while
+preserving exactly that prefix of levels. This proves
+[the common-target result](NumberTheory/ValuationEquations/FiniteFamily.lean).
 
 ## Why one witness gives a dense set
 
@@ -84,13 +92,13 @@ $D_p(zx)=zD_p(x)$. Thus multiplication by $z$ carries an entire fiber
 bijectively to the fiber at the new scale. If $P$ is the product of the
 support primes, signed ratios of integers congruent to $1$ modulo $P$
 are dense in the rationals. [Units.lean](Units.lean) proves this using
-a grid with growing denominators. The [spectrum proof](ArithmeticDerivative/Partial/Rational/Spectrum.lean)
+a grid with growing denominators. The [spectrum proof](ArithmeticDerivative/Partial/Rational/FiniteSpectrum.lean)
 then transports each attained multiplicity.
 
 For background, [Haukkanen, Merikoski and Tossavainen](https://cs.uwaterloo.ca/journals/JIS/VOL19/Tossavainen/tossa6.pdf#page=17)
 asked about a bound for a single prime in Conjecture 27.
 [Emmons and Xiao, Theorem 21 and Remark 22](https://cs.uwaterloo.ca/journals/JIS/VOL25/Xiao/xiao3.pdf#page=13)
-already refute that bound. The line problem here prescribes two outputs
+already refute that bound. The line problem here prescribes finitely many outputs
 simultaneously and varies one scale. A separate
 [project on polynomial systems](../arithmetic-partial-differential-equations/)
 studies when solution sets are finite or dense.
@@ -119,14 +127,14 @@ import Solution
 #print axioms PartialMultiplicities.finiteFibers
 #print axioms PartialMultiplicities.lineSpectrum
 #print axioms PartialMultiplicities.signLaw
-#print axioms PartialMultiplicities.manyPrimes
+#print axioms PartialMultiplicities.commonTarget
 EOF
 ```
 
 ## Provenance and review
 
-The 20 support modules come from the private `arithmetic-derivative`
-research repository at `faeff78985afacd102bfb564ef83381270075e45`.
+The 23 support modules come from the private `arithmetic-derivative`
+research repository at `e4a656a28a3f3a86181d6a610532898c083cc99b`.
 [Units.lean](Units.lean) supplies density and equivariance in place of
 the broader `ArithmeticDerivative.Partial.Rational.Homogeneous` module.
 It adapts the [grid argument](../shared/operators/Operators.lean)

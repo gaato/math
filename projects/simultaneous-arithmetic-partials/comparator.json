@@ -5,7 +5,7 @@
     "PartialMultiplicities.finiteFibers",
     "PartialMultiplicities.lineSpectrum",
     "PartialMultiplicities.signLaw",
-    "PartialMultiplicities.manyPrimes"
+    "PartialMultiplicities.commonTarget"
   ],
   "permitted_axioms": [
     "propext",

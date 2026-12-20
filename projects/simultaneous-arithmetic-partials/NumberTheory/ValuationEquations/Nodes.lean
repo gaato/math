@@ -86,7 +86,7 @@ theorem nodes_two (hp : p.Prime) (hq : q.Prime) (hA : 0 < A) (hB : B < 0)
   · exact no_three hp hq hA hB hu hv ht hs hg
   exact no_three hp hq hA hB hv hu ht hs hh
 
-private theorem crt_val {r n : ℕ} (hp : p.Prime)
+theorem crt_val {r n : ℕ} (hp : p.Prime)
     (h : n ≡ p^r [MOD p^(r+1)]) : n ≠ 0 ∧ padicValInt p (n:ℤ) = r := by
   have hd := (h.dvd_iff (pow_dvd_pow p (Nat.le_succ r))).mpr (dvd_refl _)
   have hn : ¬p^(r+1) ∣ n := by
