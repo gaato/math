@@ -7,7 +7,7 @@ $D(xy)=yD(x)+xD(y)$. For example, $D(21)=D(25)=10$. What happens
 if we ask for equal derivatives at much closer inputs, change the
 values on primes, or allow rational inputs?
 
-The twelve projects below contain 53 comparison targets. Each project
+The twelve projects below contain 57 comparison targets. Each project
 opens with an informal account and a guide to the proofs. For a
 short starting point, try the [elementary proofs of Conjectures 15
 and 16](projects/ufnarovski-ahlander-conjectures-15-16/). For a
@@ -55,11 +55,11 @@ over all primes.
 | Project | Result |
 |---|---|
 | [Small derivatives and Pasten’s Conjecture 3.9](projects/pasten-conjecture-3-9/) | For Pasten's admissible sums $a+b=c$ and each $\varepsilon>0$, weights smaller in magnitude than $c^{1/2+\varepsilon}$ suffice for all sufficiently large $c$. The proof uses [ATG](projects/shared/atg/). |
-| [Recovering a shift](projects/arithmetic-derivative-correlations/) | Put $L(n)=D(n)/n$. The limiting average of $L(n)L(n+h)$ determines every nonnegative shift $h$ exactly. At any fixed positive precision there are arbitrarily large alternatives. |
+| [Recovering a shift](projects/arithmetic-derivative-correlations/) | The limiting correlation of $L(n)=D(n)/n$ determines the shift. Finite samples suffice on bounded ranges. For prime powers, fourth-order limits correspond exactly to recurring prime differences. |
 
 ## Which proofs use the abc estimate?
 
-Four of the 53 comparison targets use a radical bound from OpenAI's
+Four of the 57 comparison targets use a radical bound from OpenAI's
 Lean formalization accompanying [*The abc conjecture*](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-abc-conjecture-December-11-2026/paper.pdf).
 
 - [Small derivatives](projects/pasten-conjecture-3-9/) uses it for

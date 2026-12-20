@@ -5,6 +5,10 @@
     "ShiftCorrelations.identifies",
     "ShiftCorrelations.increment",
     "ShiftCorrelations.approximatePeriods",
+    "ShiftCorrelations.separation",
+    "ShiftCorrelations.finiteRecovery",
+    "ShiftCorrelations.primeSpacing",
+    "ShiftCorrelations.powerLimits",
     "ShiftCorrelations.movingShifts",
     "ShiftCorrelations.sharpError"
   ],

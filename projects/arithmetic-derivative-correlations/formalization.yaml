@@ -3,13 +3,16 @@ version: "v0.4"
 project:
   name: "Recovering a shift from arithmetic derivative correlations"
   description: >-
-    For the ordinary arithmetic derivative put L(n) = D(n)/n for n ≥ 1. The
-    limiting average C(h) of L(n)L(n+h) exists for every nonnegative integer h
-    and determines h uniquely. Nevertheless, arbitrarily large shifts have
-    distinct correlations arbitrarily close to C(h). We give a prime-by-prime
-    increment formula and common approximate periods. For a polynomially bounded
-    moving shift h(N) the sum up to N differs from N C(h(N)) by O((log N)²). For
-    each fixed shift, including zero, the error fails to be o((log N)²).
+    For the ordinary arithmetic derivative put L(n) = D(n)/n for n ≥ 1.
+    The limiting average C(h) of L(n)L(n+h) determines every nonnegative
+    shift h. Each value has arbitrarily close alternatives at large shifts.
+    On the range 0 ≤ h ≤ M, distinct limits are separated by at least
+    3/(8M⁸), or 2/M⁴ for prime powers. We give sufficient sample sizes for
+    exact recovery. Among prime powers, every closest pair eventually consists
+    of primes. The finite limits of b⁴ |C(a) − C(b)| for prime powers a < b
+    with b tending to infinity are exactly 3d for positive differences d that
+    recur infinitely often between primes. We also prove a sharp squared
+    logarithm error bound for the unnormalized sums at every fixed shift.
   # Palomar uses a structured author to link an ORCID iD. The upstream v0.4 schema only accepts names.
   authors:
     - name: "Gakuto Furuya"
@@ -63,16 +66,18 @@ sources:
     note: "The uniform theorem assumes power decay, which fails for these weights at powers of two."
 
 related_formalizations:
-  - id: "arithmetic-derivative at faeff78985afacd102bfb564ef83381270075e45"
+  - id: "arithmetic-derivative at e4a656a28a3f3a86181d6a610532898c083cc99b"
     relationship: builds-on
     note: >-
-      This private research revision supplies 19 support modules. Their source
+      This private research revision supplies 26 support modules. Their source
       files are included unchanged.
 
 status:
   scope: >-
     All shifts are nonnegative integers. The limit and injectivity use exact
-    real values. The error bounds refer to sums before division by N.
+    real values. The finite-sample statements compare an average with exact
+    candidate limits. The error terms refer to sums before division by N.
+    Recurring prime differences need not be between consecutive primes.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -88,6 +93,26 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: comparator.json
     - declaration: ShiftCorrelations.approximatePeriods
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: ShiftCorrelations.separation
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: ShiftCorrelations.finiteRecovery
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: ShiftCorrelations.primeSpacing
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: ShiftCorrelations.powerLimits
       file: Solution.lean
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -124,13 +149,12 @@ fidelity:
 review:
   status: agent-reviewed
   notes: >-
-    At a41c66c an AI agent compared the Challenge and Solution statements,
-    inspected the sources and CI results, and checked numerical examples. The
-    agent did not run Lean locally or check axiom dependencies with Lean.
-    Literature checks relied on summaries. Independent human review is
-    pending. We found no earlier result in the literature surveyed showing
-    that the limiting correlation determines the shift. Novelty remains
-    unconfirmed.
+    An AI agent checked the statements, local Lean build, axiom dependencies
+    and numerical examples. A fresh sandboxed Lake Comparator run passed for
+    all nine targets. Earlier literature checks relied in part on summaries.
+    We found no earlier result in the sources surveyed showing that this
+    limiting correlation determines the shift. Novelty remains unconfirmed.
+    Independent human review is pending.
 
 alignment:
   namespace: ShiftCorrelations
@@ -155,6 +179,38 @@ alignment:
       note: >-
         One modulus works simultaneously for all shifts at each precision. Each
         value has arbitrarily close distinct values at arbitrarily large shifts.
+    - source: "Separation on bounded ranges"
+      lean: ShiftCorrelations.separation
+      module: Solution
+      status: proved
+      note: >-
+        The minimum gap up to M is at least 3/(8M⁸), and half that bound
+        suffices for nearest-value recovery with strict error. Prime powers
+        have separation at least 2/M⁴.
+    - source: "Recovery from the first N summands"
+      lean: ShiftCorrelations.finiteRecovery
+      module: Solution
+      status: proved
+      note: >-
+        With B = ∑ 1/(p log p) over primes, N > 48 M⁸ B² (4 + log(N+M))²
+        ensures injectivity of the finite sums and nearest-value recovery.
+        For recovery among prime powers the factor 48 M⁸ becomes 9 M⁴.
+    - source: "Closest pairs of prime powers"
+      lean: ShiftCorrelations.primeSpacing
+      module: Solution
+      status: proved
+      note: >-
+        For all large M two primes in (M/2,M] give a gap below 256 log M/M⁴.
+        Any prime-power pair through M at least as close as every prime pair
+        consists of primes.
+    - source: "Fourth-order limits and recurring prime differences"
+      lean: ShiftCorrelations.powerLimits
+      module: Solution
+      status: proved
+      note: >-
+        A real number occurs as a finite limit along prime-power pairs at
+        fourth-power scale exactly when it equals three times a recurring
+        positive prime difference. This leaves the set of such differences open.
     - source: "Polynomially bounded moving shifts"
       lean: ShiftCorrelations.movingShifts
       module: Solution

@@ -1,7 +1,7 @@
 module
 
 public import ArithmeticDerivative.Summatory.Expansion
-public import NumberTheory.Correlations.Identification
+public import NumberTheory.Correlations.PowerSpacing
 import Mathlib.Analysis.SpecialFunctions.Log.RpowTendsto
 
 /-!
@@ -107,5 +107,55 @@ theorem correlation_identifies (a b : ℕ) :
       ((correlation_limit a).sub (correlation_limit b)) ht))
   rintro rfl
   simp
+
+/-- Convert separation at scale 2/R to recovery from a finite sample. -/
+theorem nearest_of_separation {a b M N : ℕ} (ha : a ≤ M) {R : ℝ} (hR : 0 < R)
+    (hsep : 2/R ≤ |coefficient a - coefficient b|)
+    (hN : 9 * R * logCost^2 * (4 + log (N+M:ℕ))^2 < N) :
+    |correlation a N / N - coefficient a| < |correlation a N / N - coefficient b| := by
+  have hn : 0 < (N:ℝ) := lt_of_le_of_lt (by positivity) hN
+  have hn' : 0 < N := by exact_mod_cast hn
+  have hu : |correlation a N - N * coefficient a| ≤
+      9 * logCost^2 * (4 + log (N+M:ℕ))^2 := by
+    apply (correlation_bound a hn').trans
+    have hl := log_nonneg (show (1:ℝ) ≤ (N+a:ℕ) by exact_mod_cast (show 1 ≤ N+a by omega))
+    have hs : log (N+a:ℕ) ≤ log (N+M:ℕ) := log_le_log (by positivity) (by gcongr)
+    gcongr
+  have he : |correlation a N / N - coefficient a| < 1/R := by
+    rw [div_sub' hn.ne',abs_div,abs_of_pos hn,div_lt_div_iff₀ hn hR]
+    refine (mul_le_mul_of_nonneg_right hu hR.le).trans_lt ?_
+    linarith only [hN]
+  have hl := hsep.trans (abs_sub_le (coefficient a) (correlation a N / N) (coefficient b))
+  rw [abs_sub_comm (coefficient a),show 2/R = 2*(1/R) by ring] at hl
+  linarith only [he,hl]
+
+/-- A sufficient sample size when any nonnegative shift is possible. -/
+theorem correlation_nearest {a b M N : ℕ} (ha : a ≤ M) (hb : b ≤ M) (hab : a ≠ b)
+    (hN : 48 * (M:ℝ)^8 * logCost^2 * (4 + log (N+M:ℕ))^2 < N) :
+    |correlation a N / N - coefficient a| < |correlation a N / N - coefficient b| := by
+  have hm : 0 < M := by omega
+  apply nearest_of_separation ha (show 0 < 16*(M:ℝ)^8/3 by positivity)
+  · rw [show 2/(16*(M:ℝ)^8/3) = 3/(8*(M:ℝ)^8) by ring]
+    exact coefficient_separation ha hb hab
+  linarith only [hN]
+
+/-- Restricting the search to prime powers replaces M⁸ by M⁴. -/
+theorem correlation_nearest_power {a b M N : ℕ} (ha : IsPrimePow a) (hb : IsPrimePow b)
+    (haM : a ≤ M) (hbM : b ≤ M) (hab : a ≠ b)
+    (hN : 9 * (M:ℝ)^4 * logCost^2 * (4 + log (N+M:ℕ))^2 < N) :
+    |correlation a N / N - coefficient a| < |correlation a N / N - coefficient b| := by
+  have hm : 0 < M := by omega
+  exact nearest_of_separation haM (by positivity) (power_separation ha hb haM hbM hab) hN
+
+/-- The finite sums themselves are injective on the entire search range. -/
+theorem correlation_injOn {M N : ℕ}
+    (hN : 48 * (M:ℝ)^8 * logCost^2 * (4 + log (N+M:ℕ))^2 < N) :
+    Set.InjOn (fun h => correlation h N) (Set.Iic M) := by
+  intro a ha b hb he
+  by_contra hab
+  have h := correlation_nearest ha hb hab hN
+  change correlation a N = correlation b N at he
+  rw [he] at h
+  exact (correlation_nearest hb ha (Ne.symm hab) hN).not_ge h.le
 
 end ArithmeticDerivative.Summatory
