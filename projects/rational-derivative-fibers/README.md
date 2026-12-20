@@ -101,8 +101,15 @@ $pD_{\mathbb Q}(z)+z=t$ determines at most one $p$ unless $z=t$
 and $t$ is active. The exceptional prime multiples are accounted for
 in the main term when the fraction is reduced. A
 [smooth-number estimate](NumberTheory/Counting/Smooth.lean) handles
-numerators lacking a sufficiently large prime factor. Combining the
-bounds and using $D_{\mathbb Q}(-x)=-D_{\mathbb Q}(x)$ gives the
+numerators lacking a sufficiently large prime factor.
+
+To see how the bounds combine, put $u=\sqrt{\log N}$. For any fixed
+$B>0$ and all sufficiently large $N$, at most $e^u$ denominators occur
+among positive inputs in a fiber. Each contributes at most
+$Ne^{-(B+1)u}$ inputs outside the main term. Their product gives the
+bound $Ne^{-Bu}$ uniformly in $t$. Applying this argument with $B+1$
+in place of $B$ leaves room for both signs and the input zero.
+The identity $D_{\mathbb Q}(-x)=-D_{\mathbb Q}(x)$ gives the
 [estimate for both signs](ArithmeticDerivative/RationalFibers/Counting.lean).
 
 ## Verification

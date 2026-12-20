@@ -27,7 +27,7 @@ For the ordinary derivative the maximum is $H=1/\log 4$.
 |---|---|
 | [Ufnarovski–Åhlander conjectures 15 and 16](projects/ufnarovski-ahlander-conjectures-15-16/)<br>[Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000015&version=1) | Every integer-valued derivative on the integers has a collision. A separate proof rules out a bijection by considering just the outputs 1, 2 and 3. |
 | [Growth rates at collisions](projects/arithmetic-derivative-collisions/)<br>[Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000016&version=1) | For any nonzero integer-valued derivative on positive integers, the common finite limiting rates fill the closed interval spanned by the prime rates, even with $b/a\to1$. |
-| [Distances at collisions](projects/arithmetic-derivative-collision-gaps/) | As the ordinary rate approaches $H$, the relative gap tends to zero while $\log(b-a)/\log b\to1$. We construct the full second-order region and use [ATG](projects/shared/atg/) to exclude points outside it. |
+| [Distances at collisions](projects/arithmetic-derivative-collision-gaps/) | For collisions with $b\to\infty$ and $R(b)\to H$, the relative gap tends to zero while $\log(b-a)/\log b\to1$. Under the [sequence conditions](projects/arithmetic-derivative-collision-gaps/Challenge.lean), including $b-a=\gcd(a,b)$, we construct the full region of joint second-order limits and use [ATG](projects/shared/atg/) to exclude points outside it. |
 
 For the next two projects fix the ratio $(n+1)/n$ and vary the gap
 $c$. The inputs are $cn$ and $c(n+1)$. Can a single index $n$ serve
@@ -36,7 +36,7 @@ every target rate in $[0,H]$, with $c$ chosen separately for each one?
 | Project | Result |
 |---|---|
 | [Accuracy and cost of one ratio](projects/collision-ratio-accuracy/) | With unrestricted gaps and positive outputs, exactly $4,16,32,64,\ldots$ work at tolerance $H/n$. A bound on the gap leads to a sharp density threshold at a different tolerance. |
-| [Counting ratios and spacing their indices](projects/collision-ratio-counts/) | Doubling the tolerance to $2H/n$ changes the count up to $X$ from logarithmic to order $\sqrt X$. The normalized count oscillates, and even the gaps divided by their sample mean have no limiting distribution. |
+| [Counting ratios and spacing their indices](projects/collision-ratio-counts/) | Doubling the tolerance to $2H/n$ changes the count up to $X$ from logarithmic to order $\sqrt X$. The normalized count oscillates. Spacings between consecutive successful indices in $(X,2X]$, divided by their sample mean, have no limiting distribution. |
 
 ## Equations on the rationals
 
@@ -46,10 +46,10 @@ over all primes.
 
 | Project | Result |
 |---|---|
-| [Finite or dense solution sets](projects/arithmetic-partial-differential-equations/)<br>[Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000017&version=1) | A polynomial system has dense solutions exactly when its homogeneous parts have a common nonzero solution. Otherwise it has finitely many solutions. The primes 3 and 5 suffice to encode integer polynomial solvability. For up to 15 variables, four nested derivatives suffice. |
+| [Finite or dense solution sets](projects/arithmetic-partial-differential-equations/)<br>[Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000017&version=1) | For a finite system of polynomial equations in operator values at a single rational input $x$, the solutions are dense exactly when its homogeneous parts have a common nonzero solution. Otherwise it has finitely many solutions. The primes 3 and 5 suffice to encode integer polynomial solvability. For polynomials in up to 15 integer variables, four nested derivatives suffice. |
 | [Haukkanen–Merikoski–Tossavainen conjectures 29 and 34](projects/haukkanen-merikoski-tossavainen-conjectures-29-34/) | A uniform finiteness theorem strengthens Conjecture 29. All three systems in Conjecture 34 have dense solutions only at zero and finitely many solutions elsewhere. |
 | [Affine equations at one prime](projects/affine-arithmetic-partials/) | The equation $D_2(x)=1-5x$ has exactly three rational solutions. For every prime $p$ and every count of at least two, we find the least natural $A$ attaining that count in $D_p(x)=1-Ax$. A related rational-function bound fails in every numerator degree above one. |
-| [Simultaneous partial derivatives](projects/simultaneous-arithmetic-partials/) | For any finite set of primes, a nonzero direction with both signs allows exactly 0, 1 or 2 inputs. Otherwise every finite count occurs. Each allowed count occurs densely, even with zero coordinates. |
+| [Simultaneous partial derivatives](projects/simultaneous-arithmetic-partials/) | Fix a nonzero rational vector on a finite set of primes and vary its nonzero rational scale. Mixed signs allow exactly 0, 1 or 2 inputs. If all nonzero entries have one sign, every finite count occurs. Each allowed count occurs on a dense set of scales. |
 | [The largest rational fibers](projects/rational-derivative-fibers/) | For the ordinary derivative, the targets $1$ and $-1$ eventually tie for the most preimages of bounded height. The second largest size is asymptotic to $N/(4\log N)$ at height $N$. |
 
 ## Prime weights and averages

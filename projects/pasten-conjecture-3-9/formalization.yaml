@@ -8,9 +8,10 @@ project:
     with q prime. Put R = rad(abc). For each ε > 0 and all sufficiently
     large c, the weights can be chosen below c^(1/2+ε) in absolute value
     when R ≥ c. Assuming the asymptotic abc inequality, the same conclusion
-    holds for all sufficiently large admissible triples. This improves
-    the threshold in Pasten's Theorem 4.5 from 3/4 to 1/2 under that
-    hypothesis. For R ≥ c^(1−δ), δ ≥ 0, the pointwise exponent is
+    holds for all sufficiently large admissible triples. Under this hypothesis,
+    the argument of Pasten's Theorem 4.5 gives a limiting threshold of
+    3/4 after discarding finitely many exceptions for each fixed M in
+    (1,2). Our threshold is 1/2. For R ≥ c^(1−δ), δ ≥ 0, the pointwise exponent is
     1/2+δ+ε. DkMath NOTE-012 already gives
     1/2+δ/2+ε for a,b > 1 and R < c. We formalize this estimate and
     extend it to unit summands outside a family of neighbours of odd

@@ -113,6 +113,11 @@ The other two apply to one triple at a time.
 | `transfer` | $3/2-1/M$ | $5/6$ |
 | `halfTransfer` outside `ExceptionalPower` | $1-1/(2M)$ | $2/3$ |
 
+The first row's $11/12$ is just the value of the formula. The universal
+hypothesis fails at $M=3/2$: for $1+2\cdot3^7=7\cdot5^4=4375$,
+we have $R=210$ and $R^3<c^2$. This example is compatible with a
+bound that allows finitely many exceptions.
+
 In the exceptional family, $q^j\le c\le(q\operatorname{rad}(x))^M<q^{2M}$
 forces $j<2M$. For $1<M\le3/2$ only squares can remain.
 For further bounds in terms of the radical, see [Laniewski and Müller, §4](https://arxiv.org/pdf/2610.26490#page=6).
@@ -120,9 +125,11 @@ For further bounds in terms of the radical, see [Laniewski and Müller, §4](htt
 The premise in `abcSmallWeights` allows arbitrarily small losses,
 as in [Pasten, Conjecture 3.1](https://arxiv.org/pdf/2106.16165#page=6).
 The fixed constant in that formulation can be absorbed for large $c$
-by first taking a smaller loss. In particular, the limiting threshold
-from Theorem 4.5 is $3/4$, while `abcSmallWeights` gives every exponent
-above $1/2$ under the same asymptotic hypothesis. In the other direction,
+by first taking a smaller loss. For each fixed $1<M<2$, discard the
+finitely many exceptions to $c<R^M$ before applying the argument of
+Theorem 4.5. Letting $M\downarrow1$ gives a limiting threshold of $3/4$.
+Under the same asymptotic hypothesis, `abcSmallWeights` gives every
+exponent above $1/2$. In the other direction,
 [Pasten, Lemma 4.1](https://arxiv.org/pdf/2106.16165#page=9) shows
 that an unconditional exponent $\alpha<1$ in Conjecture 3.9 would
 imply an abc bound for every $M>1/(1-\alpha)$. The cited lower bound

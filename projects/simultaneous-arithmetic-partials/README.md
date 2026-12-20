@@ -87,10 +87,11 @@ preserving exactly that prefix of levels. This proves
 
 ## Why one witness gives a dense set
 
-For each multiplier $z$ with valuation zero at all support primes,
+Take $z\ne0$ with $v_p(z)=0$ for every $p\in S$, including primes
+where $a_p=0$. Then
 $D_p(zx)=zD_p(x)$. Thus multiplication by $z$ carries an entire fiber
 bijectively to the fiber at the new scale. If $P$ is the product of the
-support primes, signed ratios of integers congruent to $1$ modulo $P$
+primes in $S$, signed ratios of integers congruent to $1$ modulo $P$
 are dense in the rationals. [Units.lean](Units.lean) proves this using
 a grid with growing denominators. The [spectrum proof](ArithmeticDerivative/Partial/Rational/FiniteSpectrum.lean)
 then transports each attained multiplicity.

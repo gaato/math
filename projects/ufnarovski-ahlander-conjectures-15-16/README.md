@@ -72,6 +72,13 @@ $D(4)=2D(2)+2D(2)\ge 4$. Every input from 4 onward therefore gives
 at least 4. That leaves only two inputs, 2 and 3, for three outputs,
 $1,2,3$. This contradiction proves [Conjecture 15](Proof/Collisions/Direct.lean).
 
+**An alternative using only output 1.** The strict increase proved above
+uses only injectivity and the existence of an input with value 1.
+Since $D(1)=0$ and the values are integers, that input must be 2.
+Now $12=D(8)<D(9)=6D(3)$ forces $D(3)\ge3$. But then
+$81\le D(27)=27D(3)<D(32)=80$, a contradiction. This alternative
+is informal. The Lean proof uses the three outputs above.
+
 ## Conjecture 16 without a surjectivity hypothesis
 
 If $D(2)=0$, the inputs 1 and 2 already collide. If $D(2)<0$, replace

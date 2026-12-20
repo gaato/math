@@ -19,6 +19,12 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Verify distribution checksums
+        run: |
+          for manifest in projects/*/SHA256SUMS projects/shared/*/SHA256SUMS; do
+            [[ -f "$manifest" ]] || continue
+            (cd "${manifest%/*}" && sha256sum --strict --check SHA256SUMS)
+          done
       - id: select
         shell: bash
         env:
