@@ -175,15 +175,15 @@ theorem radical_bound (hn : 0 < n) (hp : 0 < p) (hq : 0 < q) (hne : p ≠ q) (k 
   rw [radical_eq hn,mul_pow,mul_pow (_ * _ * _) k.factorial,mul_assoc]
   exact Nat.mul_le_mul (Nat.pow_le_pow_left (den_le hn hp hq hne) k) (hidden_bound hn k)
 
-/-- Finite reduction of the minimum-norm problem, with no asymptotic
-hypothesis and no abc input. -/
-theorem energy_radical (ha : 0 < a) (hb : 0 < b) (hab : a.Coprime b)
-    (h : Nonexceptional a b) (k : ℕ) :
+/-- Retain the second prime explicitly to track the loss when one of
+the three terms is 1. -/
+theorem energy_radical_of_layout (ha : 0 < a) (hb : 0 < b) (hab : a.Coprime b)
+    (t : Layout a b x y z) (hx : 2 ∈ x.primeFactors) (hq : q ∈ y.primeFactors)
+    {U : ℕ} (hl : q^2 ≤ U) (k : ℕ) :
     ∃ e : ℕ, energy a b = ↑e ∧ 0 < e ∧ Small a b e ∧
       (e^2 ≤ total a b ∨
         (e * radical (a*b*(a+b)))^(2*k) ≤
-          ((2*k.factorial*total a b)^2 * max (radical (a*b*(a+b))) (a+b))^k * (a+b)^6) := by
-  obtain ⟨x,y,z,q,t,hx,hq,hl⟩ := anchors ha hb hab h
+          ((2*k.factorial*total a b)^2 * U)^k * (a+b)^6) := by
   have hne : 2 ≠ q := fun he => excluded hx t.xy (he.symm ▸ Nat.dvd_of_mem_primeFactors hq)
   obtain ⟨e,he,hpos,hsmall,hle⟩ := energy_bound ha hb hab t hx hq
   refine ⟨e,he,hpos,hsmall,hle.imp_right fun hM => ?_⟩
@@ -205,6 +205,17 @@ theorem energy_radical (ha : 0 < a) (hb : 0 < b) (hab : a.Coprime b)
   refine (Nat.pow_le_pow_left h₂ 2).trans ?_
   rw [mul_pow,← pow_mul,← pow_mul,mul_comm k 2,pow_mul,mul_pow]
   exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_left (Nat.mul_le_mul_left _ hl) k)
+
+/-- Finite reduction of the minimum-norm problem, with no asymptotic
+hypothesis and no abc input. -/
+theorem energy_radical (ha : 0 < a) (hb : 0 < b) (hab : a.Coprime b)
+    (h : Nonexceptional a b) (k : ℕ) :
+    ∃ e : ℕ, energy a b = ↑e ∧ 0 < e ∧ Small a b e ∧
+      (e^2 ≤ total a b ∨
+        (e * radical (a*b*(a+b)))^(2*k) ≤
+          ((2*k.factorial*total a b)^2 * max (radical (a*b*(a+b))) (a+b))^k * (a+b)^6) := by
+  obtain ⟨x,y,z,q,t,hx,hq,hl⟩ := anchors ha hb hab h
+  exact energy_radical_of_layout ha hb hab t hx hq hl k
 
 def retained (n p q : ℕ) : ℕ := ∏ r ∈ freePrimes n p q, r
 

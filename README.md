@@ -7,7 +7,7 @@ $D(xy)=yD(x)+xD(y)$. For example, $D(21)=D(25)=10$. What happens
 if we ask for equal derivatives at much closer inputs, change the
 values on primes, or allow rational inputs?
 
-The twelve projects below contain 59 comparison targets. Each project
+The twelve projects below contain 63 comparison targets. Each project
 opens with an informal account and a guide to the proofs. For a
 short starting point, try the [elementary proofs of Conjectures 15
 and 16](projects/ufnarovski-ahlander-conjectures-15-16/). For a
@@ -59,12 +59,13 @@ over all primes.
 
 ## Which proofs use the abc estimate?
 
-Four of the 59 comparison targets use a radical bound from OpenAI's
+Four of the 63 comparison targets use a radical bound from OpenAI's
 Lean formalization accompanying [*The abc conjecture*](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-abc-conjecture-December-11-2026/paper.pdf).
 
 - [Small derivatives](projects/pasten-conjecture-3-9/) uses it for
-  `smallWeights`. The counting argument in `transfer` takes a radical
-  inequality for one triple as a hypothesis.
+  `smallWeights`. The two transfer bounds take a radical inequality
+  for one triple as a hypothesis. The half-loss criterion, the count
+  of possible exceptions and both exact minima also use no abc estimate.
 - [Collision distances](projects/arithmetic-derivative-collision-gaps/)
   uses it for `edgeBound`, `rightBound` and `nearest`. The constructions
   `edgeRealization` and `rightRealization` use only Mathlib and the

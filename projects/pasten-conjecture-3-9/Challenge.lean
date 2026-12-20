@@ -3,14 +3,19 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.RingTheory.Radical.NatInt
 public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.Algebra.GCDMonoid.Finset
+public import Mathlib.Data.Nat.Log
 
 /-!
 # Small nondegenerate arithmetic derivatives on one primitive sum
 
 For a+b=c, the derivative must respect this one sum and have nonzero
 Wronskian. The norm is the largest absolute prime weight.
-The radical estimate in the first theorem is a hypothesis on the single
-triple. The second theorem supplies a uniform asymptotic bound without it.
+The transfer bounds take a radical estimate on the single triple as input.
+Only smallWeights uses the shared abc estimate. The equivalence spells out
+what suffices to obtain the half loss for all admissible triples.
+We determine the minimum on imbalanced prime powers and bound
+the number of sums at which half transfer could fail.
 The last theorem is a finite minimum and asserts no infinitude of prime pairs.
 -/
 
@@ -34,6 +39,45 @@ def Witness (a b : ℕ) (s : ℝ) : Prop :=
   ∃ f : ℕ → ℤ, Good a b f ∧ (∀ p ∉ (a*b*(a+b)).primeFactors, f p = 0) ∧
     ∀ p, |(f p:ℝ)| < (↑(a+b : ℕ):ℝ) ^ s
 
+/-- One of x and q^j is the successor of the other. -/
+def Adjacent (x q j : ℕ) : Prop :=
+  q.Prime ∧ 2 < q ∧ 2 ≤ j ∧ (x+1 = q^j ∨ q^j+1 = x)
+
+/-- A unit summand, an odd prime power, and a neighbour with small radical. -/
+def ExceptionalPower (a b : ℕ) : Prop :=
+  ∃ x q j : ℕ, Adjacent x q j ∧ max x (q^j) = a+b ∧ radical x < q ∧
+    (a = 1 ∨ b = 1)
+
+/-- The half-loss assertion for all admissible triples, with no exclusions
+beyond Pasten's. The threshold must work simultaneously for all δ ≥ 0. -/
+def UniformHalf : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, ∀ a b : ℕ, 0 < a → 0 < b → a.Coprime b →
+    Allowed a b → C ≤ log ↑(a+b : ℕ) → ∀ δ : ℝ, 0 ≤ δ →
+    (1-δ)*log ↑(a+b : ℕ) ≤ log (radical (a*b*(a+b)) : ℕ) →
+    Witness a b (1/2+δ/2+ε)
+
+/-- The threshold here may depend on the fixed exponent j as well as ε. -/
+def PowerRadicals : Prop :=
+  ∀ j : ℕ, 2 ≤ j → ∀ ε : ℝ, 0 < ε → ∃ Q : ℕ, ∀ x q : ℕ,
+    Adjacent x q j → Q ≤ q → (q:ℝ)^(1-ε) ≤ ↑(radical x : ℕ)
+
+/-- Least positive weight at q compatible with the equation at x.
+The gcd runs over all prime divisors of x. -/
+def forcedWeight (x q j : ℕ) : ℕ :=
+  let g := (x.primeFactors.gcd fun p => (↑(x.factorization p * (x / p)) : ℤ)).natAbs
+  g / Nat.gcd g (j*q^(j-1))
+
+/-- Count the sum c just once, even if several decompositions or
+choices of δ violate the bound. -/
+def Fails (ε : ℝ) (c : ℕ) : Prop :=
+  ∃ a b : ℕ, 0 < a ∧ 0 < b ∧ a.Coprime b ∧ Allowed a b ∧ a+b = c ∧
+    ∃ δ : ℝ, 0 ≤ δ ∧ (1-δ)*log c ≤ log (radical (a*b*c) : ℕ) ∧
+      ¬ Witness a b (1/2+δ/2+ε)
+
+open scoped Classical in
+def failures (ε : ℝ) (X : ℕ) : Finset ℕ :=
+  (Finset.Icc 1 X).filter (Fails ε)
+
 /-- The threshold depends only on ε. Even δ can vary from one triple to the next.
 For c ≤ rad(abc)^M with 1 < M < 2 take δ = 1 - 1/M.
 The proof uses counting and the stated inequality for this triple.
@@ -43,6 +87,37 @@ theorem transfer (ε : ℝ) (hε : 0 < ε) :
       C ≤ log ↑(a+b : ℕ) → ∀ δ : ℝ, 0 ≤ δ →
       (1-δ)*log ↑(a+b : ℕ) ≤ log (radical (a*b*(a+b)) : ℕ) →
       Witness a b (1/2+δ+ε) := by
+  sorry
+
+/-- The counting argument halves the loss outside ExceptionalPower.
+This covers every admissible triple with a > 1 and b > 1. -/
+theorem halfTransfer (ε : ℝ) (hε : 0 < ε) :
+    ∃ C : ℝ, ∀ a b : ℕ, 0 < a → 0 < b → a.Coprime b → Allowed a b →
+      ¬ ExceptionalPower a b → C ≤ log ↑(a+b : ℕ) → ∀ δ : ℝ, 0 ≤ δ →
+      (1-δ)*log ↑(a+b : ℕ) ≤ log (radical (a*b*(a+b)) : ℕ) →
+      Witness a b (1/2+δ/2+ε) := by
+  sorry
+
+/-- An exact criterion for removing the remaining exception.
+Neither implication uses the shared abc estimate. -/
+theorem halfTransferIff : UniformHalf ↔ PowerRadicals := by
+  sorry
+
+/-- For the imbalanced prime powers that could obstruct half transfer,
+the divisibility lower bound is attained. Here Nat.log 2 is the floor
+of the logarithm to base two. -/
+theorem powerMinimum (x q j : ℕ) (hn : Adjacent x q j)
+    (hbig : 8 * Nat.log 2 (max x (q^j)) * radical x ≤ q) (B : ℕ) :
+    (∃ f : ℕ → ℤ, (∀ r, (f r).natAbs ≤ B) ∧ Good 1 (min x (q^j)) f) ↔
+      forcedWeight x q j ≤ B := by
+  sorry
+
+/-- Count over all decompositions and all radical losses at once.
+For every fixed ε > 0, any s > 1/4 works. The second bound improves
+this for ε > 1/8. The proof uses no abc estimate. -/
+theorem exceptionalCount (ε s : ℝ) (hε : 0 < ε)
+    (hs : min (1/4) (1/2-2*ε) < s) (hs' : 0 ≤ s) :
+    ∃ C : ℝ, ∀ X : ℕ, ((failures ε X).card:ℝ) ≤ C * (X:ℝ)^s := by
   sorry
 
 /-- Pasten's small derivatives with any exponent above one half. -/

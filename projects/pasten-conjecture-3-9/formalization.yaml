@@ -9,10 +9,15 @@ project:
     sufficiently large c, the weights can all have absolute value below
     c^(1/2+ε). We prove this strengthening of Pasten's Small Derivatives
     Conjecture by counting weights and applying the radical bound from
-    OpenAI's Lean formalization of the abc conjecture. A separate counting
-    argument bounds the weights in terms of the radical of one triple.
-    When 1+p²=2q with p and q prime, the exact minimum of the maximum absolute
-    weight is (p+1)/2.
+    OpenAI's Lean formalization of the abc conjecture. For a single triple
+    with rad(abc) ≥ c^(1−δ), δ ≥ 0, counting alone gives exponent 1/2+δ+ε.
+    We halve the loss δ outside a family of neighbours of odd prime powers.
+    Halving it uniformly for all admissible triples is equivalent to lower
+    bounds on rad(q^j±1) for each fixed j ≥ 2 and large odd primes q.
+    Without using the shared abc estimate we bound the number of sums
+    c ≤ X where half loss fails by O(X^s) for each fixed ε > 0 and s ≥ 0
+    with s > min(1/4, 1/2−2ε). We give exact minima for imbalanced prime
+    powers and for sums 1+p²=2q with p and q prime.
   # Palomar uses a structured author to link an ORCID iD. The upstream v0.4 schema only accepts names.
   authors:
     - name: "Gakuto Furuya"
@@ -33,9 +38,9 @@ sources:
     location: "Conjecture 3.9, Lemma 4.1 and Theorem 4.5"
     relationship: formalizes
     note: >-
-      The second theorem proves the conjecture with a stronger exponent. The
-      pointwise transfer and the exact minimum are additional statements of this
-      project.
+      The theorem smallWeights proves the conjecture with a stronger exponent.
+      The pointwise estimates, the criterion and exceptional count for
+      half loss, and the exact minima are additional statements here.
   - title: "Pasten's arithmetic derivatives and the decomposition into gains"
     authors: ["R. Laniewski", "K. Müller"]
     type: paper
@@ -51,9 +56,19 @@ sources:
     location: "DkMath, 2026-12-13, Section 1"
     relationship: background
     note: >-
-      DkMath formalizes a related finite counting bound in Lean. For a,b > 1
-      and R = rad(abc) < c, the note derives on paper the stronger bound
-      E(a,b) ≪_ε c^(1+ε)/√R.
+      DkMath formalizes a related finite counting bound that allows a unit
+      summand. For a,b > 1 and R = rad(abc) < c, the note derives on paper
+      E(a,b) ≪_ε c^(1+ε)/√R, giving the loss δ/2 in this range.
+  - title: "Shared prime support, small radicals, and square-full polynomial values"
+    authors: ["Yuki Saito"]
+    type: paper
+    id: "https://doi.org/10.5281/zenodo.21942580"
+    location: "Sections 2–4"
+    relationship: background
+    note: >-
+      A related small-radical estimate uses cube divisors of polynomial
+      values. For q²+1 this project proves the large-cube estimate directly
+      over the Gaussian integers.
   - title: "The abc conjecture"
     type: paper
     id: "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-abc-conjecture-December-11-2026/paper.pdf"
@@ -63,10 +78,10 @@ sources:
       below. The solution includes the deduction from its Lean statements.
 
 related_formalizations:
-  - id: "arithmetic-derivative at faeff78985afacd102bfb564ef83381270075e45"
+  - id: "arithmetic-derivative at 14cb310005febe9d40ba764621b1b3da88ef1b75"
     relationship: builds-on
     note: >-
-      This private research revision supplies 14 support modules. Their source
+      This private research revision supplies 36 support modules. Their source
       files are included unchanged.
   - id: "https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean"
     relationship: adapts
@@ -77,14 +92,34 @@ related_formalizations:
 
 status:
   scope: >-
-    The first two theorems impose Pasten's exceptions. Only smallWeights uses
-    the shared ATG proof. The exact minimum for a prime pair leaves the
-    infinitude of such pairs open.
+    The asymptotic assertions impose Pasten's exceptions. Only smallWeights
+    uses the shared ATG proof. The exact minimum for a prime pair leaves
+    the infinitude of such pairs open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
     - declaration: PastenBounds.transfer
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: PastenBounds.halfTransfer
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: PastenBounds.halfTransferIff
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: PastenBounds.powerMinimum
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: PastenBounds.exceptionalCount
       file: Solution.lean
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -117,23 +152,23 @@ fidelity:
   divergences: >-
     The weights are functions on natural numbers, read only at primes. The
     existence theorems set all weights outside the prime support of abc to zero.
-    The threshold is stated in terms of log c. The exact minimum is expressed by
-    testing every natural bound B.
+    The asymptotic thresholds use log c. The minima are expressed by
+    testing every natural bound B. The exact prime-power criterion uses
+    Nat.log 2 c, the integer part of the base-two logarithm.
 
 review:
   status: agent-reviewed
   notes: >-
-    At a41c66c an AI agent compared the Challenge and Solution statements,
-    inspected the sources and CI results, and checked numerical examples. The
-    agent did not run Lean locally or check axiom dependencies with Lean.
-    Literature checks relied on summaries. The agent checked the abc statement
-    and scanned shared/atg for placeholders and axioms, but did not read the
-    ATG proofs or compare the files with the pinned OpenAI revision. We know
-    of no independent human review of the abc proof. The agent could not
-    verify the comparison with DkMath. Independent human review is pending.
-    DkMath gives a related bound on small derivatives. We found no earlier
-    formula in the literature surveyed for the exact minimum in pairMinimum.
-    Novelty remains unconfirmed.
+    AI review included a local Lean build, axiom checks on all seven targets, a
+    build of the six independent proofs without ATG and a comparison with
+    DkMath NOTE-012 and its finite lemma. Comparator accepted the local
+    exports and also passed a fresh sandboxed build with ATG copied into
+    the project as documented. All 562 shared modules matched the pinned
+    OpenAI sources after the documented patch. The review did not assess the
+    mathematics of the ATG proof. We know of no independent human review of
+    that proof. Independent human review of this project is pending. We found
+    no earlier formula for pairMinimum in the literature surveyed. Novelty
+    remains unconfirmed.
 
 alignment:
   namespace: PastenBounds
@@ -145,6 +180,38 @@ alignment:
       note: >-
         If rad(abc) ≥ c^(1−δ), then exponent 1/2+δ+ε suffices. The threshold
         depends only on ε, even when δ varies.
+    - source: "Pointwise half loss outside the prime-power exception"
+      lean: PastenBounds.halfTransfer
+      module: Solution
+      status: proved
+      note: >-
+        The exponent improves to 1/2+δ/2+ε unless the terms are 1,x,q^j
+        in some order with q an odd prime, j ≥ 2, x = q^j±1 and rad(x) < q.
+    - source: "Criterion for the uniform half loss"
+      lean: PastenBounds.halfTransferIff
+      module: Solution
+      status: proved
+      note: >-
+        Extending this bound to every admissible triple is equivalent to
+        rad(q^j±1) ≥ q^(1−α) for both signs, each fixed j ≥ 2 and α > 0,
+        and all sufficiently large odd primes q.
+    - source: "Exact minimum next to an isolated prime power"
+      lean: PastenBounds.powerMinimum
+      module: Solution
+      status: proved
+      note: >-
+        If x = q^j±1 for an odd prime q and j ≥ 2, c = max(x,q^j) and
+        8 floor(log₂ c) rad(x) ≤ q, the least norm equals the forced
+        positive weight at q, determined by the gcd of the coefficients at x.
+    - source: "Exceptional sums for the half-loss estimate"
+      lean: PastenBounds.exceptionalCount
+      module: Solution
+      status: proved
+      note: >-
+        For fixed ε > 0 and each s ≥ 0 with s > min(1/4, 1/2−2ε), at most O(X^s)
+        sums c ≤ X admit any violation of the half-loss bound, over all
+        admissible decompositions and all allowed δ. The proof uses no abc
+        bound.
     - source: "Pasten, Conjecture 3.9"
       lean: PastenBounds.smallWeights
       module: Solution
