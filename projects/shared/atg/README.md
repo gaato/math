@@ -47,23 +47,50 @@ done
 
 ## Local comparison
 
-Keep `projects/shared/atg` next to the projects as in this checkout. Both
-applications use a Lake path dependency. Build them one at a time when
-sharing a checkout because they write to the same library build directory.
+Keep `projects/shared/atg` in the checkout. Both applications use it as
+a Lake path dependency. On Linux, run the commands below as a regular
+user from either **application** directory with Elan, Bash, jq and
+Bubblewrap installed.
 
-In Lean 4.37.1, the standard `lake comparator` build sandbox cannot see a
-sibling directory. For a trusted local checkout with Elan, Bash, jq and
-Bubblewrap on Linux, run the following as a regular user from the
-**application** directory.
+### Compare local exports
+
+For a quick check in a trusted checkout, run
 
 ```sh
 lake exe cache get
 ../shared/compare.sh
 ```
 
-[The script](../compare.sh) runs a normal Lake build and exports the named
-declarations with Lean's `leanexport`. It passes both exports to
-`lake comparator` for the kernel and statement checks. The build and
-exports run outside the sandbox. This is a local consistency check.
+[The script](../compare.sh) builds and exports locally, then compares
+both exports in Lake's sandbox. Build one consumer at a time because
+the two applications write to the same ATG build directory.
+
+### Build from scratch in the sandbox
+
+The standard Lean 4.37.1 sandbox hides sibling projects under the home
+directory and only allows build output inside the application's `.lake`.
+A nested path dependency alone would still write to `atg/.lake`.
+The following Bash commands use GNU tar and sed to make a fresh copy
+with ATG inside the project. Lake's `copy = true` puts the dependency
+build in `.lake/packages/atg`. The Lean sources, dependency revisions
+and `comparator.json` stay unchanged. Allow time to build Mathlib
+and ATG from source.
+
+```bash
+(
+  set -euo pipefail
+  tmp=$(mktemp -d)
+  trap 'rm -r -- "$tmp"' EXIT
+  tar --exclude=.lake --exclude=.git -cf - . -C ../shared atg | tar -xf - -C "$tmp"
+  cd "$tmp"
+  sed -i 's|^path = "../shared/atg"$|path = "atg"\ncopy = true|' lakefile.toml
+  jq '(.packages[] | select(.name == "atg")) |= (.dir = "atg" | .copy = true)' \
+    lake-manifest.json > updated.json
+  mv updated.json lake-manifest.json
+  lake comparator
+)
+```
+
 [Palomar's verifier](https://github.com/PalomarRegistry/PalomarSubmission/blob/376657d4d8127a301358b3f10bbcf535307ef954/scripts/verify_submission.py)
-separately controls the checkout, build and exports during verification.
+controls the checkout, build and exports separately. The submitted
+projects use the shared path in this repository.

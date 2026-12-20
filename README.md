@@ -95,10 +95,12 @@ Two pairs of projects also use local Lake dependencies. Small prime
 weights and distances at collisions share [ATG](projects/shared/atg/).
 The classification and the power equations share [operator estimates](projects/shared/operators/).
 Keep the directory structure intact and build one consumer of each
-library at a time. The default Comparator build sandbox cannot see the
-sibling directory. In a trusted checkout, run `../shared/compare.sh`
-from the application directory. It builds and exports locally, then
-compares the exports in the sandbox. See the [details](projects/shared/operators/#verification).
+library at a time. For these four projects, `../shared/compare.sh`
+builds and exports from a trusted local checkout, then compares the
+exports in Lake's sandbox. See the [steps](projects/shared/operators/#verification).
+For the two ATG projects there is also a
+[fresh sandboxed build](projects/shared/atg/#build-from-scratch-in-the-sandbox)
+that stages the shared library inside the project.
 
 [Lean builds](.github/workflows/ci.yml) checks changed projects on
 pull requests and pushes to main. A change to either shared library selects
