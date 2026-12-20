@@ -46,6 +46,12 @@ related_formalizations:
     note: >-
       This private research revision supplies 37 support modules. Their source
       files are included unchanged.
+  - id: "PALOMAR-2026-11-28-000097"
+    relationship: other
+    note: >-
+      Version 1 of Doug Phillips’s entry verifies D(1945086/3125) = 1 for the positive
+      noninteger counterexample to Conjecture 12 cited in the README.
+      The counting proofs do not depend on this formalization.
 
 status:
   scope: >-
