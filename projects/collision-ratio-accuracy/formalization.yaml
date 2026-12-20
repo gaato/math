@@ -39,6 +39,16 @@ sources:
     note: >-
       The condition that L(c) is integral restricts the prime exponents of a
       possible gap.
+  - title: "The Arithmetic Derivative and Antiderivative"
+    authors: ["Jurij Kovič"]
+    type: paper
+    id: "https://cs.uwaterloo.ca/journals/JIS/VOL15/Kovic/kovic4.pdf#page=4"
+    location: "Journal of Integer Sequences 15 (2012), Article 12.3.8, Proposition 2"
+    relationship: background
+    note: >-
+      For positive integral d, the classification of D(c) = dc gives the
+      minimum possible gap 4^d by taking all d prime factors in the
+      representation to be two.
   - title: "Arithmetic Subderivatives and Leibniz-Additive Functions"
     authors: ["Jorma K. Merikoski", "Pentti Haukkanen", "Timo Tossavainen"]
     type: paper
@@ -112,13 +122,12 @@ fidelity:
 review:
   status: agent-reviewed
   notes: >-
-    At a41c66c an AI agent compared the Challenge and Solution statements,
-    inspected the sources and CI results, and checked numerical examples. The
-    agent did not run Lean locally or check axiom dependencies with Lean.
-    Literature checks relied on summaries. Independent human review is
-    pending. We found no earlier criterion in the literature surveyed for when
-    a given accuracy and cost budget yield a positive density of successful
-    indices. Novelty remains unconfirmed.
+    AI review covered the statements, numerical examples and the connection
+    with Kovič's Proposition 2. All five targets passed a local Lean build,
+    axiom checks and a clean sandboxed Comparator run. Independent human
+    review is pending. We found no earlier criterion in the literature
+    surveyed for when a given accuracy and cost budget yield a positive
+    density of successful indices. Novelty remains unconfirmed.
 
 alignment:
   namespace: CollisionAccuracy

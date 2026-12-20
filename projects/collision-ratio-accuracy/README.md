@@ -38,10 +38,14 @@ This follows from the product rule at a collision.
 is $L(c)=d$. Thus there is a collision exactly when $d\ge0$, and
 the least gap is $4^d$. In fact $L(c)=\sum_{p\mid c}v_p(c)/p$ is an
 integer exactly when each $p$ divides its exponent. Clear the prime
-denominators and reduce modulo each prime. The possible gaps are
-products of $d$ factors $p^p$, with repetition. At a tie only $c=1$
-works. See the [minimum proof](ArithmeticDerivative/Conjectures/CollisionIndices/Minimum.lean)
-and [Ufnarovski and Åhlander](https://cs.uwaterloo.ca/journals/JIS/VOL6/Ufnarovski/ufnarovski.pdf#page=14).
+denominators and reduce modulo each prime. See
+[Ufnarovski and Åhlander, Theorems 16–17](https://cs.uwaterloo.ca/journals/JIS/VOL6/Ufnarovski/ufnarovski.pdf#page=14).
+For a positive integer $d$,
+[Kovič, Proposition 2](https://cs.uwaterloo.ca/journals/JIS/VOL15/Kovic/kovic4.pdf#page=4)
+describes the solutions of $D(c)=dc$ as products of $d$ factors
+$p^p$, with repetition. Taking every prime equal to two gives the
+[minimum](ArithmeticDerivative/Conjectures/CollisionIndices/Minimum.lean).
+At a tie, $d=0$ and only $c=1$ works.
 
 For $m=1$, **`endpoints`** reduces interval coverage to hitting zero
 and $H$ separately, with just one extra test at eight. At a strict drop,
