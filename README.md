@@ -1,4 +1,4 @@
-# Mathematics in Lean
+# Mathematics and Lean formalizations
 
 [![Palomar entries](https://data.palomar-registry.org/badges/repo/gaato/math.svg)](https://palomar-registry.org/?repo=gaato/math)
 
@@ -10,8 +10,7 @@ if we ask for equal derivatives at much closer inputs, change the
 values on primes, or allow rational inputs?
 
 The twelve projects in [formalizations/](formalizations/) contain 63 comparison
-targets. Each project
-opens with an informal account and a guide to the proofs. For a
+targets. Each project opens with an informal account and a guide to the proofs. For a
 short starting point, try the [elementary proofs of Conjectures 15
 and 16](formalizations/ufnarovski-ahlander-conjectures-15-16/). For a
 concrete calculation, see [why the ratio $9/8$ misses some rates](formalizations/collision-ratio-accuracy/#why-eight-is-missing)
@@ -113,8 +112,8 @@ the `formalizations/` prefix, for example `arithmetic-derivative-collisions`.
 
 ## Papers
 
-[Manuscripts](papers/) are organized by paper. A single paper may cover
-results from several Lean projects.
+The first [paper](papers/), *Collisions for integer-valued arithmetic derivatives*,
+gives elementary proofs of Conjectures 15 and 16 of Ufnarovski and Åhlander.
 
 ## Citation and license
 
