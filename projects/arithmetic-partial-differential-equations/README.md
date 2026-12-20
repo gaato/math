@@ -1,5 +1,7 @@
 # Finite or dense rational solution sets for equations in arithmetic partial derivatives
 
+[![Palomar registration](https://data.palomar-registry.org/badges/PALOMAR-2026-12-20-000017.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000017)
+
 **Two fixed primes suffice to encode integer polynomial solvability.**
 Given any polynomial with integer coefficients, we construct a single
 homogeneous equation in one rational input. Its solutions are dense in
@@ -15,7 +17,7 @@ operators have dense solutions, then give the
 
 See the [companion project](../haukkanen-merikoski-tossavainen-conjectures-29-34/) for power equations and second derivatives.
 
-[Statements](Challenge.lean) · [Proofs](Solution.lean) · [Sources and scope](formalization.yaml)
+[Statements](Challenge.lean) · [Proofs](Solution.lean) · [Sources and scope](formalization.yaml) · [Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000017&version=1)
 
 ## Which equations have dense solutions?
 

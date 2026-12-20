@@ -1,5 +1,7 @@
 # Growth rates at collisions of generalized arithmetic derivatives
 
+[![Palomar registration](https://data.palomar-registry.org/badges/PALOMAR-2026-12-20-000016.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000016)
+
 The ordinary arithmetic derivative satisfies $D(256)=D(320)=1024$.
 Can two inputs with the same derivative be arbitrarily close in ratio,
 with the common value growing as fast as the derivative allows?
@@ -16,7 +18,7 @@ always suffice. Both are necessary exactly when the targets include
 both signs. [The classification](#how-many-ratios-are-needed) also
 covers sets that are not closed.
 
-[Read the four statements](Challenge.lean) · [See the proofs](Solution.lean) · [Check the sources and review status](formalization.yaml)
+[Read the four statements](Challenge.lean) · [See the proofs](Solution.lean) · [Check the sources and review status](formalization.yaml) · [Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000016&version=1)
 
 ## The limiting rates
 

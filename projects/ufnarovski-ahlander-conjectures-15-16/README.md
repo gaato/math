@@ -1,5 +1,7 @@
 # Elementary proofs of Conjectures 15 and 16 of Ufnarovski and Åhlander
 
+[![Palomar registration](https://data.palomar-registry.org/badges/PALOMAR-2026-12-20-000015.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000015)
+
 Can a rule for multiplying numbers force two different inputs to give the
 same output? Suppose $D$ assigns an integer to every integer and satisfies
 
@@ -21,7 +23,7 @@ The second answer implies the first. We also give a short direct proof
 of 15 because it explains the main idea behind the harder proof of 16.
 Both proofs use only elementary arithmetic, powers and inequalities.
 
-[Lean statements](Challenge.lean) · [Lean proofs](Solution.lean) · [Reading the source](#reading-the-source)
+[Lean statements](Challenge.lean) · [Lean proofs](Solution.lean) · [Reading the source](#reading-the-source) · [Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000015&version=1)
 
 ## The common identity
 
