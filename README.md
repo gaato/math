@@ -112,8 +112,9 @@ the `formalizations/` prefix, for example `arithmetic-derivative-collisions`.
 
 ## Papers
 
-The first [paper](papers/), *Collisions for integer-valued arithmetic derivatives*,
+[Collisions for integer-valued arithmetic derivatives](papers/#collisions-for-integer-valued-arithmetic-derivatives)
 gives elementary proofs of Conjectures 15 and 16 of Ufnarovski and Åhlander.
+[LaTeX source](papers/integer-valued-collisions/main.tex) · [Build instructions](papers/)
 
 ## Citation and license
 

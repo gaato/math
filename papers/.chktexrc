@@ -1,0 +1,2 @@
+# Include file and line numbers so diagnostics identify the source in CI logs.
+CmdLine { -v0 }

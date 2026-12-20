@@ -4,6 +4,9 @@ A paper can draw on several [Lean formalizations](../formalizations/).
 Each paper's formal verification section identifies the corresponding
 theorems and links to the proof versions it uses.
 
+This directory tracks LaTeX sources. For papers published on Hexagon,
+the versioned Hexagon record provides the PDF for that version.
+
 ## Collisions for integer-valued arithmetic derivatives
 
 [LaTeX source](integer-valued-collisions/main.tex) · [Lean proofs](../formalizations/ufnarovski-ahlander-conjectures-15-16/) · [Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000015&version=1)
@@ -21,3 +24,11 @@ hyperref and cleveref installed.
 cd integer-valued-collisions
 latexmk -pdf main.tex
 ```
+
+## Checking all papers
+
+From the repository root, run `bash papers/check.sh` with ChkTeX, lacheck
+and latexmk installed. The script builds each paper in a fresh directory
+so local PDFs stay untouched. It checks the final log for warnings,
+missing characters and overfull boxes. Before submitting a revision,
+inspect the page breaks, cross-references and mathematical notation.

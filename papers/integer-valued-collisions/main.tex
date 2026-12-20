@@ -35,7 +35,7 @@ rule takes the same value at two distinct inputs. We give an elementary
 proof by constructing a common multiplier for two consecutive integers.
 When $D(2)>0$, we find arbitrarily large one-step decreases
 and use a residue class modulo $D(2)$ to construct the multiplier. This proves Conjectures 15 and 16
-of Ufnarovski and \AA hlander under the integer-valued interpretation.
+of Ufnarovski and \AA{}hlander under the integer-valued interpretation.
 We also give a short direct proof of Conjecture 15.
 \end{abstract}
 
@@ -58,32 +58,31 @@ There exist $c,n\in\N$ with $D(cn)=D(c(n+1))$.
 
 Every $D\colon\Z\to\Z$ satisfying the product rule restricts to such a map.
 Thus \cref{thm:collision} gives the collision asked for in Conjecture 16
-of \cite[\S11, p.~19]{ua}. It also rules out a bijection from $\N$ to
+of~\cite[\S11, p.~19]{ua}. It also rules out a bijection from $\N$ to
 $\Z_{\ge0}$, as asserted in Conjecture 15. We take the ring in the
-discussion of generalized derivatives in \cite[Theorem 21]{ua} to be
+discussion of generalized derivatives in~\cite[Theorem 21]{ua} to be
 $\Z$. The choice of codomain matters. With real values, $D(0)=0$ and
 $D(x)=x\log \abs{x}$ for $x\ne0$ give a map strictly increasing on $\N$.
 
-Put $L(x)=D(x)/x$ and $\Delta(n)=D(n)-D(n+1)$. Dividing \eqref{eq:rule}
-by $xy$ gives complete additivity \cite[Corollary 2.1]{hmt}. In particular,
+Put $L(x)=D(x)/x$ and $\Delta(n)=D(n)-D(n+1)$. Dividing~\eqref{eq:rule}
+by $xy$ shows that $L$ is completely additive~\cite[Corollary~2.1]{hmt}. In particular,
 \[
   L(xy)=L(x)+L(y),\qquad L(x^k)=kL(x),\qquad L(x^x)=D(x).
 \]
-The power identity includes $k=0$ because \eqref{eq:rule} gives $D(1)=0$. Subtracting two instances of \eqref{eq:rule}
+The power identity includes $k=0$ because~\eqref{eq:rule} gives $D(1)=0$. Subtracting two instances of~\eqref{eq:rule}
 gives $D(cn)-D(c(n+1))=c\Delta(n)-D(c)$, hence
 \begin{equation}\label{eq:match}
   D(cn)=D(c(n+1))\quad\Longleftrightarrow\quad L(c)=\Delta(n).
 \end{equation}
 
 \subsection*{A direct proof of Conjecture 15}
-Suppose $D$ satisfies \eqref{eq:rule}, is injective and takes all three values $1,2,3$.
-Choose $t$ with $D(t)=1$. Then $L((t^t)^k)=k$ for every $k\ge0$.
-Any positive drop would give a collision by \eqref{eq:match}, so $D$
+Suppose $D$ satisfies~\eqref{eq:rule}, is injective and takes all three values $1,2,3$.
+Choose $t$ with $D(t)=1$. Then $L({(t^t)}^k)=k$ for every $k\ge0$.
+Any positive drop would give a collision by~\eqref{eq:match}, so $D$
 is strictly increasing. Now $D(2)\ge1$ and $D(4)=4D(2)\ge4$.
 Only the inputs $2,3$ remain for three required outputs, a contradiction.
 
-\section{A collision without prescribed outputs}
-\label{sec:collision}
+\section{A collision without prescribed outputs}\label{sec:collision}
 If $D(2)=0$, take $c=n=1$. Otherwise, replacing $D$ by $-D$ if
 necessary, assume $A=D(2)>0$. Multiplication by $4$ increases $L$
 by $A$. We first show that the drops are unbounded, then use this
@@ -96,7 +95,7 @@ There exist integers $1<u<v$ with $L(u)>\max\{0,L(v)\}$.
 We have $L(4)=A$ and $L(27)=D(3)$. If $D(3)\le0$, take $4,27$.
 Otherwise $4^{D(3)}$ and $27^A$ have the same positive value of $L$.
 Their parities differ, so we can order them as $x<y$. Choose $h$ with
-$(y/x)^h>4$, using $(1+t)^h\ge1+ht$ for $t>0$. Then $u=4x^h$
+${(y/x)}^h>4$, using ${(1+t)}^h\ge1+ht$ for $t>0$. Then $u=4x^h$
 and $v=y^h$ satisfy $u<v$ and $L(u)=A+L(v)$.
 \end{proof}
 
@@ -117,7 +116,7 @@ multiple of a power of $v$ instead of comparing $u^k$ and $v^k$
 directly. The term $\abs{D(s)}$ is bounded independently of $k$ by $C=\max_{1\le r\le Mv}\abs{D(r)}$. Indeed,
 \begin{align*}
   D(X)&=qD(M)+MqkL(u),\\
-  D(Y)&=v^jD(s)+YjL(v)\le qC+(M+1)qkB.
+  D(Y)&=v^{j}D(s)+YjL(v)\le qC+(M+1)qkB.
 \end{align*}
 Choose $k$ large enough that $D(M)-C+k\eta>H$. Then
 \[
@@ -132,13 +131,12 @@ By \cref{lem:drop}, in at least one residue class modulo $A$ the drops are unbou
 Fix a positive drop $\Delta(x)$ in that class. To realize its residue
 using only products and nonnegative powers, put
 \[
-  w=x^x\bigl((x+1)^{x+1}\bigr)^{A-1}.
+  w=x^x{\bigl({(x+1)}^{x+1}\bigr)}^{A-1}.
 \]
 Then $L(w)=D(x)+(A-1)D(x+1)=\Delta(x)+A D(x+1)$.
 Choose another drop $\Delta(n)$ in the same class exceeding both
 $L(w)$ and $\Delta(x)$. Now $r=(\Delta(n)-L(w))/A$ is a positive
-integer. Taking $c=w4^r$ gives $L(c)=\Delta(n)$, as required by
-\eqref{eq:match}.
+integer. Taking $c=w4^r$ gives $L(c)=\Delta(n)$, as required by~\eqref{eq:match}.
 \end{proof}
 
 \section{The role of the elementary argument}
@@ -150,7 +148,7 @@ is a multiple of $A$. The factor $w$ supplies the missing residue.
 
 \subsection*{A comparison with additive function theory}
 One can also obtain the unboundedness of the drops from the following
-classical result of K\'atai and M\'at\'e \cite[p.~305, (C)]{katai}.
+classical result of K\'atai and M\'at\'e~\cite[p.~305, (C)]{katai}.
 If a real additive function $f$ satisfies
 $\liminf_{n\to\infty}(f(n+1)-f(n))=0$, then $f(n)=b\log n$
 for a constant $b$. Here is how it applies even when $D$ takes both signs.
@@ -175,7 +173,7 @@ The same residue argument then completes the proof.
 \minisec{Formal verification}
 The Lean formalization is registered as
 \href{https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000015&version=1}%
-  {\texttt{PALOMAR-2026-12-20-000015} (v1)}.
+  {\texttt{PALOMAR-2026-12-20-000015} (v1)}. % chktex 8 -- The registry identifier uses literal hyphens.
 It covers the two conjectures for maps $\Z\to\Z$.
 The declarations in
 \href{https://github.com/gaato/math/blob/6800e9eb8fae39f8d862912632f93ba4c6325278/projects/ufnarovski-ahlander-conjectures-15-16/Solution.lean}%
@@ -198,7 +196,7 @@ formalized both in Lean, and drafted this manuscript.
 \bibitem{katai} I. K\'atai,
 \href{https://acta.bibl.u-szeged.hu/14239/1/math_030_fasc_003_004_305-311.pdf}{Some results and problems in the theory of additive functions},
 \emph{Acta Sci. Math. (Szeged)} \textbf{30} (1969), 305--311.
-\bibitem{ua} V. Ufnarovski and B. \AA hlander,
+\bibitem{ua} V. Ufnarovski and B. \AA{}hlander,
 \href{https://cs.uwaterloo.ca/journals/JIS/VOL6/Ufnarovski/ufnarovski.pdf}{How to differentiate a number},
 \emph{J. Integer Seq.} \textbf{6} (2003), Article 03.3.4.
 \end{thebibliography}
