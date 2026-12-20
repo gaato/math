@@ -26,8 +26,10 @@ The two [bounds](Challenge.lean) below guarantee a unique answer.
 | All nonnegative integers | $3/(8M^8)$ | $N>48 M^8 B^2(4+\log(N+M))^2$ |
 | Prime powers $p^j$ with $j\ge1$ | $2/M^4$ | $N>9 M^4 B^2(4+\log(N+M))^2$ |
 
-These are sufficient conditions. The optimal exponent for unrestricted
-shifts is open in this work. For prime powers we can see why the
+These are sufficient conditions. For unrestricted shifts the closest
+pair through $M$ lies between $3/(8M^8)$ and $256\log M/M^4$, since
+`primeSpacing` also bounds it from above. The optimal exponent between
+$4$ and $8$ is open in this work. For prime powers we can see why the
 fourth power enters.
 
 * **`primeSpacing`** gives two primes $M/2<p<q\le M$ with
@@ -39,6 +41,9 @@ fourth power enters.
   $p+d$ are both prime for infinitely many $p$. The primes need not be
   consecutive. In particular, $6$ occurs if and only if there are
   infinitely many twin primes. This equivalence leaves their infinitude open.
+  By the bounded gaps theorem of [Polymath (2014)](https://doi.org/10.1186/s40687-014-0012-7),
+  some $d\le246$ recurs, so at least one finite limit exists. This
+  consequence is not formalized here.
 
 ## Limits and error terms
 
@@ -161,6 +166,18 @@ by Theorem 2.2 fails here since $f(2^j)=1/2$ for every $j\ge1$.
 The direct estimate here allows polynomially growing shifts. For fixed
 shifts, including zero, the lower bound shows why the squared logarithm
 cannot be replaced by a smaller order.
+
+The limit has the Ramanujan expansion, checked numerically but not formalized,
+$C(h)=\sum_r\hat f(r)^2c_r(h)$ with $\hat f(r)=\sum_{r\mid d}f(d)/d$,
+the main term of [Coppola, Murty and Saha (2017)](https://doi.org/10.1016/j.jnt.2016.10.011).
+Their error terms need decay of $\hat f$ or $f$, which fails at powers of
+two as for Theorem 2.2. Work in the line of Erdős and Kátai, such as
+[Mauclaire (1999)](https://doi.org/10.4064/aa-91-3-229-232), goes the other
+way. It determines additive functions from their behaviour at shifted
+arguments. Here the function is fixed and the shift is recovered. The
+injectivity, the explicit separation, finite-sample recovery and the link
+to recurring prime differences concern the arithmetic of $h\mapsto C(h)$,
+which we did not find addressed in this literature.
 
 ## Verification
 
