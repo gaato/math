@@ -112,7 +112,7 @@ the `formalizations/` prefix, for example `arithmetic-derivative-collisions`.
 
 ## Papers
 
-[Collisions for integer-valued arithmetic derivatives](papers/#collisions-for-integer-valued-arithmetic-derivatives)
+[Integer-valued arithmetic derivatives are never injective](papers/#integer-valued-arithmetic-derivatives-are-never-injective)
 gives elementary proofs of Conjectures 15 and 16 of Ufnarovski and Åhlander.
 [LaTeX source](papers/integer-valued-collisions/main.tex) · [Build instructions](papers/)
 

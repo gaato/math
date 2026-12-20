@@ -2,7 +2,7 @@
 
 [![Palomar registration](https://data.palomar-registry.org/badges/PALOMAR-2026-12-20-000015.svg)](https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000015)
 
-[Paper](../../papers/#collisions-for-integer-valued-arithmetic-derivatives) · [LaTeX source](../../papers/integer-valued-collisions/main.tex)
+[Paper](../../papers/#integer-valued-arithmetic-derivatives-are-never-injective) · [LaTeX source](../../papers/integer-valued-collisions/main.tex)
 
 Can a rule for multiplying numbers force two different inputs to give the
 same output? Suppose $D$ assigns an integer to every integer and satisfies

@@ -7,7 +7,7 @@ theorems and links to the proof versions it uses.
 This directory tracks LaTeX sources. For papers published on Hexagon,
 the versioned Hexagon record provides the PDF for that version.
 
-## Collisions for integer-valued arithmetic derivatives
+## Integer-valued arithmetic derivatives are never injective
 
 [LaTeX source](integer-valued-collisions/main.tex) · [Lean proofs](../formalizations/ufnarovski-ahlander-conjectures-15-16/) · [Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000015&version=1)
 
