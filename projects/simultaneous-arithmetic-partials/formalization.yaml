@@ -107,8 +107,10 @@ review:
     An AI agent checked the finite-set statements, examples, local Lean build
     and axiom dependencies. A fresh sandboxed Lake Comparator run passed for
     all four targets. Earlier literature checks concerned the two-prime
-    case and relied in part on summaries. We found no earlier classification
-    along those lines in the sources surveyed. Novelty remains unconfirmed.
+    case and relied in part on summaries. For two primes we found no
+    earlier classification of the possible fiber sizes by the signs of
+    the prescribed derivatives in the sources surveyed. Novelty remains
+    unconfirmed for the general finite-set result.
     Independent human review is pending.
 
 alignment:

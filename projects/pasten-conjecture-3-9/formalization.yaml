@@ -183,6 +183,11 @@ review:
     All seven targets passed the Lean build, axiom checks and a fresh
     sandboxed Lake Comparator run. A separate comparison of local exports
     passed with both Lean's default kernel and con-ron.
+    A subsequent literature check identified overlapping exponents in
+    Uchida and Kravatskiy, the prime-pair minimum in Kravatskiy, and the
+    lower bound for c = q^j in Laniewski and Müller. We found no earlier
+    match in the sources surveyed for halfTransferIff, exceptionalCount
+    or the sufficient condition for attainment in powerMinimum.
     Independent human review is pending. Novelty remains unconfirmed.
 
 alignment:

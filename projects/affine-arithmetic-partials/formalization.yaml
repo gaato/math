@@ -112,8 +112,10 @@ review:
     AI review covered all four targets, including the coefficient and
     denominator conditions in the counterexamples to Choque's Theorems
     4.4–4.6. Local Lean builds, axiom checks and a clean sandboxed Comparator
-    run passed. Independent human review is pending. Novelty remains
-    unconfirmed.
+    run passed. Emmons and Xiao's Lemma 19 gives the recurrence behind
+    the construction. We found no earlier determination in the sources
+    surveyed of the least natural A for which D_p(x) = 1 − Ax has at
+    least k+2 rational solutions. Independent human review is pending.
 
 alignment:
   namespace: ArithmeticDerivative.PartialQ

@@ -114,7 +114,9 @@ review:
     f8a456d, inspected the sources and CI results, and checked numerical
     examples. The agent did not run a local Lean build or inspect axiom
     dependencies with Lean. Independent human review is pending.
-    We found no earlier result of this generality in the literature surveyed.
+    The literature surveyed includes individual preimages of 1. We found
+    no earlier target-uniform counting estimate giving the largest and
+    second-largest fiber sizes under this height cutoff.
 
 alignment:
   namespace: RationalDerivativeFibers
