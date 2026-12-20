@@ -1,6 +1,6 @@
 # Papers
 
-A paper can draw on several [Lean formalizations](../formalizations/).
+A paper can draw on several [Lean formalizations](../projects/).
 Each paper's formal verification section identifies the corresponding
 theorems and links to the proof versions it uses.
 
@@ -9,7 +9,7 @@ the versioned Hexagon record provides the PDF for that version.
 
 ## Integer-valued arithmetic derivatives are never injective
 
-[LaTeX source](integer-valued-collisions/main.tex) · [Lean proofs](../formalizations/ufnarovski-ahlander-conjectures-15-16/) · [Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000015&version=1)
+[LaTeX source](integer-valued-collisions/main.tex) · [Lean proofs](../projects/ufnarovski-ahlander-conjectures-15-16/) · [Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000015&version=1)
 
 Every integer-valued function on the positive integers satisfying the
 product rule takes equal values at $cn$ and $c(n+1)$ for some positive integers $c,n$.

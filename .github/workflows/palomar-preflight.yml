@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       project:
-        description: Directory name within formalizations/ (omit the prefix)
+        description: Directory name within projects/ (omit the prefix)
         type: string
         required: true
       relationship:
@@ -29,7 +29,7 @@ jobs:
       mode: full
       execution_profile: palomar-standard-v1
       options: >-
-        {"project_path": ${{ toJSON(format('formalizations/{0}', inputs.project)) }},
-         "comparator_config_path": ${{ toJSON(format('formalizations/{0}/comparator.json', inputs.project)) }},
-         "formalization_metadata_path": ${{ toJSON(format('formalizations/{0}/formalization.yaml', inputs.project)) }},
+        {"project_path": ${{ toJSON(format('projects/{0}', inputs.project)) }},
+         "comparator_config_path": ${{ toJSON(format('projects/{0}/comparator.json', inputs.project)) }},
+         "formalization_metadata_path": ${{ toJSON(format('projects/{0}/formalization.yaml', inputs.project)) }},
          "authorization_relationship": ${{ toJSON(inputs.relationship) }}}
