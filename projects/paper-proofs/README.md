@@ -73,15 +73,18 @@ test driver. The default build uses neither dependency.
 
 ## Source and review status
 
-The core proof modules and optional source files listed in
+The proof modules and build inputs listed in
 [SHA256SUMS](SHA256SUMS) are an extract of the `arithmetic-derivative`
 research project at `fb4c5115dc560798a9dde6c98df8bd1de09413a9`.
+Two test files in the manifest, `Tests/Audit.lean` and `hex/HexTests.lean`,
+have been adapted here for the Lean module system. The audit reads private
+proof bodies, including those in transitive imports.
 The source paths are unchanged except for
 [`atg/DerivativeATG/Injective.lean`](atg/DerivativeATG/Injective.lean),
 copied from `atg/edge437/DerivativeATG/Injective.lean` for this ATG workspace.
 Earlier drafts identified the full set of research build inputs by the
-digest prefix `e92af91721ab`. The checksum file here covers the selected
-copies only. Run `sha256sum --strict -c SHA256SUMS` in this directory.
+digest prefix `e92af91721ab`. The checksum file covers the selected
+files as distributed here. Run `sha256sum --strict -c SHA256SUMS` in this directory.
 The topic modules, reference checks and optional ATG application combining
 the two bounds belong to this distribution.
 

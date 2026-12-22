@@ -1,5 +1,7 @@
+module
+
 import ArithmeticDerivativeHex
-import Tests.Audit
+meta import Tests.Audit
 
 /-!
 # Check the proof, including the auxiliary declarations for individual steps
@@ -13,4 +15,4 @@ example {L : ℕ} (h : Ties L) : 487^487 ≤ L := h.lower_487_verified
 #print axioms israel_prime_487
 #print axioms Ties.lower_487_verified
 
-run_cmd Tests.audit `ArithmeticDerivativeHex
+run_cmd Tests.audit `ArithmeticDerivativeHex [`ArithmeticDerivativeHex]
