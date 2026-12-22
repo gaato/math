@@ -1,0 +1,70 @@
+name: Paper proofs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - projects/paper-proofs/**
+      - projects/shared/atg/**
+      - .github/workflows/paper-proofs.yml
+  pull_request:
+    paths:
+      - projects/paper-proofs/**
+      - projects/shared/atg/**
+      - .github/workflows/paper-proofs.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - directory: projects/paper-proofs
+            target: PaperProofs
+            driver: Tests
+          - directory: projects/paper-proofs/atg
+            target: Applications
+            driver: Checks
+          - directory: projects/paper-proofs/hex
+            target: ArithmeticDerivativeHex
+            driver: HexTests
+    name: Check ${{ matrix.target }}
+    defaults:
+      run:
+        working-directory: ${{ matrix.directory }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
+        with:
+          lake-package-directory: ${{ matrix.directory }}
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+          build: false
+          test: false
+      - name: Fetch Mathlib dependencies for the library and tests
+        env:
+          TARGET: ${{ matrix.target }}
+          DRIVER: ${{ matrix.driver }}
+        run: lake exe cache get "$TARGET" "$DRIVER"
+      - name: Build and audit the proof dependencies
+        if: matrix.target != 'Applications'
+        run: |
+          lake --wfail build
+          lake --wfail test
+      - name: Build and audit the ATG applications
+        if: matrix.target == 'Applications'
+        # The package enforces strict warnings locally so upstream warnings are isolated.
+        run: |
+          lake build
+          lake test
+      - name: Check that the build preserved the pinned sources
+        run: git diff --exit-code

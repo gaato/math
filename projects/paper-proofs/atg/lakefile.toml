@@ -1,0 +1,26 @@
+name = "paper_atg"
+defaultTargets = ["Applications"]
+testDriver = "Checks"
+
+[leanOptions]
+autoImplicit = false
+# Keep our applications strict while building the vendored ATG port with its own options.
+warningAsError = true
+
+[[require]]
+name = "arithmetic_derivative"
+path = ".."
+
+[[require]]
+name = "atg"
+path = "../../shared/atg"
+
+[[lean_lib]]
+name = "DerivativeATG"
+globs = ["DerivativeATG.+"]
+
+[[lean_lib]]
+name = "Applications"
+
+[[lean_lib]]
+name = "Checks"

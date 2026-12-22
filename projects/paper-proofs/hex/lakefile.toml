@@ -1,0 +1,27 @@
+name = "arithmetic_derivative_hex"
+defaultTargets = ["ArithmeticDerivativeHex"]
+testDriver = "HexTests"
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "HexECPPTheory"
+git = "https://github.com/leanprover/hex-ecpp-theory.git"
+rev = "0a6f2d3b36bbd77e6d56731a0c3d078805951e55"
+
+[[require]]
+name = "arithmetic_derivative"
+path = ".."
+
+[[input_file]]
+name = "certificate"
+path = "ArithmeticDerivativeHex/487.gp"
+text = true
+
+[[lean_lib]]
+name = "ArithmeticDerivativeHex"
+needs = ["certificate"]
+
+[[lean_lib]]
+name = "HexTests"

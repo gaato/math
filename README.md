@@ -9,8 +9,10 @@ $D(xy)=yD(x)+xD(y)$. For example, $D(21)=D(25)=10$. What happens
 if we ask for equal derivatives at much closer inputs, change the
 values on primes, or allow rational inputs?
 
-The twelve projects in [projects/](projects/) contain 63 comparison
-targets. Each project opens with an informal account and a guide to the proofs. For a
+The [proof index](projects/paper-proofs/INDEX.md) links the 63 targets of
+twelve comparison projects and 98 additional theorem references in the
+eleven manuscripts to their Lean sources.
+Each comparison project opens with an informal account and a guide to the proofs. For a
 short starting point, try the [elementary proofs of Conjectures 15
 and 16](projects/ufnarovski-ahlander-conjectures-15-16/). For a
 concrete calculation, see [why the ratio $9/8$ misses some rates](projects/collision-ratio-accuracy/#why-eight-is-missing)
@@ -72,10 +74,17 @@ The three proofs introduce no abc axiom. The constructions
 The [small derivatives project](projects/pasten-conjecture-3-9/) depends only on Mathlib.
 The conclusion of `abcSmallWeights` is conditional on the explicit hypothesis
 `AbcRadical`. The other six results require no global abc bound.
+The [optional ATG applications](projects/paper-proofs/atg/) supply a
+radical estimate for small derivatives and a height estimate for an
+injective rational-valued derivative.
 
 ## Verification
 
-Each result has its own Lake project in [projects/](projects/). `Challenge.lean`
+The [supplementary library](projects/paper-proofs/#build-and-test) has a
+Lake build and an axiom audit. The [paper proofs workflow](.github/workflows/paper-proofs.yml)
+checks the core library and the two optional builds for Hex and ATG separately.
+
+Each comparison project has its own Lake configuration. `Challenge.lean`
 states the targets with intentional `sorry` placeholders. `Solution.lean`
 and its imports prove them. With Elan installed, enter the chosen project
 and run Lake. For example,
@@ -118,7 +127,8 @@ gives elementary proofs of Conjectures 15 and 16 of Ufnarovski and Åhlander.
 
 ## Citation and license
 
-Use the project's `CITATION.cff`, directory and full commit SHA to
+For a library proof, cite the commit, module and declaration name.
+For a comparison target, use the project's `CITATION.cff`, directory and full commit SHA to
 identify the result. Each `formalization.yaml` records sources, the
 contributions of AI tools and the extent of human review.
 The paper above, including its LaTeX source, is licensed under
