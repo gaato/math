@@ -11,9 +11,12 @@ on paper may use several declarations or an extra argument.
 ## Collisions
 
 The [published paper](https://hexagonmath.org/2612.04826v1) uses the
-two project proofs on $\mathbb Z$. In the direct proof the outputs are
-$1,2,3$. The library gives a second proof using $1$ alone and works
-directly with positive inputs. The two results on rational values have
+two arguments in [Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000015&version=1).
+Its direct proof uses the outputs $1,2,3$. The current project and the library
+also work directly on positive inputs and give the proof using $1$ alone.
+The project keeps the witnesses in the elementary argument. The library
+specializes a stronger result on close collisions.
+The two results on rational values have
 different hypotheses. The collision criterion controls a sum over primes,
 and the injective construction takes [a fixed-prime estimate](NumberTheory/FixedPrimes.lean#L47)
 as an argument. The optional [ATG application](atg/DerivativeATG/Injective.lean#L23)
@@ -24,6 +27,7 @@ Import [`PaperProofs.Collisions`](PaperProofs/Collisions.lean) for the library r
 | Source | Declarations |
 | --- | --- |
 | Project | [`conjecture15`](../ufnarovski-ahlander-conjectures-15-16/Solution.lean#L22) · [`conjecture16`](../ufnarovski-ahlander-conjectures-15-16/Solution.lean#L27) |
+|  | [`PositiveRule.collision`](../ufnarovski-ahlander-conjectures-15-16/Solution.lean#L49) · [`PositiveRule.misses_one`](../ufnarovski-ahlander-conjectures-15-16/Solution.lean#L59) |
 | Library | [`Collision.extension_iff`](ArithmeticDerivative/Conjectures/Collisions/Positive.lean#L71) · [`PositiveRule.collision`](ArithmeticDerivative/Conjectures/Collisions/Positive.lean#L91) · [`PositiveRule.misses_one`](ArithmeticDerivative/Conjectures/Collisions/Positive.lean#L97) |
 |  | [`log_multiple_of_one_sided`](NumberTheory/AdditiveFunctions/OneSided.lean#L64) · [`log_multiple_of_mean`](NumberTheory/AdditiveFunctions/MeanDifference.lean#L283) · [`ProductRule.oscillation`](ArithmeticDerivative/Conjectures/Collisions/RationalLimit.lean#L191) |
 |  | [`PositiveRule.linear_close`](ArithmeticDerivative/Conjectures/Collisions/Linear.lean#L101) · [`close_collisions_of_liminf`](ArithmeticDerivative/Conjectures/Collisions/RationalLimit.lean#L268) · [`linear_collisions_of_liminf`](ArithmeticDerivative/Conjectures/Collisions/RationalLimit.lean#L210) |

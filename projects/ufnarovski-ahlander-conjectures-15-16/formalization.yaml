@@ -3,14 +3,15 @@ version: "v0.4"
 project:
   name: "Elementary proofs of Conjectures 15 and 16 of Ufnarovski and Åhlander"
   description: >-
-    Let f map the integers to the integers with f(xy) = y f(x) + x f(y).
-    Conjecture 15 excludes a bijection from positive to nonnegative
-    integers. We prove directly that an injective restriction to positive
-    inputs cannot attain all of 1, 2 and 3. Conjecture 16 asserts that
-    every such f takes equal values at distinct positive inputs.
-    We construct a collision by matching a downward difference of f
-    with the ratio f(c)/c using a residue class. Neither proof uses
-    real logarithms or limits.
+    Let f be an integer-valued function on the positive integers with
+    f(xy) = y f(x) + x f(y). We construct positive integers c and n
+    with f(cn) = f(c(n+1)) by matching the slope f(c)/c to a downward
+    difference of f in a fixed residue class. This proves Conjecture 16
+    of Ufnarovski and Åhlander for integer-valued derivatives. We also
+    give two direct proofs of Conjecture 15, which excludes a bijection
+    from the positive to the nonnegative integers. The first uses the
+    outputs 1, 2 and 3. The second uses only 1 and compares powers of
+    2 and 3. All three arguments are elementary.
   # Palomar uses a structured author to link an ORCID iD. The upstream v0.4 schema only accepts names.
   authors:
     - name: "Gakuto Furuya"
@@ -33,6 +34,16 @@ sources:
     note: >-
       The paper poses both conjectures. We give separate elementary
       proofs of the two statements under the integer-valued interpretation.
+  - title: "Integer-valued arithmetic derivatives are never injective"
+    authors: ["Gakuto Furuya"]
+    type: paper
+    id: "https://hexagonmath.org/2612.04826v1"
+    location: "Theorem 1.1 and the direct proof of Conjecture 15 in §1"
+    relationship: formalizes
+    note: >-
+      This paper states the collision with consecutive multiples
+      and gives the three-output proof. The proof using 1 alone is
+      a separate refinement, absent from that paper version.
   - title: "The arithmetic derivative and Leibniz-additive functions"
     authors: ["Pentti Haukkanen", "Jorma K. Merikoski", "Timo Tossavainen"]
     type: paper
@@ -42,25 +53,39 @@ sources:
     note: "For positive n the function D(n)/n is completely additive. The included code proves the identities it uses."
 
 related_formalizations:
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000015&version=1"
+    relationship: builds-on
+    note: >-
+      We retain both targets and their proof strategies. The proof of
+      Conjecture 16 already constructed the pair cn and c(n+1). This
+      revision makes its shape explicit in a separate target and adds a
+      second direct proof of Conjecture 15.
+  - id: "https://github.com/gaato/math/blob/15f007bd553820b21bb258ba25a5073fb515ea82/projects/paper-proofs/ArithmeticDerivative/Conjectures/Collisions/Positive.lean"
+    relationship: adapts
+    note: >-
+      The companion library proves the positive-input statements via
+      an odd extension to the integers. Here we put f(0) = 0 temporarily
+      and work over the naturals. The project has no
+      dependency on the companion library.
   - id: "https://github.com/gaato/arithmetic-derivative-collisions/tree/805c209dea223a965c0e88ab356d6a5db704f6d4"
     relationship: builds-on
     note: >-
       The earlier selection included the elementary proof of 16
-      and deduced 15 from 16. Here 15 has a separate proof using
-      only three outputs. The proofs share the slope and drop lemmas
-      with the rate project. No growth-rate theorem is used here.
+      and deduced 15 from 16. The slope and drop lemmas also support
+      the rate project. No growth-rate theorem is used here.
   - id: "arithmetic-derivative at faeff78985afacd102bfb564ef83381270075e45"
     relationship: builds-on
     note: >-
-      The five support modules come from this private revision. Only
-      the import prefix changed. The package builds independently.
+      The five support modules in v1 came from this private revision.
+      This update modifies Direct.lean and Existence.lean.
 
 status:
   scope: >-
-    Two comparison targets in ElementaryCollisions. The proof of 15
-    uses the first three positive outputs directly. The proof of 16
-    uses the product rule on natural inputs and handles either sign
-    of f(2). The two intentional placeholders are confined to Challenge.lean.
+    Four comparison targets in ElementaryCollisions. The first two
+    concern maps from the integers to the integers. PositiveRule.collision
+    and PositiveRule.misses_one assume the product rule only for positive
+    inputs, with no constraint on the value at zero. All four intentional
+    placeholders are confined to Challenge.lean.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -71,6 +96,16 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: comparator.json
     - declaration: ElementaryCollisions.conjecture16
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: ElementaryCollisions.PositiveRule.collision
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: ElementaryCollisions.PositiveRule.misses_one
       file: Solution.lean
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -88,12 +123,19 @@ automation:
       framework: "OpenAI Codex"
       models: ["gpt-6.3-astra"]
       tool_setup: >-
-        Prepared the standalone statements and documentation and ran
-        local checks with Lean 4.37.1 and Mathlib.
+        Prepared the original standalone project and the subsequent
+        positive-input results in the companion library.
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Adapted the proofs for the four comparison targets, revised the
+        documentation and checked the proof dependencies with Lean 4.37.1.
   notes: >-
     Gakuto Furuya directed the research and selected the result for
     packaging. A ChatGPT conversation supplied the argument using
     a preimage of 1 to cancel any positive drop in Conjecture 15.
+    A separate AI review suggested the alternative direct proof
+    using only the output 1.
 
 fidelity:
   divergences: >-
@@ -107,11 +149,11 @@ fidelity:
 review:
   status: self-assessed
   notes: >-
-    The author checked selected proof steps by hand and used ChatGPT to
-    compare the Lean statements of Conjectures 15 and 16 with the paper.
-    Independent human review is pending.
-    We found no published solution by other authors to either conjecture
-    for integer-valued derivatives in the literature surveyed.
+    The author read both original proofs, checked selected steps by hand
+    and used ChatGPT to compare the conjecture statements with the source.
+    The two direct proofs share the strict increase lemma. Inspection of
+    their Lean dependencies confirmed that neither uses the general
+    collision argument. Independent human review is pending.
 
 alignment:
   namespace: ElementaryCollisions
@@ -126,6 +168,16 @@ alignment:
       module: Solution
       status: proved
       note: "A sufficiently large drop in a fixed residue class gives equal values at cn and c(n+1)."
+    - source: "Furuya, Hexagon 2612.04826v1, Theorem 1.1"
+      lean: ElementaryCollisions.PositiveRule.collision
+      module: Solution
+      status: proved
+      note: "The positive witnesses c and n give the inputs cn and c(n+1)."
+    - source: "Alternative direct argument for Conjecture 15"
+      lean: ElementaryCollisions.PositiveRule.misses_one
+      module: Solution
+      status: proved
+      note: "Under injectivity an output of 1 forces strict increase and incompatible values at 27 and 32."
 
 acknowledgements: >-
   The author thanks fellow members of 数学を愛する会

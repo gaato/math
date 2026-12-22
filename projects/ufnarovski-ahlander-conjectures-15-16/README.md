@@ -17,15 +17,35 @@ the same output a **collision**.
 
 - **Conjecture 15.** Can the positive inputs give every nonnegative integer
   exactly once, with no other outputs? No. In fact, if there are no
-  collisions, at least one of $1,2,3$ must be missing.
+  collisions, the value $1$ alone already leads to a contradiction.
 - **Conjecture 16.** Must there always be a collision? Yes, even if we
-  make no assumptions about which outputs occur.
+  make no assumptions about which outputs occur. We find positive
+  integers $c,n$ with $D(cn)=D(c(n+1))$.
 
-The second answer implies the first. We also give a short direct proof
-of 15 because it explains the main idea behind the harder proof of 16.
-Both proofs use only elementary arithmetic, powers and inequalities.
+The second answer implies the first. The two direct proofs of 15
+illustrate the idea behind the proof of 16. All three arguments use
+only elementary arithmetic, powers and inequalities.
 
 [Lean statements](Challenge.lean) · [Lean proofs](Solution.lean) · [Reading the source](#reading-the-source) · [Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000015&version=1)
+
+## What changed since Palomar v1?
+
+The two statements on $\mathbb Z$ from v1 remain comparison targets.
+Two more targets assume the product rule only for positive inputs.
+In Lean, $d:\mathbb N\to\mathbb Z$ can have any value at zero.
+The proofs assign zero there temporarily to reuse the slope identities.
+
+| Target in `ElementaryCollisions` | Claim |
+| --- | --- |
+| [`conjecture15`](Solution.lean#L22) | No bijection from positive to nonnegative integers. The direct proof uses $1,2,3$. |
+| [`conjecture16`](Solution.lean#L27) | Two distinct positive integers have equal outputs. |
+| [`PositiveRule.collision`](Solution.lean#L49) | The inputs have the form $cn,c(n+1)$, as in Theorem 1.1 of [Hexagon v1](https://hexagonmath.org/2612.04826v1). |
+| [`PositiveRule.misses_one`](Solution.lean#L59) | If $D$ is injective on positive inputs, it misses $1$. The proof compares powers of 2 and 3. |
+
+The v1 proof of Conjecture 16 already constructed this pair.
+The third target records its shape in the statement. The last target
+isolates a second proof of Conjecture 15. Its interest is in the direct
+argument, since a general collision theorem would also imply it vacuously.
 
 ## The common identity
 
@@ -78,8 +98,10 @@ $1,2,3$. This contradiction proves [Conjecture 15](Proof/Collisions/Direct.lean)
 uses only injectivity and the existence of an input with value 1.
 Since $D(1)=0$ and the values are integers, that input must be 2.
 Now $12=D(8)<D(9)=6D(3)$ forces $D(3)\ge3$. But then
-$81\le D(27)=27D(3)<D(32)=80$, a contradiction. This alternative
-is informal. The Lean proof uses the three outputs above.
+$81\le D(27)=27D(3)<D(32)=80$, a contradiction. The two proofs
+share [the strict increase argument](Proof/Collisions/Direct.lean#L20).
+The [one-output proof](Proof/Collisions/Direct.lean#L42) uses neither
+the three-output contradiction nor the general existence proof.
 
 ## Conjecture 16 without a surjectivity hypothesis
 
@@ -227,8 +249,8 @@ lake build
 ```
 
 [Challenge.lean](Challenge.lean) imports only Mathlib and intentionally has
-two `sorry` placeholders. [Solution.lean](Solution.lean) supplies the proofs.
-The [comparison configuration](comparator.json) selects both results
+four `sorry` placeholders. [Solution.lean](Solution.lean) supplies the proofs.
+The [comparison configuration](comparator.json) selects all four results
 and permits only `propext`, `Classical.choice` and `Quot.sound`.
 
 For a sandboxed comparison, use a **separate fresh checkout** on Linux
@@ -249,20 +271,24 @@ Use `lake comparator --paranoid` instead to run all six bundled checkers.
 ChatGPT suggested the direct argument for Conjecture 15 using a preimage
 of 1. OpenAI Codex shortened it to the three-output argument, developed
 the proof of Conjecture 16 independently and formalized both proofs.
-Furuya worked through selected proof steps by hand and used
-ChatGPT to compare the statements of Conjectures 15 and 16 with the
-original paper.
+Furuya read the two original arguments, checked selected steps by hand
+and used ChatGPT to compare the statements with the original paper.
+A separate AI review suggested the proof using just the output 1.
+Codex formalized this argument and adapted both positive-input proofs
+for this standalone project. Independent human review is pending.
 
 An [earlier public selection](https://github.com/gaato/arithmetic-derivative-collisions/tree/805c209dea223a965c0e88ab356d6a5db704f6d4)
 included the elementary construction for 16 and deduced 15 from 16.
-This package adds the direct argument for 15 and compares both
-elementary proofs. The slope and drop lemmas also support the
-growth-rate results. Neither proof here uses a growth-rate theorem.
+The slope and drop lemmas also support the growth-rate results.
+No proof here uses a growth-rate theorem.
 
-The five [support modules](Proof/) come from commit
-`faeff78985afacd102bfb564ef83381270075e45` of the private research project
-`arithmetic-derivative`. Only the local import prefix changed. The
-package builds independently. See [formalization.yaml](formalization.yaml)
+The five [support modules](Proof/) in v1 came from commit
+`faeff78985afacd102bfb564ef83381270075e45` of the research project
+`arithmetic-derivative`. This revision factors out strict increase in
+`Direct.lean` and keeps both witnesses in `Existence.lean`. The
+[companion library](../paper-proofs/INDEX.md#collisions) gives both
+positive-input results by extension to the integers. This project builds
+independently of that library. See [formalization.yaml](formalization.yaml)
 for the sources and [CITATION.cff](CITATION.cff) for citation details.
 
 This Lean package is licensed under the [Apache License 2.0](../../LICENSE).

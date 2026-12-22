@@ -9,7 +9,8 @@ public import Mathlib.Order.Interval.Set.Defs
 
 In §11 of *How to Differentiate a Number* (2003), take the product
 rule on the integers with integer values. No condition at primes is
-imposed. Both arguments use the identity
+imposed. For the two refinements we assume the rule only on positive
+inputs. All the arguments use the identity
 
     f(cn) = f(c(n+1))  ↔  f(c)/c = f(n) − f(n+1)
 
@@ -23,6 +24,14 @@ Suppose an injective restriction to the positive integers attains
 a collision by taking c = (p^p)^k. Thus f is nondecreasing. Since
 f(1) = 0 and f(4) = 4 f(2) ≥ 4, only inputs 2 and 3 remain for
 those three outputs.
+
+## Why the output 1 alone suffices
+
+Suppose an injective restriction attains 1. The drop argument again
+forces strict increase. Since f(1) = 0, we must have f(2) = 1. Comparing
+12 = f(8) < f(9) = 6 f(3) gives f(3) ≥ 3. But then
+81 ≤ f(27) = 27 f(3) < f(32) = 80. This proof uses no general
+collision theorem.
 
 ## How to obtain a collision without assuming surjectivity
 
@@ -53,4 +62,22 @@ theorem conjecture16 (f : ℤ → ℤ) (hf : ∀ x y, f (x * y) = f x * y + x * 
     ∃ a b : ℤ, 0 < a ∧ 0 < b ∧ a ≠ b ∧ f a = f b := by
   sorry
 
+namespace PositiveRule
+
+/-- For a rule on positive inputs, the colliding pair can be chosen as
+two consecutive multiples of the same positive integer. The value at zero
+is arbitrary. -/
+theorem collision (d : ℕ → ℤ)
+    (h : ∀ x y : ℕ, 0 < x → 0 < y → d (x * y) = d x * y + x * d y) :
+    ∃ c n : ℕ, 0 < c ∧ 0 < n ∧ d (c * n) = d (c * (n + 1)) := by
+  sorry
+
+/-- A direct proof of Conjecture 15 using just one output. If the rule
+is injective on positive inputs, it cannot take the value 1 there. -/
+theorem misses_one (d : ℕ → ℤ)
+    (h : ∀ x y : ℕ, 0 < x → 0 < y → d (x * y) = d x * y + x * d y)
+    (hi : Set.InjOn d (Set.Ioi 0)) : 1 ∉ d '' Set.Ioi 0 := by
+  sorry
+
+end PositiveRule
 end ElementaryCollisions

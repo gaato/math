@@ -2,16 +2,19 @@
 
 [Find a theorem in the proof index](INDEX.md) · [Build and test](#build-and-test) · [Optional proofs](#optional-proofs)
 
-The [index](INDEX.md) links the 63 comparison targets in the twelve
-[standalone projects](../) and 98 additional theorem references in the
-drafts to their Lean sources. The counts refer to entries in the verification
-tables. Each table lists only part of the argument on paper.
+The [index](INDEX.md) links 65 comparison targets in the twelve
+[standalone projects](../) and 98 library references in the drafts to
+their Lean sources. Two results have proofs in both the first project
+and the library.
 
 For example, the direct proof of Conjecture 15 in
 [Hexagon v1](https://hexagonmath.org/2612.04826v1) uses three outputs.
-Its [registered source](../ufnarovski-ahlander-conjectures-15-16/Solution.lean)
-stays in its own project. The [proof using just the output 1](ArithmeticDerivative/Conjectures/Collisions/Positive.lean#L97)
-is in this library. The library has its own tests and no Palomar registration.
+[Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000015&version=1)
+covers that proof and the general collision argument over the integers.
+Both the [current project](../ufnarovski-ahlander-conjectures-15-16/Solution.lean)
+and [this library](ArithmeticDerivative/Conjectures/Collisions/Positive.lean#L97)
+also give the proof using just the output 1. The library has its own tests
+and no Palomar registration.
 
 | Topic | Library entry point or comparison project |
 | --- | --- |

@@ -9,9 +9,9 @@ $D(xy)=yD(x)+xD(y)$. For example, $D(21)=D(25)=10$. What happens
 if we ask for equal derivatives at much closer inputs, change the
 values on primes, or allow rational inputs?
 
-The [proof index](projects/paper-proofs/INDEX.md) links the 63 targets of
-twelve comparison projects and 98 additional theorem references in the
-eleven manuscripts to their Lean sources.
+The [proof index](projects/paper-proofs/INDEX.md) links 65 targets across
+twelve comparison projects and 98 references to library theorems in the
+eleven manuscripts. Two results on positive inputs have proofs in both places.
 Each comparison project opens with an informal account and a guide to the proofs. For a
 short starting point, try the [elementary proofs of Conjectures 15
 and 16](projects/ufnarovski-ahlander-conjectures-15-16/). For a
@@ -27,7 +27,7 @@ For the ordinary derivative the maximum is $H=1/\log 4$.
 
 | Project | Result |
 |---|---|
-| [Ufnarovski–Åhlander conjectures 15 and 16](projects/ufnarovski-ahlander-conjectures-15-16/)<br>[Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000015&version=1) | Every integer-valued derivative on the integers has a collision. A separate proof rules out a bijection by considering just the outputs 1, 2 and 3. |
+| [Ufnarovski–Åhlander conjectures 15 and 16](projects/ufnarovski-ahlander-conjectures-15-16/)<br>[Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000015&version=1) | Every integer-valued derivative on positive inputs takes equal values at $cn$ and $c(n+1)$ for some positive $c,n$. A separate proof rules out a bijection using just the output 1. |
 | [Growth rates at collisions](projects/arithmetic-derivative-collisions/)<br>[Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000016&version=1) | For any nonzero integer-valued derivative on positive integers, the common finite limiting rates fill the closed interval spanned by the prime rates, even with $b/a\to1$. |
 | [Distances at collisions](projects/arithmetic-derivative-collision-gaps/) | For collisions with $b\to\infty$ and $R(b)\to H$, the relative gap tends to zero while $\log(b-a)/\log b\to1$. Under the [sequence conditions](projects/arithmetic-derivative-collision-gaps/Challenge.lean), including $b-a=\gcd(a,b)$, we construct the full region of joint second-order limits and use [ATG](projects/shared/atg/) to exclude points outside it. |
 
@@ -63,7 +63,7 @@ over all primes.
 
 ## Which proofs use the abc estimate?
 
-Three of the 63 comparison targets use the
+Three of the 65 comparison targets use the
 [ATG library](projects/shared/atg/). In [collision distances](projects/arithmetic-derivative-collision-gaps/),
 `edgeBound`, `rightBound` and `nearest` use a radical bound from OpenAI's
 Lean formalization accompanying [*The abc conjecture*](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-abc-conjecture-December-11-2026/paper.pdf).

@@ -3,7 +3,9 @@
   "solution_module": "Solution",
   "theorem_names": [
     "ElementaryCollisions.conjecture15",
-    "ElementaryCollisions.conjecture16"
+    "ElementaryCollisions.conjecture16",
+    "ElementaryCollisions.PositiveRule.collision",
+    "ElementaryCollisions.PositiveRule.misses_one"
   ],
   "permitted_axioms": [
     "propext",
